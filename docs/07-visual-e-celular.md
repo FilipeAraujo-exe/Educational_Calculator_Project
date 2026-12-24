@@ -20,7 +20,7 @@ As cores e tamanhos ficam em variáveis no começo do arquivo (`:root`). Mudando
 | `--tamanho` | 14 px (celular e computador) | tamanho da letra |
 | `--tamanho-titulo` | 19 px | só o nome "QuantixLab" |
 
-O valor base de `--tamanho` no `:root` é 12pt (16 px), mas os blocos do fim do arquivo baixam para **14 px** no celular (até 860 px) e no computador (a partir de 861 px). Para mudar o tamanho da letra do site, altere esses blocos.
+O valor base de `--tamanho` no `:root` é 12pt (16 px), mas os blocos do fim do arquivo baixam para **14 px** no celular (celular ou tablet até 860 px) e no computador (o resto). Para mudar o tamanho da letra do site, altere esses blocos.
 
 O nome **"QuantixLab"** do cabeçalho tem uma arte própria: "Lab" fica numa pílula verde, com um ícone de calculadora ao lado. Veja a seção "Arte do nome".
 
@@ -53,11 +53,11 @@ O site é **responsivo**: o mesmo HTML se arruma em telas de 320 px até monitor
 
 | Largura | O que muda |
 |---|---|
-| até 860 px | uma coluna; a lista de conteúdos vira o **menu lateral** (☰ Conteúdos) |
+| até 860 px **com tela de toque** (celular, tablet) ou até 600 px em qualquer aparelho | uma coluna; a lista de conteúdos vira o **menu lateral** (☰ Conteúdos). No PC com mouse a barra lateral continua até 601 px, para notebooks com escala de 125–150% no Windows e janelas estreitas |
 | até 480 px | listas de opções com letra de 11pt, para o texto caber |
 | até 360 px | listas de opções com letra de 10pt (celulares bem estreitos) |
 
-### Menu lateral (até 860 px)
+### Menu lateral (celular e tablet, ou janelas até 600 px)
 
 - O botão **☰ Conteúdos** fica no começo da página e rola junto com ela, como o botão "Calculadoras".
 - O menu desliza da esquerda, com largura `min(78vw, 290px)`, letra de 14 px e itens sem negrito (só o conteúdo aberto fica em negrito).

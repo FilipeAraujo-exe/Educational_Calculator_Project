@@ -55,7 +55,7 @@ projeto Calculadora/
 ├── docs/                   esta documentação
 ├── servidor-local.js       servidor para testar (só na cópia local, fora do GitHub)
 ├── Abrir site local.bat    liga o servidor com dois cliques (Windows, só na cópia local)
-├── LICENCA.txt             licença de uso
+├── LICENSE.txt             licença de uso
 └── README.md               este arquivo
 ```
 
@@ -71,4 +71,4 @@ projeto Calculadora/
 
 ## Licença
 
-© 2026 QuantixLab · Criado por Filipe Araujo. Site gratuito, sob a licença **Creative Commons BY-NC-SA 4.0**: qualquer pessoa pode usar, compartilhar e adaptar dando o crédito, mas **não pode vender** nem cobrar por ele, e as adaptações precisam manter a mesma licença. Detalhes em [LICENCA.txt](LICENCA.txt).
+© 2026 QuantixLab · Criado por Filipe Araujo. Site gratuito, sob a licença **Creative Commons BY-NC-SA 4.0**: qualquer pessoa pode usar, compartilhar e adaptar dando o crédito, mas **não pode vender** nem cobrar por ele, e as adaptações precisam manter a mesma licença. Detalhes em [LICENSE.txt](LICENSE.txt).

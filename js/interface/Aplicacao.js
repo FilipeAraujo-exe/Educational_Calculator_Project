@@ -39,7 +39,7 @@ class Aplicacao {
             fecharMenu: $('fechar-menu'),
             fundoMenu: $('fundo-menu'),
         };
-        this.celular = matchMedia('(max-width: 860px)');
+        this.celular = matchMedia('(max-width: 860px) and (pointer: coarse), (max-width: 600px)');
 
         this.exibicao = new PainelResultado(
             { resposta: $('resposta'), figura: $('figura'), grafico: $('grafico'), modos: $('modos'), passos: $('passos') },
