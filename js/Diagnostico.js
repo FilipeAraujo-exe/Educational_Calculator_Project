@@ -71,7 +71,14 @@
             `classes do body: "${document.body.className}"  aside: "${document.querySelector('aside')?.className}"`,
             ...['#qx-pesquisa', '#qx-itens'].map(quemEsconde),
             `Folhas de estilo: ${[...document.styleSheets].map((f) => f.href ? f.href.split('/').slice(-2).join('/') : `<style> ${f.ownerNode?.id || ''}`).join(', ')}`,
-            `Atributos do html: ${[...document.documentElement.attributes].map((a) => a.name + '=' + a.value.slice(0, 40)).join(' ')}`,
+            ...[...document.querySelectorAll('style')].map((s, i) => {
+                const texto = s.textContent || '';
+                const attrs = [...s.attributes].map((a) => `${a.name}=${a.value.slice(0, 30)}`).join(' ');
+                // Só os trechos que podem pegar a barra de conteúdos (aside, nav, input, search…).
+                const trechos = texto.split('}').filter((r) => /aside|nav|input|search|qx-|menu|conte|\[aria|\[type|\[id|\[role|lista|busca/i.test(r)).map((r) => r.trim().slice(0, 160)).slice(0, 12);
+                return `<style> extra ${i + 1} (${attrs || 'sem atributos'}; ${texto.length} letras; pai=${s.parentNode?.nodeName}): ${trechos.join(' } ') || texto.slice(0, 400)}`;
+            }),
+            `Atributos do html:${[...document.documentElement.attributes].map((a) => a.name + '=' + a.value.slice(0, 40)).join(' ')}`,
             `Atributos do body: ${[...document.body.attributes].map((a) => a.name + '=' + a.value.slice(0, 40)).join(' ') || 'nenhum'}`,
             `Erros: ${erros.length ? erros.join(' | ') : 'nenhum'}`,
         ];
