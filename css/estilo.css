@@ -147,7 +147,7 @@ main {
     align-items: start;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 760px) {
     main {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -161,7 +161,7 @@ aside {
     padding: 14px;
 }
 
-@media (min-width: 861px) {
+@media (min-width: 761px) {
     aside {
         position: sticky;
         top: 16px;
@@ -229,7 +229,7 @@ aside {
     background: rgba(0, 0, 0, 0.4);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 760px) {
     aside {
         position: fixed;
         top: 0;
@@ -1329,7 +1329,7 @@ main.pagina-unica {
 
 /* Menu do celular mais leve: barra mais estreita, letra menor e sem negrito
    (só o conteúdo aberto fica em negrito). Os itens continuam fáceis de tocar. */
-@media (max-width: 860px) {
+@media (max-width: 760px) {
     aside {
         width: min(78vw, 290px);
         padding: 12px;
@@ -1393,7 +1393,7 @@ main.pagina-unica {
 
 /* Tela principal no celular: letra um pouco menor (14 px em vez de 16 px), como no menu.
    (A página não tem zoom, então o iPhone também não amplia ao tocar num campo.) */
-@media (max-width: 860px) {
+@media (max-width: 760px) {
     :root {
         --tamanho: 14px;
         --tamanho-titulo: 19px;
@@ -1418,7 +1418,7 @@ main.pagina-unica {
 
 /* Versão de computador mais leve: letra de 14 px (como no celular), menu sem negrito
    (só o conteúdo aberto fica em negrito) e nomes dos módulos mais discretos. */
-@media (min-width: 861px) {
+@media (min-width: 761px) {
     :root {
         --tamanho: 14px;
         --tamanho-titulo: 19px;
