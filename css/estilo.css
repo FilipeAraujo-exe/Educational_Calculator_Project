@@ -1,0 +1,1461 @@
+/* ==========================================================
+   QuantixLab — folha de estilos
+   ========================================================== */
+
+/* ---------- Variáveis de tema: fundo branco, texto preto ---------- */
+:root {
+    color-scheme: only light; /* sempre claro, mesmo com o sistema no modo escuro */
+
+    --fonte: Arial, Helvetica, sans-serif;
+    --tamanho: 12pt;
+    --tamanho-titulo: 16pt;   /* só o nome do site, "QuantixLab" */
+
+    /* Paleta */
+    --cinza: #898989;         /* linhas e bordas fortes */
+    --cinza-claro: #D9D9D9;   /* bordas e fundos de destaque */
+    --vermelho: #FF4D4D;      /* erros e segunda curva dos gráficos */
+    --verde: #4DFFBC;         /* item escolhido (botões, passos) */
+
+    --fundo: #ffffff;
+    --papel: #ffffff;
+    --tinta: #000000;         /* letras e números */
+    --suave: #000000;
+    --borda: var(--cinza-claro);
+    --quadricula: var(--cinza-claro);
+    --azul: var(--cinza);           /* nome antigo, usado nos gráficos e desenhos */
+    --azul-claro: var(--cinza-claro);
+    --marca-texto: var(--verde);    /* pontos dos gráficos e foco do teclado */
+}
+
+* {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--tinta);
+    font-family: var(--fonte);
+    font-size: var(--tamanho);
+    line-height: 1.5;
+    overflow-x: clip;
+}
+
+:focus-visible {
+    outline: 3px solid var(--marca-texto);
+    outline-offset: 2px;
+}
+
+/* ---------- Cabeçalho ---------- */
+header {
+    background: var(--papel);
+    color: var(--tinta);
+    border-bottom: 2px solid var(--cinza);
+    padding: 28px 16px 30px;
+}
+
+.conteiner {
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+header h1 {
+    margin: 0;
+    font-size: var(--tamanho-titulo);
+    line-height: 1.05;
+    font-weight: 700;
+}
+
+/* ---------- Arte do nome "QuantixLab" ---------- */
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icone {
+    width: 44px;
+    height: 44px;
+    flex: none;
+}
+
+.logo-corpo {
+    fill: var(--papel);
+    stroke: var(--tinta);
+    stroke-width: 2.4;
+}
+
+.logo-visor {
+    fill: var(--verde);
+    stroke: var(--tinta);
+    stroke-width: 1.4;
+}
+
+.logo-numero {
+    font: 700 7px var(--fonte);
+    fill: var(--tinta);
+    text-anchor: end;
+}
+
+.logo-tecla {
+    fill: var(--cinza-claro);
+    stroke: var(--tinta);
+    stroke-width: 1;
+}
+
+.logo-tecla-op {
+    fill: var(--cinza);
+    stroke: var(--tinta);
+    stroke-width: 1;
+}
+
+.logo-tecla-igual {
+    fill: var(--vermelho);
+    stroke: var(--tinta);
+    stroke-width: 1;
+}
+
+.logo-nome {
+    letter-spacing: 0.02em;
+}
+
+.logo-lab {
+    margin-left: 3px;
+    padding: 1px 8px 2px;
+    border: 2px solid var(--tinta);
+    border-radius: 99px;
+    background: var(--verde);
+    box-shadow: 2px 2px 0 var(--cinza);
+}
+
+header p {
+    margin: 10px 0 0;
+    max-width: none; /* a descrição ocupa a largura toda, em linhas longas */
+    font-size: var(--tamanho);
+    color: var(--tinta);
+}
+
+/* ---------- Layout principal ---------- */
+main {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 860px) {
+    main {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ---------- Barra lateral ---------- */
+aside {
+    background: var(--papel);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 14px;
+}
+
+@media (min-width: 861px) {
+    aside {
+        position: sticky;
+        top: 16px;
+        max-height: calc(100vh - 32px);
+        overflow: auto;
+    }
+
+    /* No PC a lista fica sempre ao lado: o botão e o topo do menu não aparecem. */
+    .botao-menu,
+    .menu-topo,
+    .fundo-menu {
+        display: none !important;
+    }
+}
+
+/* ---------- Menu de conteúdos no celular ---------- */
+.botao-menu {
+    position: sticky;
+    top: 8px;
+    z-index: 50;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 16px;
+    font: inherit;
+    font-size: var(--tamanho);
+    font-weight: 700;
+    color: var(--tinta);
+    background: var(--verde);
+    border: 2px solid var(--tinta);
+    border-radius: 99px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    cursor: pointer;
+}
+
+.botao-menu span {
+    font-size: 16pt;
+    line-height: 1;
+}
+
+.menu-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.menu-topo button {
+    width: 44px;
+    height: 44px;
+    font: 700 16pt Arial, Helvetica, sans-serif;
+    color: var(--tinta);
+    background: var(--papel);
+    border: 2px solid var(--cinza);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.fundo-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 860px) {
+    aside {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 950;
+        width: min(86vw, 340px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        border-radius: 0 14px 14px 0;
+        padding-top: calc(14px + env(safe-area-inset-top));
+        padding-bottom: calc(14px + env(safe-area-inset-bottom));
+        transform: translateX(-105%);
+        visibility: hidden;
+        transition: transform 0.25s ease, visibility 0s linear 0.25s;
+        box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25);
+    }
+
+    /* O topo do menu (título e ✕) fica sempre à vista ao rolar a lista */
+    .menu-topo {
+        position: sticky;
+        top: calc(-14px - env(safe-area-inset-top));
+        z-index: 1;
+        margin: calc(-14px - env(safe-area-inset-top)) -14px 12px;
+        padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+        background: var(--papel);
+        border-bottom: 1px solid var(--borda);
+    }
+
+    aside.aberto {
+        transform: translateX(0);
+        visibility: visible;
+        transition: transform 0.25s ease;
+    }
+
+    /* Com o menu aberto, a página de trás não rola */
+    body.menu-aberto {
+        overflow: hidden;
+    }
+}
+
+#busca {
+    width: 100%;
+    font: inherit;
+    font-size: var(--tamanho);
+    padding: 10px 12px;
+    border: 2px solid var(--borda);
+    border-radius: 10px;
+    background: var(--fundo);
+    color: var(--tinta);
+}
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0 4px;
+}
+
+.filtros button {
+    font: inherit;
+    font-size: var(--tamanho);
+    font-weight: 700;
+    border: 2px solid var(--borda);
+    background: var(--papel);
+    color: var(--tinta);
+    border-radius: 99px;
+    padding: 6px 12px;
+    min-height: 38px;
+    cursor: pointer;
+}
+
+.filtros button[aria-pressed="true"] {
+    background: var(--verde);
+    border-color: var(--tinta);
+    color: var(--tinta);
+}
+
+/* Nome do módulo (Fundamental I, Fundamental II, Ensino Médio) em destaque */
+aside h3 {
+    margin: 18px 0 8px;
+    padding: 8px 12px;
+    font-size: var(--tamanho);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--tinta);
+    background: var(--cinza-claro);
+    border-left: 6px solid var(--vermelho);
+    border-radius: 6px;
+}
+
+aside h3:first-child {
+    margin-top: 14px;
+}
+
+.lista {
+    display: grid;
+    gap: 4px;
+}
+
+
+.lista a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    color: var(--tinta);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.lista a:hover {
+    background: var(--cinza-claro);
+}
+
+.lista a[aria-current="page"] {
+    background: var(--cinza-claro);
+    border-color: var(--tinta);
+}
+
+/* ---------- Sem zoom da página (o gráfico tem o zoom dele) ---------- */
+html {
+    touch-action: manipulation;
+}
+
+/* ---------- Painel da calculadora ---------- */
+#painel {
+    background: var(--papel);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: clamp(16px, 3vw, 28px);
+    scroll-margin-top: 12px;
+}
+
+.etiqueta {
+    display: inline-block;
+    font-size: var(--tamanho);
+    font-weight: 700;
+    color: var(--tinta);
+    background: var(--cinza-claro);
+    border-radius: 99px;
+    padding: 3px 10px;
+}
+
+#painel h2 {
+    margin: 10px 0 6px;
+    font-size: var(--tamanho);
+    line-height: 1.05;
+    font-weight: 700;
+}
+
+#descricao {
+    margin: 0 0 18px;
+    color: var(--suave);
+}
+
+/* ---------- Fórmulas ---------- */
+.formulas {
+    margin: 0 0 20px;
+    padding: 12px 16px;
+    border: 2px dashed var(--borda);
+    border-radius: 12px;
+    background: var(--papel);
+}
+
+.formulas h3 {
+    margin: 0 0 6px;
+    font-size: var(--tamanho);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tinta);
+}
+
+.formulas ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 6px;
+}
+
+.formulas li {
+    font-size: var(--tamanho);
+    font-weight: 700;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Formulário ---------- */
+/* Todas as colunas têm a mesma largura; os campos da mesma linha
+   ficam com a mesma altura e a caixa de digitar sempre embaixo,
+   mesmo quando um rótulo ocupa duas linhas. */
+form {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 14px 12px;
+    align-items: stretch;
+}
+
+.campo {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    align-items: end;
+    gap: 6px;
+    min-width: 0;
+    font-size: var(--tamanho);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--suave);
+}
+
+.campo > span {
+    overflow-wrap: anywhere;
+}
+
+.campo.largo {
+    grid-column: 1 / -1;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    height: 50px;
+    padding: 0 12px;
+    text-align: left;
+    font: inherit;
+    font-size: var(--tamanho);
+    font-weight: 700;
+    color: var(--tinta);
+    background: var(--fundo);
+    border: 2px solid var(--borda);
+    border-radius: 10px;
+}
+
+.campo input:focus,
+.campo select:focus,
+#busca:focus {
+    outline: 3px solid var(--marca-texto);
+    outline-offset: 1px;
+    border-color: var(--tinta);
+}
+
+.dica {
+    grid-column: 1 / -1;
+    margin: -4px 0 0;
+    font-size: var(--tamanho);
+    color: var(--suave);
+}
+
+/* ---------- Resposta ---------- */
+#resposta {
+    margin-top: 22px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: var(--cinza-claro);
+    border-left: 6px solid var(--cinza);
+}
+
+#resposta .rotulo {
+    margin: 0 0 4px;
+    font-size: var(--tamanho);
+    font-weight: 700;
+    color: var(--suave);
+}
+
+#resposta .valor {
+    font-size: var(--tamanho);
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+#resposta .valor mark {
+    background: none; /* sem a faixa amarela */
+    color: inherit;
+    white-space: nowrap; /* não separa "R$" do número */
+}
+
+#resposta.erro {
+    background: transparent;
+    border: 2px dashed var(--borda);
+    border-left: 6px solid var(--vermelho);
+}
+
+#resposta.erro .valor {
+    font-size: var(--tamanho);
+    font-weight: 700;
+}
+
+/* ---------- Gráfico e figuras ---------- */
+#grafico {
+    position: relative;
+    margin-top: 18px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    background: var(--papel);
+    overflow: hidden;
+}
+
+/* Sem zoom, um dedo rola a página na vertical; a pinça fica com o gráfico. */
+.grafico-area {
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Com zoom, o dedo arrasta o gráfico. */
+#grafico.com-zoom .grafico-area {
+    touch-action: none;
+    cursor: grab;
+}
+
+#grafico.com-zoom .grafico-area:active {
+    cursor: grabbing;
+}
+
+#grafico svg {
+    display: block;
+    width: 100%;
+}
+
+/* Botões de zoom no canto do gráfico */
+.grafico-zoom {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    display: flex;
+    gap: 4px;
+}
+
+.grafico-zoom button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    font: 700 16pt Arial, Helvetica, sans-serif;
+    line-height: 1;
+    color: var(--tinta);
+    background: var(--papel);
+    border: 2px solid var(--cinza);
+    border-radius: 8px;
+    cursor: pointer;
+    opacity: 0.92;
+}
+
+.grafico-zoom button:hover {
+    background: var(--cinza-claro);
+}
+
+.grafico-zoom button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+/* Tela cheia: o gráfico cobre a tela toda */
+#grafico.tela-cheia {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--papel);
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+#grafico.tela-cheia .grafico-area {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+#grafico.tela-cheia .grafico-zoom {
+    top: calc(8px + env(safe-area-inset-top));
+    right: calc(8px + env(safe-area-inset-right));
+}
+
+#grafico.tela-cheia .grafico-zoom button {
+    width: 44px;
+    height: 44px;
+}
+
+#grafico:fullscreen {
+    width: 100%;
+    height: 100%;
+}
+
+/* Com o gráfico em tela cheia, a página de trás não rola */
+body.grafico-em-tela-cheia {
+    overflow: hidden;
+}
+
+.grafico-dica {
+    margin: 0;
+    padding: 6px 10px 8px;
+    color: var(--tinta);
+    font-size: var(--tamanho);
+    border-top: 1px solid var(--borda);
+}
+
+#figura {
+    margin-top: 18px;
+}
+
+#figura svg {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+#figura svg.largo {
+    max-width: 640px;
+}
+
+/* traço em cima do período de uma dízima: 0,1666… */
+.periodo {
+    text-decoration: overline;
+}
+
+/* planilha (tabela de financiamento) */
+.planilha {
+    overflow-x: auto;
+    margin-top: 6px;
+}
+
+.planilha table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: var(--tamanho);
+}
+
+.planilha th,
+.planilha td {
+    padding: 4px 8px;
+    border-bottom: 1px solid var(--borda);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.planilha th {
+    color: var(--suave);
+    font-size: var(--tamanho);
+}
+
+.texto-svg {
+    font: 700 12pt Arial, Helvetica, sans-serif;
+}
+
+/* ---------- Passo a passo ---------- */
+.cabecalho-passos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 26px 0 8px;
+}
+
+.cabecalho-passos h3 {
+    margin: 0;
+    font-size: var(--tamanho);
+    font-weight: 700;
+}
+
+.botao {
+    min-height: 44px;
+    padding: 8px 14px;
+    font: inherit;
+    font-size: var(--tamanho);
+    font-weight: 700;
+    color: var(--tinta);
+    background: var(--papel);
+    border: 2px solid var(--cinza);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.botao:hover {
+    background: var(--cinza-claro);
+}
+
+/* Escolha do modo: explicação detalhada ou só a conta */
+.modos {
+    display: inline-flex;
+    border: 2px solid var(--cinza);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.modos button {
+    min-height: 40px;
+    padding: 6px 14px;
+    font: inherit;
+    font-size: var(--tamanho);
+    font-weight: 700;
+    color: var(--tinta);
+    background: var(--papel);
+    border: 0;
+    cursor: pointer;
+}
+
+.modos button + button {
+    border-left: 2px solid var(--cinza);
+}
+
+.modos button[aria-pressed="true"] {
+    color: var(--tinta);
+    background: var(--verde);
+}
+
+#passos {
+    list-style: none;
+    counter-reset: passo;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+
+#passos li {
+    counter-increment: passo;
+    position: relative;
+    padding: 10px 12px 10px 50px;
+    border-radius: 10px;
+    background: var(--fundo);
+    border: 1px solid var(--borda);
+    font-size: var(--tamanho);
+    overflow-wrap: anywhere;
+}
+
+/* Modo "Só a conta": sem números, cada conta numa linha, como no caderno */
+#passos.compacto {
+    gap: 0;
+    padding: 12px 16px;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    background: var(--fundo);
+}
+
+#passos.compacto li {
+    padding: 6px 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    font-size: var(--tamanho);
+    font-weight: 700;
+}
+
+#passos.compacto li + li {
+    border-top: 1px dashed var(--borda);
+}
+
+#passos.compacto li::before {
+    content: none;
+}
+
+/* Conta armada: fonte de largura fixa para alinhar as casas */
+.armada {
+    display: inline-block;
+    margin: 8px 0 2px;
+    padding: 10px 16px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: var(--tamanho);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--tinta);
+    background: var(--papel);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+#passos li::before {
+    content: counter(passo);
+    position: absolute;
+    left: 10px;
+    top: 9px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--verde);
+    color: var(--tinta);
+    font-weight: 700;
+    font-size: var(--tamanho);
+    display: grid;
+    place-items: center;
+}
+
+/* fração empilhada: numerador sobre denominador */
+.fracao {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    line-height: 1.1;
+    margin: 0 2px;
+    font-size: var(--tamanho);
+}
+
+.fracao > span + span {
+    border-top: 2px solid currentColor;
+}
+
+/* tabela em grade (tabuada, juros) */
+.tabela {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.tabela span {
+    background: var(--papel);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-weight: 700;
+}
+
+/* ---------- Rodapé ---------- */
+footer {
+    background: var(--papel);
+    color: var(--tinta);
+    border-top: 2px solid var(--cinza);
+    padding: 22px 16px;
+    font-size: var(--tamanho);
+}
+
+footer p {
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+/* Linha de direitos autorais, mais discreta que o texto do rodapé */
+footer .direitos {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--borda);
+    font-size: 12px;
+}
+
+footer .direitos a {
+    color: var(--tinta);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ---------- Abas do cabeçalho (Calculadoras / Foto) ---------- */
+.abas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.abas a {
+    padding: 6px 14px;
+    border: 2px solid var(--cinza);
+    border-radius: 99px;
+    color: var(--tinta);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.abas a:hover {
+    background: var(--cinza-claro);
+}
+
+.abas a[aria-current="page"] {
+    background: var(--verde);
+    border-color: var(--tinta);
+}
+
+/* ---------- Página de foto ou arquivo ---------- */
+main.pagina-unica {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 860px;
+}
+
+.painel-foto h2 {
+    margin: 0 0 6px;
+}
+
+.dica-foto {
+    margin: 0 0 16px;
+}
+
+.botoes-foto {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.botao-grande {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 64px;
+    text-align: center;
+    background: var(--verde);
+    border-color: var(--tinta);
+    color: var(--tinta);
+}
+
+.botao-grande:hover {
+    background: var(--verde);
+    box-shadow: 2px 2px 0 var(--cinza);
+}
+
+.previa {
+    margin-bottom: 14px;
+}
+
+.previa img {
+    display: block;
+    max-width: 100%;
+    max-height: 260px;
+    margin: 0 auto;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+}
+
+.arquivo-escolhido {
+    margin: 0;
+}
+
+.progresso {
+    margin-bottom: 16px;
+}
+
+.progresso p {
+    margin: 0 0 6px;
+}
+
+.progresso .trilho {
+    height: 10px;
+    border-radius: 99px;
+    background: var(--cinza-claro);
+    overflow: hidden;
+}
+
+#progresso-barra {
+    width: 0;
+    height: 100%;
+    background: var(--verde);
+    transition: width 0.2s;
+}
+
+.progresso.erro p {
+    color: var(--vermelho);
+    font-weight: 700;
+}
+
+.progresso.erro .trilho {
+    display: none;
+}
+
+.texto-lido {
+    margin-bottom: 10px;
+}
+
+.texto-lido textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    font-weight: 700;
+    color: var(--tinta);
+    background: var(--fundo);
+    border: 2px solid var(--borda);
+    border-radius: 10px;
+    resize: vertical;
+}
+
+.texto-lido textarea:focus {
+    outline: 3px solid var(--marca-texto);
+    outline-offset: 1px;
+    border-color: var(--cinza);
+}
+
+.entendido {
+    margin: 22px 0 0;
+}
+
+.entendido .lido {
+    font-weight: 700;
+}
+
+#saida #resposta {
+    margin-top: 12px;
+}
+
+/* Câmera ao vivo */
+.camera {
+    margin-bottom: 16px;
+    padding: 12px;
+    border: 2px solid var(--tinta);
+    border-radius: 12px;
+}
+
+.camera video {
+    display: block;
+    width: 100%;
+    max-height: 60vh;
+    border-radius: 8px;
+    background: var(--cinza-claro);
+    object-fit: contain;
+}
+
+.dica-camera {
+    margin: 10px 0;
+}
+
+.botoes-camera {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.botoes-camera .botao-grande {
+    flex: 1 1 180px;
+}
+
+/* Matriz do determinante: uma linha embaixo da outra, colunas alinhadas */
+.armada.matriz {
+    display: table;
+    white-space: pre;
+}
+
+.armada.matriz span {
+    display: block;
+}
+
+/* Celular: listas de opções um pouco menores, para o texto caber inteiro */
+@media (max-width: 480px) {
+    .campo select {
+        font-size: 11pt;
+        padding-left: 10px;
+        padding-right: 28px;
+        text-overflow: ellipsis;
+    }
+}
+
+/* Celulares bem estreitos (até 360 px) */
+@media (max-width: 360px) {
+    .campo select {
+        font-size: 10pt;
+    }
+}
+
+/* ---------- Scanner: moldura da câmera e recorte da foto ---------- */
+.visor {
+    position: relative;
+    width: min(100%, calc(60vh * var(--proporcao, 0.75)));
+    aspect-ratio: 3 / 4;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #000;
+}
+
+.visor video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    border-radius: 0;
+    object-fit: fill;
+}
+
+/* Retângulo do scanner: o lado de fora fica escurecido */
+.moldura {
+    position: absolute;
+    left: 6%;
+    top: 32%;
+    width: 88%;
+    height: 36%;
+    border: 3px solid var(--verde);
+    border-radius: 10px;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+}
+
+.moldura span {
+    position: absolute;
+    left: 50%;
+    top: -34px;
+    transform: translateX(-50%);
+    padding: 3px 10px;
+    white-space: nowrap;
+    color: var(--tinta);
+    background: var(--verde);
+    border-radius: 99px;
+    font-weight: 700;
+}
+
+.recorte {
+    margin-bottom: 16px;
+    padding: 12px;
+    border: 2px solid var(--tinta);
+    border-radius: 12px;
+}
+
+.recorte .dica-camera {
+    margin-top: 0;
+}
+
+.recorte-area {
+    position: relative;
+    width: min(100%, calc(65vh * var(--proporcao, 1)));
+    margin: 0 auto 12px;
+    overflow: hidden;
+    border-radius: 8px;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.recorte-imagem {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.recorte-caixa {
+    position: absolute;
+    border: 3px solid var(--verde);
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5);
+    cursor: move;
+    touch-action: none;
+}
+
+/* Cantos para puxar: grandes o bastante para o dedo */
+.recorte-caixa .alca {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: var(--verde);
+    border: 2px solid var(--tinta);
+    border-radius: 50%;
+    touch-action: none;
+}
+
+.recorte-caixa .alca[data-alca="nw"] { left: -17px; top: -17px; cursor: nwse-resize; }
+.recorte-caixa .alca[data-alca="ne"] { right: -17px; top: -17px; cursor: nesw-resize; }
+.recorte-caixa .alca[data-alca="sw"] { left: -17px; bottom: -17px; cursor: nesw-resize; }
+.recorte-caixa .alca[data-alca="se"] { right: -17px; bottom: -17px; cursor: nwse-resize; }
+
+/* ---------- Conta escaneada: caractere por caractere ---------- */
+.transcricao .dica-camera {
+    margin-top: 0;
+}
+
+/* Conta comprida: rola para o lado em vez de ficar espremida */
+.transcricao-rolagem {
+    overflow-x: auto;
+    padding-top: 30px;
+    margin-bottom: 10px;
+}
+
+.transcricao-imagem {
+    position: relative;
+    margin: 0 auto;
+    border: 2px solid var(--tinta);
+    border-radius: 8px;
+    background: #fff;
+}
+
+.transcricao-imagem img {
+    display: block;
+    width: 100%;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+}
+
+/* Faixa verde que passa pela conta, como num scanner */
+.faixa-scanner {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 6px;
+    background: var(--verde);
+    box-shadow: 0 0 14px 4px var(--verde);
+    opacity: 0;
+    animation: passar-faixa var(--duracao, 800ms) linear forwards;
+    pointer-events: none;
+}
+
+@keyframes passar-faixa {
+    0% { left: 0; opacity: 1; }
+    95% { opacity: 1; }
+    100% { left: calc(100% - 6px); opacity: 0; }
+}
+
+.caractere {
+    position: absolute;
+    padding: 0;
+    border: 2px solid var(--verde);
+    border-radius: 4px;
+    background: rgba(77, 255, 188, 0.15);
+    cursor: pointer;
+    opacity: 0;
+    animation: aparecer-caractere 0.25s ease-out forwards;
+}
+
+.caractere .rotulo {
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    transform: translate(-50%, -4px);
+    min-width: 22px;
+    font-size: 14px;
+    padding: 1px 5px;
+    color: var(--tinta);
+    background: var(--verde);
+    border-radius: 6px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Caractere com dúvida: em vermelho, para o aluno conferir */
+.caractere.duvida {
+    border-color: var(--vermelho);
+    background: rgba(255, 77, 77, 0.12);
+}
+
+.caractere.duvida .rotulo {
+    color: #fff;
+    background: var(--vermelho);
+}
+
+.caractere.apagado {
+    border-style: dashed;
+    border-color: var(--cinza);
+    background: rgba(0, 0, 0, 0.06);
+}
+
+.caractere.apagado .rotulo {
+    background: var(--cinza-claro);
+}
+
+.caractere.selecionado {
+    outline: 3px solid var(--tinta);
+    outline-offset: 2px;
+}
+
+.transcricao.desligada .caractere {
+    cursor: default;
+}
+
+@keyframes aparecer-caractere {
+    from { opacity: 0; transform: scale(1.4); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.transcricao-opcoes p {
+    margin: 0 0 6px;
+}
+
+.lista-opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.lista-opcoes .opcao {
+    min-width: 44px;
+    min-height: 44px;
+    font-weight: 700;
+}
+
+.lista-opcoes .opcao.atual {
+    background: var(--verde);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .faixa-scanner { display: none; }
+    .caractere { animation: none; opacity: 1; }
+}
+
+
+/* Menu do celular mais leve: barra mais estreita, letra menor e sem negrito
+   (só o conteúdo aberto fica em negrito). Os itens continuam fáceis de tocar. */
+@media (max-width: 860px) {
+    aside {
+        width: min(78vw, 290px);
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .menu-topo {
+        margin: calc(-12px - env(safe-area-inset-top)) -12px 10px;
+        padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+        top: calc(-12px - env(safe-area-inset-top));
+        font-size: 15px;
+    }
+
+    .menu-topo button {
+        width: 38px;
+        height: 38px;
+        font-size: 13pt;
+    }
+
+    aside #busca {
+        padding: 7px 10px;
+    }
+
+    aside .filtros {
+        gap: 5px;
+        margin: 8px 0 2px;
+    }
+
+    aside .filtros button {
+        min-height: 32px;
+        padding: 4px 10px;
+        font-size: 13px;
+    }
+
+    aside h3 {
+        margin: 14px 0 4px;
+        padding: 5px 10px;
+        font-size: 11.5px;
+        border-left-width: 4px;
+    }
+
+    aside h3:first-child {
+        margin-top: 10px;
+    }
+
+    .lista {
+        gap: 1px;
+    }
+
+    .lista a {
+        min-height: 38px;
+        padding: 5px 10px;
+        font-size: 14px;
+        font-weight: 400;
+    }
+
+    .lista a[aria-current="page"] {
+        font-weight: 700;
+    }
+}
+
+/* Tela principal no celular: letra um pouco menor (14 px em vez de 16 px), como no menu.
+   (A página não tem zoom, então o iPhone também não amplia ao tocar num campo.) */
+@media (max-width: 860px) {
+    :root {
+        --tamanho: 14px;
+        --tamanho-titulo: 19px;
+    }
+
+    #painel {
+        padding: 14px;
+    }
+
+    /* Botão "Conteúdos": no lugar dele, no começo da página, e rola junto com ela
+       (igual ao botão "Calculadoras"), sem ficar flutuando por cima do conteúdo */
+    .botao-menu {
+        position: static;
+        min-height: 40px;
+        padding: 6px 14px;
+    }
+
+    .botao-menu span {
+        font-size: 14pt;
+    }
+}
+
+/* Versão de computador mais leve: letra de 14 px (como no celular), menu sem negrito
+   (só o conteúdo aberto fica em negrito) e nomes dos módulos mais discretos. */
+@media (min-width: 861px) {
+    :root {
+        --tamanho: 14px;
+        --tamanho-titulo: 19px;
+    }
+
+    main {
+        grid-template-columns: 270px minmax(0, 1fr);
+    }
+
+    aside {
+        padding: 12px;
+    }
+
+    aside .filtros button {
+        min-height: 32px;
+        padding: 4px 10px;
+        font-size: 13px;
+    }
+
+    aside h3 {
+        margin: 14px 0 4px;
+        padding: 5px 10px;
+        font-size: 11.5px;
+        border-left-width: 4px;
+    }
+
+    .lista {
+        gap: 1px;
+    }
+
+    .lista a {
+        min-height: 34px;
+        padding: 5px 10px;
+        font-weight: 400;
+    }
+
+    .lista a[aria-current="page"] {
+        font-weight: 700;
+    }
+}

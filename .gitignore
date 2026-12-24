@@ -1,0 +1,30 @@
+# Ferramentas de teste local (ficam só no computador, não vão para o GitHub nem para o site)
+servidor-local.js
+Abrir site local.bat
+
+# Certificados e chaves: NUNCA enviar
+*.pem
+*.key
+*.crt
+*.jks
+*.keystore
+.quantixlab/
+
+# Cópias compactadas
+*.zip
+
+# Arquivos gerados (aplicativo Android / Node, no futuro)
+node_modules/
+android/
+ios/
+dist/
+www/
+
+# Configurações pessoais e lixo do sistema
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
+_teste/

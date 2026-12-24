@@ -1,0 +1,99 @@
+# Visual e celular
+
+Todo o visual está em **um arquivo só**: `css/estilo.css`. O site é **sempre claro** (fundo branco, letras pretas), mesmo com o celular no modo escuro.
+
+---
+
+## 1. Cores e fontes
+
+As cores e tamanhos ficam em variáveis no começo do arquivo (`:root`). Mudando ali, muda no site inteiro.
+
+| Variável | Valor | Uso |
+|---|---|---|
+| `--cinza` | `#898989` | linhas e bordas fortes, primeira curva dos gráficos |
+| `--cinza-claro` | `#D9D9D9` | bordas suaves e fundos de destaque |
+| `--vermelho` | `#FF4D4D` | erros, dúvidas, segunda curva, barrinha dos módulos |
+| `--verde` | `#4DFFBC` | botão escolhido, resposta, scanner, foco do teclado |
+| `--tinta` | `#000000` | letras e números |
+| `--fundo` / `--papel` | `#ffffff` | fundo da página e dos quadros |
+| `--fonte` | Arial, Helvetica, sans-serif | fonte do site todo |
+| `--tamanho` | 14 px (celular e computador) | tamanho da letra |
+| `--tamanho-titulo` | 19 px | só o nome "QuantixLab" |
+
+O valor base de `--tamanho` no `:root` é 12pt (16 px), mas os blocos do fim do arquivo baixam para **14 px** no celular (até 860 px) e no computador (a partir de 861 px). Para mudar o tamanho da letra do site, altere esses blocos.
+
+O nome **"QuantixLab"** do cabeçalho tem uma arte própria: "Lab" fica numa pílula verde, com um ícone de calculadora ao lado. Veja a seção "Arte do nome".
+
+---
+
+## 2. Organização do `estilo.css`
+
+| Seção | O que tem |
+|---|---|
+| Variáveis de tema | cores, fonte, tamanhos |
+| Cabeçalho / Arte do nome | topo da página e logotipo |
+| Layout principal | duas colunas no computador (menu de 270 px + calculadora), uma no celular |
+| Barra lateral / Menu de conteúdos no celular | lista, busca, filtros e o menu que desliza |
+| Painel, Fórmulas, Formulário, Resposta | o quadro da calculadora |
+| Gráfico e figuras | gráfico, botões de zoom, tela cheia, desenhos |
+| Passo a passo | modos, lista de passos, frações empilhadas, contas armadas, tabelas |
+| Rodapé | texto final e a linha de direitos autorais |
+| Página de foto ou arquivo | botões grandes, prévia, progresso, texto lido |
+| Scanner | moldura da câmera e recorte |
+| Conta escaneada | caixinhas dos caracteres, faixa verde, opções de troca |
+| Blocos finais (`@media`) | ajustes do celular e do computador (letra, menu, botão Conteúdos) |
+
+> Regras do fim do arquivo **ganham** das regras de cima com o mesmo seletor. Por isso os ajustes de tamanho estão no fim.
+
+---
+
+## 3. Celular
+
+O site é **responsivo**: o mesmo HTML se arruma em telas de 320 px até monitores grandes.
+
+| Largura | O que muda |
+|---|---|
+| até 860 px | uma coluna; a lista de conteúdos vira o **menu lateral** (☰ Conteúdos) |
+| até 480 px | listas de opções com letra de 11pt, para o texto caber |
+| até 360 px | listas de opções com letra de 10pt (celulares bem estreitos) |
+
+### Menu lateral (até 860 px)
+
+- O botão **☰ Conteúdos** fica no começo da página e rola junto com ela, como o botão "Calculadoras".
+- O menu desliza da esquerda, com largura `min(78vw, 290px)`, letra de 14 px e itens sem negrito (só o conteúdo aberto fica em negrito).
+- O topo do menu ("Conteúdos" e ✕) fica preso no alto ao rolar a lista.
+- Com o menu aberto, a página de trás não rola (`body.menu-aberto`).
+- Fecha com ✕, toque no fundo escuro, Esc ou ao escolher um conteúdo, que rola a página até a calculadora.
+- Abre já mostrando o conteúdo atual.
+
+### Toque
+
+- Botões e itens têm pelo menos 38–44 px de altura, para o dedo.
+- Campos que nunca são negativos abrem o **teclado numérico** (`inputmode="decimal"`).
+
+---
+
+## 4. Zoom da página desligado
+
+O zoom da página inteira foi desligado nas duas páginas. O zoom do **gráfico** continua funcionando.
+
+| Onde | Como |
+|---|---|
+| Android | `<meta name="viewport" content="…, maximum-scale=1, user-scalable=no">` |
+| Toque duplo | `html { touch-action: manipulation; }` |
+| iPhone (ignora o viewport) | `SemZoom` cancela os eventos `gesturestart`/`gesturechange` |
+| Computador | `SemZoom` cancela Ctrl + roda do mouse (e a pinça do touchpad) e Ctrl +, Ctrl −, Ctrl 0 |
+
+Ainda dá para ampliar pelo menu do navegador no computador (⋮ → Zoom), e no celular aumentando a letra nas configurações do aparelho. Isso é importante para quem enxerga pouco.
+
+Com a página sem zoom, o iPhone também deixa de ampliar ao tocar num campo, então os campos podem ter letra menor que 16 px.
+
+---
+
+## 5. Acessibilidade
+
+- Botões com `aria-label` (zoom do gráfico, fechar menu, caracteres do scanner).
+- O menu usa `aria-controls` e `aria-expanded`.
+- Animações (faixa do scanner, caracteres) são desligadas quando o sistema pede menos movimento (`prefers-reduced-motion`).
+- Contraste alto: letras pretas em fundo branco.
+- O site funciona pelo teclado (Tab, Enter, Esc).

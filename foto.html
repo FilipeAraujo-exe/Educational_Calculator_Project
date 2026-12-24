@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="color-scheme" content="only light">
+    <title>QuantixLab · Resolver por foto ou arquivo</title>
+    <meta name="description" content="QuantixLab: tire uma foto da questão ou envie um arquivo e veja a resposta com a conta passo a passo.">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+
+<body>
+    <header>
+        <div class="conteiner">
+            <h1 class="logo" aria-label="QuantixLab">
+                <!-- Arte do nome: uma calculadora com visor verde e teclas da paleta -->
+                <svg class="logo-icone" viewBox="0 0 48 48" aria-hidden="true">
+                    <rect class="logo-corpo" x="9" y="3" width="30" height="42" rx="5"/>
+                    <rect class="logo-visor" x="13" y="7.5" width="22" height="10" rx="2"/>
+                    <text class="logo-numero" x="32.5" y="15.5">123</text>
+                    <rect class="logo-tecla" x="13" y="21" width="6" height="5" rx="1.2"/>
+                    <rect class="logo-tecla" x="21" y="21" width="6" height="5" rx="1.2"/>
+                    <rect class="logo-tecla-op" x="29" y="21" width="6" height="5" rx="1.2"/>
+                    <rect class="logo-tecla" x="13" y="28" width="6" height="5" rx="1.2"/>
+                    <rect class="logo-tecla" x="21" y="28" width="6" height="5" rx="1.2"/>
+                    <rect class="logo-tecla-op" x="29" y="28" width="6" height="5" rx="1.2"/>
+                    <rect class="logo-tecla" x="13" y="35" width="6" height="5" rx="1.2"/>
+                    <rect class="logo-tecla" x="21" y="35" width="6" height="5" rx="1.2"/>
+                    <rect class="logo-tecla-igual" x="29" y="35" width="6" height="5" rx="1.2"/>
+                </svg>
+                <span class="logo-nome">Quantix<span class="logo-lab">Lab</span></span>
+            </h1>
+            <p>
+                Tire uma foto da questão ou envie um arquivo (imagem, PDF ou texto). O QuantixLab lê a conta
+                e mostra a resposta com o passo a passo. Funciona melhor com contas impressas ou digitadas e bem iluminadas.
+            </p>
+            <nav class="abas" aria-label="Páginas">
+                <a href="index.html">Calculadoras</a>
+                <a href="foto.html" aria-current="page">Resolver por foto ou arquivo</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="pagina-unica">
+        <section id="painel" class="painel-foto">
+            <h2>Resolver por foto ou arquivo</h2>
+            <p class="dica-foto">
+                Enquadre só a conta, com boa luz e a folha reta. A leitura acontece no seu aparelho:
+                a foto não é enviada para ninguém.
+            </p>
+
+            <div class="botoes-foto">
+                <button class="botao botao-grande" id="abrir-camera" type="button">Tirar foto</button>
+                <!-- Reserva: se o navegador não deixar usar a câmera ao vivo, abre o app da câmera -->
+                <input id="entrada-camera" type="file" accept="image/*" capture="environment" hidden>
+                <label class="botao botao-grande">
+                    Escolher arquivo
+                    <input id="entrada-arquivo" type="file" accept="image/*,.pdf,application/pdf,.txt,text/plain" hidden>
+                </label>
+            </div>
+
+            <div id="camera" class="camera" hidden>
+                <div class="visor" id="visor">
+                    <video id="camera-video" playsinline muted></video>
+                    <!-- Moldura do scanner: a conta deve ficar aqui dentro -->
+                    <div class="moldura" aria-hidden="true"><span>Coloque a conta aqui</span></div>
+                </div>
+                <p class="dica-camera">Encaixe a conta dentro do retângulo verde, com a folha reta e boa luz, e toque em <b>Fotografar</b>.</p>
+                <div class="botoes-camera">
+                    <button class="botao botao-grande" id="fotografar" type="button">Fotografar</button>
+                    <button class="botao" id="trocar-camera" type="button">Trocar câmera</button>
+                    <button class="botao" id="fechar-camera" type="button">Cancelar</button>
+                </div>
+            </div>
+
+            <!-- Recorte: o aluno ajusta o retângulo para deixar só a conta -->
+            <div id="recorte" class="recorte" hidden>
+                <p class="dica-camera">Arraste os cantos verdes para deixar <b>só a conta</b> dentro do retângulo.</p>
+                <div class="recorte-area" id="recorte-area"></div>
+                <div class="botoes-camera">
+                    <button class="botao botao-grande" id="ler-recorte" type="button">Ler a conta</button>
+                    <button class="botao" id="ler-tudo" type="button">Ler a foto inteira</button>
+                    <button class="botao" id="cancelar-recorte" type="button">Cancelar</button>
+                </div>
+            </div>
+
+            <div id="previa" class="previa" hidden></div>
+
+            <div id="progresso" class="progresso" hidden>
+                <p id="progresso-texto"></p>
+                <div class="trilho"><div id="progresso-barra"></div></div>
+            </div>
+
+            <label class="campo largo texto-lido">
+                <span>Texto lido (corrija aqui se a leitura errar algo, ou digite a questão)</span>
+                <textarea id="texto-lido" rows="4" spellcheck="false" placeholder="Ex.: x² − 5x + 6 = 0"></textarea>
+            </label>
+            <button class="botao" id="resolver" type="button">Resolver</button>
+
+            <div id="saida" hidden>
+                <p id="entendido" class="entendido"></p>
+
+                <div id="resposta">
+                    <p class="rotulo">Resposta</p>
+                    <div class="valor"></div>
+                </div>
+
+                <div id="grafico" hidden></div>
+                <div id="figura"></div>
+
+                <div class="cabecalho-passos">
+                    <h3>Passo a passo</h3>
+                    <div class="modos" id="modos" role="group" aria-label="Como mostrar o passo a passo"></div>
+                    <button class="botao" id="abrir-calculadora" type="button" hidden>Abrir na calculadora</button>
+                </div>
+                <ol id="passos"></ol>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            A leitura de fotos usa a biblioteca gratuita Tesseract.js e precisa de internet na primeira vez.
+            Problemas escritos só com palavras ainda não são entendidos: digite a conta no campo de texto.
+        </p>
+        <p class="direitos">
+            © 2026 QuantixLab · Criado por Filipe Araujo · Site gratuito. Pode usar, compartilhar e adaptar dando o crédito,
+            mas <strong>não pode vender</strong> nem cobrar por ele.
+            Licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br" target="_blank" rel="noopener license">Creative Commons BY-NC-SA 4.0</a>.
+        </p>
+    </footer>
+
+    <!-- Utilitários -->
+    <script src="js/utilitarios/ErroEntrada.js"></script>
+    <script src="js/utilitarios/Matematica.js"></script>
+    <script src="js/utilitarios/Formatador.js"></script>
+    <script src="js/utilitarios/Leitor.js"></script>
+    <script src="js/utilitarios/ContaArmada.js"></script>
+
+    <!-- Núcleo (classes base) -->
+    <script src="js/nucleo/Campo.js"></script>
+    <script src="js/nucleo/Resultado.js"></script>
+    <script src="js/nucleo/BibliotecaFormulas.js"></script>
+    <script src="js/nucleo/Conteudo.js"></script>
+    <script src="js/nucleo/Catalogo.js"></script>
+    <script src="js/nucleo/AvaliadorExpressao.js"></script>
+
+    <!-- Visual -->
+    <script src="js/visual/Desenhos.js"></script>
+    <script src="js/visual/Grafico.js"></script>
+
+    <!-- Conteúdos: Fundamental I -->
+    <script src="js/conteudos/fundamental1/QuatroOperacoes.js"></script>
+    <script src="js/conteudos/fundamental1/Tabuada.js"></script>
+    <script src="js/conteudos/fundamental1/DivisoresMultiplos.js"></script>
+    <script src="js/conteudos/fundamental1/Fracoes.js"></script>
+    <script src="js/conteudos/fundamental1/ValorPosicional.js"></script>
+    <script src="js/conteudos/fundamental1/ConversaoUnidades.js"></script>
+    <script src="js/conteudos/fundamental1/GraficoBarras.js"></script>
+
+    <!-- Conteúdos: Fundamental II -->
+    <script src="js/conteudos/fundamental2/MmcMdc.js"></script>
+    <script src="js/conteudos/fundamental2/Fatoracao.js"></script>
+    <script src="js/conteudos/fundamental2/Potenciacao.js"></script>
+    <script src="js/conteudos/fundamental2/Radiciacao.js"></script>
+    <script src="js/conteudos/fundamental2/NotacaoCientifica.js"></script>
+    <script src="js/conteudos/fundamental2/FracaoGeratriz.js"></script>
+    <script src="js/conteudos/fundamental2/Porcentagem.js"></script>
+    <script src="js/conteudos/fundamental2/RegraDeTres.js"></script>
+    <script src="js/conteudos/fundamental2/Equacao1Grau.js"></script>
+    <script src="js/conteudos/fundamental2/Trinomio.js"></script>
+    <script src="js/conteudos/fundamental2/ExpressaoNumerica.js"></script>
+    <script src="js/conteudos/fundamental2/AngulosPoligonos.js"></script>
+    <script src="js/conteudos/fundamental2/AreaPerimetro.js"></script>
+    <script src="js/conteudos/fundamental2/Solidos.js"></script>
+    <script src="js/conteudos/fundamental2/Pitagoras.js"></script>
+    <script src="js/conteudos/fundamental2/TalesSemelhanca.js"></script>
+    <script src="js/conteudos/fundamental2/Estatistica.js"></script>
+    <script src="js/conteudos/fundamental2/Imc.js"></script>
+
+    <!-- Conteúdos: Ensino Médio -->
+    <script src="js/conteudos/medio/Bhaskara.js"></script>
+    <script src="js/conteudos/medio/Sistema2x2.js"></script>
+    <script src="js/conteudos/medio/FuncaoExponencial.js"></script>
+    <script src="js/conteudos/medio/Logaritmo.js"></script>
+    <script src="js/conteudos/medio/ProgressaoAritmetica.js"></script>
+    <script src="js/conteudos/medio/ProgressaoGeometrica.js"></script>
+    <script src="js/conteudos/medio/Trigonometria.js"></script>
+    <script src="js/conteudos/medio/Triangulos.js"></script>
+    <script src="js/conteudos/medio/Probabilidade.js"></script>
+    <script src="js/conteudos/medio/Dispersao.js"></script>
+    <script src="js/conteudos/medio/Combinatoria.js"></script>
+    <script src="js/conteudos/medio/Juros.js"></script>
+    <script src="js/conteudos/medio/TaxasAcumuladas.js"></script>
+    <script src="js/conteudos/medio/TributosFinanciamento.js"></script>
+    <script src="js/conteudos/medio/RetaDoisPontos.js"></script>
+    <script src="js/conteudos/medio/Determinante.js"></script>
+    <script src="js/conteudos/medio/ResistenciaTermica.js"></script>
+
+    <!-- Leitura de foto e arquivo -->
+    <script src="js/leitura/InterpretadorQuestao.js"></script>
+    <script src="js/leitura/LeitorDeArquivo.js"></script>
+    <script src="js/leitura/LeitorDeCaracteres.js"></script>
+    <script src="js/leitura/VisorDeCaracteres.js"></script>
+    <script src="js/leitura/Recorte.js"></script>
+    <script src="js/leitura/Camera.js"></script>
+
+    <!-- Interface -->
+    <script src="js/interface/SemZoom.js"></script>
+    <script src="js/interface/Armazenamento.js"></script>
+    <script src="js/interface/PainelResultado.js"></script>
+    <script src="js/interface/PaginaFoto.js"></script>
+
+    <!-- Ponto de entrada -->
+    <script src="js/CatalogoPadrao.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            new PaginaFoto(CatalogoPadrao.criar(), new Armazenamento()).iniciar();
+        });
+    </script>
+</body>
+
+</html>

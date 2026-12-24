@@ -1,0 +1,24 @@
+QuantixLab
+© 2026 QuantixLab · Criado por Filipe Araujo
+
+Este site é gratuito e está sob a licença
+Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0).
+
+Em resumo, qualquer pessoa pode:
+  - usar, copiar e compartilhar o site, em qualquer meio;
+  - adaptar e criar versões a partir dele.
+
+Desde que:
+  - dê o crédito ao QuantixLab e a Filipe Araujo e indique se fez mudanças (Atribuição);
+  - NÃO use para fins comerciais: não pode vender o site, cobrar pelo acesso
+    nem vender versões adaptadas (NãoComercial);
+  - distribua as adaptações com esta mesma licença (CompartilhaIgual).
+
+Texto completo da licença:
+  https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.pt
+Resumo em português:
+  https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br
+
+Bibliotecas de terceiros usadas pelo site (carregadas da internet, com as licenças delas):
+  - Tesseract.js (leitura de fotos): licença Apache 2.0
+  - PDF.js (leitura de PDF): licença Apache 2.0
