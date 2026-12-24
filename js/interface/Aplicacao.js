@@ -57,6 +57,10 @@ class Aplicacao {
 
     ligarEventos() {
         window.addEventListener('hashchange', () => this.abrirPeloEndereco());
+        // Voltar e avançar do navegador entre as páginas próprias das calculadoras.
+        window.addEventListener('popstate', () => {
+            if (this.idDoCaminho()) this.abrirPeloEndereco();
+        });
 
         this.el.busca.addEventListener('input', (evento) => {
             this.estado.busca = evento.target.value;
@@ -71,8 +75,15 @@ class Aplicacao {
         });
 
         this.el.lista.addEventListener('click', (evento) => {
+            const link = evento.target.closest('a[data-id]');
+            if (!link) return;
+            // Troca de calculadora sem recarregar a página (Ctrl+clique continua abrindo em outra aba).
+            if (!evento.ctrlKey && !evento.metaKey && !evento.shiftKey && evento.button === 0) {
+                evento.preventDefault();
+                this.irPara(link.dataset.id, link.getAttribute('href'));
+            }
             // No celular, fecha o menu e mostra a calculadora do começo.
-            if (evento.target.closest('a') && this.celular.matches) {
+            if (this.celular.matches) {
                 this.fecharMenu();
                 setTimeout(() => this.el.painel.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
             }
@@ -145,13 +156,52 @@ class Aplicacao {
     }
 
     abrirPeloEndereco() {
-        const id = location.hash.slice(1);
-        if (this.catalogo.buscar(id)) {
+        // #bhaskara (endereço antigo), calculadora/bhaskara (página própria) ou o conteúdo da página.
+        const candidatos = [location.hash.slice(1), this.idDoCaminho(), document.body.dataset.conteudo];
+        const id = candidatos.find((candidato) => candidato && this.catalogo.buscar(candidato));
+        if (id) {
             this.estado.conteudoId = id;
         }
         this.renderizarLista();
         this.renderizarFormulario();
         this.salvar();
+    }
+
+    /** "bhaskara" em .../calculadora/bhaskara ou .../calculadora/bhaskara.html. */
+    idDoCaminho() {
+        const partes = location.pathname.split('/');
+        if (partes[partes.length - 2] !== Conteudo.PASTA) return '';
+        return decodeURIComponent(partes.pop().replace(/\.html$/, ''));
+    }
+
+    /** Endereço da página própria do conteúdo, a partir da página atual. */
+    enderecoDe(conteudo) {
+        // Dentro da pasta das calculadoras, as outras ficam ao lado; na página inicial, dentro da pasta.
+        const pasta = this.idDoCaminho() ? '' : `${Conteudo.PASTA}/`;
+        // Aberto direto do computador (file://) precisa do .html; no site, o endereço fica limpo.
+        const extensao = location.protocol === 'file:' ? '.html' : '';
+        return `${pasta}${conteudo.id}${extensao}`;
+    }
+
+    irPara(id, endereco) {
+        if (!this.catalogo.buscar(id)) return;
+        if (!this.idDoCaminho()) {
+            // Na página inicial, troca só o #: os links e arquivos da página continuam valendo.
+            location.hash = id;
+            return;
+        }
+        history.pushState(null, '', endereco);
+        this.estado.conteudoId = id;
+        this.renderizarLista();
+        this.renderizarFormulario();
+        this.salvar();
+    }
+
+    /** Título e descrição da aba (e do Google) conforme a calculadora aberta. */
+    atualizarCabecalho(conteudo) {
+        if (!this.idDoCaminho() && !location.hash) return;
+        document.title = conteudo.tituloDaPagina;
+        document.querySelector('meta[name="description"]')?.setAttribute('content', conteudo.descricaoDaPagina);
     }
 
     aoDigitar(entrada) {
@@ -196,7 +246,7 @@ class Aplicacao {
             const links = doNivel
                 .map((conteudo) => {
                     const atual = conteudo.id === this.estado.conteudoId ? ' aria-current="page"' : '';
-                    return `<a href="#${conteudo.id}"${atual}>${conteudo.nome}</a>`;
+                    return `<a href="${this.enderecoDe(conteudo)}" data-id="${conteudo.id}"${atual}>${conteudo.nome}</a>`;
                 })
                 .join('');
             html += `<h3>${Conteudo.NIVEIS[nivel]}</h3><div class="lista">${links}</div>`;
@@ -214,6 +264,7 @@ class Aplicacao {
         this.el.nivel.textContent = conteudo.nomeDoNivel;
         this.el.titulo.textContent = conteudo.nome;
         this.el.descricao.textContent = conteudo.descricao;
+        this.atualizarCabecalho(conteudo);
 
         const campos = conteudo.campos
             .map((campo) => {

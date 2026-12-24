@@ -6,6 +6,7 @@
  *   2. No construtor, chame super({ id, nivel, nome, descricao, campos }).
  *   3. Implemente calcular(valores), devolvendo um Resultado.
  *   4. Registre a classe em js/CatalogoPadrao.js e adicione o <script> no index.html e no foto.html.
+ *   5. Rode "node ferramentas/gerar-paginas.js" para criar a página própria dele (calculadora/<id>.html).
  */
 class Conteudo {
     static NIVEIS = {
@@ -28,6 +29,19 @@ class Conteudo {
 
     get nomeDoNivel() {
         return Conteudo.NIVEIS[this.nivel];
+    }
+
+    /** Pasta das páginas próprias de cada conteúdo (geradas por ferramentas/gerar-paginas.js). */
+    static PASTA = 'calculadora';
+
+    /** Título da página própria do conteúdo: é o texto azul que aparece no Google. */
+    get tituloDaPagina() {
+        return `Calculadora de ${this.nome} com passo a passo | QuantixLab`;
+    }
+
+    /** Descrição da página própria: é o texto que aparece embaixo do título no Google. */
+    get descricaoDaPagina() {
+        return `${this.descricao} Grátis, sem cadastro, com a conta montada passo a passo (${this.nomeDoNivel}).`;
     }
 
     /**

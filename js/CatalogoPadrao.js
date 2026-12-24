@@ -37,6 +37,8 @@ class CatalogoPadrao {
             new Imc(),
 
             // Ensino Médio
+            new FuncaoAfim(),
+            new FuncaoQuadratica(),
             new Bhaskara(),
             new Sistema2x2(),
             new FuncaoExponencial(),

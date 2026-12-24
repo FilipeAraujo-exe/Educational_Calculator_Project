@@ -19,7 +19,7 @@ Por isso **a ordem dos `<script>` importa**: uma classe só pode usar outra que 
 1. `utilitarios/`: ferramentas sem dependências (`ErroEntrada`, `Matematica`, `Formatador`, `Leitor`, `ContaArmada`)
 2. `nucleo/`: classes base (`Campo`, `Resultado`, `BibliotecaFormulas`, `Conteudo`, `Catalogo`, `AvaliadorExpressao`)
 3. `visual/`: `Desenhos`, `Grafico`
-4. `conteudos/`: as 42 calculadoras
+4. `conteudos/`: as 44 calculadoras
 5. `interface/`: `SemZoom`, `Armazenamento`, `PainelResultado`, `Aplicacao`
 6. `CatalogoPadrao.js` e, por último, `main.js`
 
@@ -38,7 +38,7 @@ O `foto.html` carrega os mesmos utilitários, núcleo, visual e conteúdos, mais
       │           │                                         │         │
       │      CatalogoPadrao → Catalogo ← ───────────────────┤   VisorDeCaracteres
       │                          │                          │
-      │                 42 × Conteudo (subclasses)    InterpretadorQuestao
+      │                 44 × Conteudo (subclasses)    InterpretadorQuestao
       │                          │ calcular(valores)
       │                          ▼
       └──────────────► PainelResultado ◄── Resultado (resposta, passos, gráfico, figura)
@@ -97,7 +97,7 @@ Se a `conta` não for informada, `Resultado.extrairConta()` tira as frases de ex
 
 ### `js/conteudos/`
 
-As 42 calculadoras, uma classe por arquivo, separadas em `fundamental1/`, `fundamental2/` e `medio/`. Todas herdam de `Conteudo`. Lista completa em [02-lista-de-calculadoras.md](02-lista-de-calculadoras.md). Para criar uma nova, veja [04-como-criar-uma-calculadora.md](04-como-criar-uma-calculadora.md).
+As 44 calculadoras, uma classe por arquivo, separadas em `fundamental1/`, `fundamental2/` e `medio/`. Todas herdam de `Conteudo`. Lista completa em [02-lista-de-calculadoras.md](02-lista-de-calculadoras.md). Para criar uma nova, veja [04-como-criar-uma-calculadora.md](04-como-criar-uma-calculadora.md).
 
 ### `js/interface/`
 

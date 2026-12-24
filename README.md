@@ -4,7 +4,7 @@
 
 O aluno escolhe o conteúdo, digita os números e vê a resposta com a **conta montada, as fórmulas, os gráficos e o passo a passo**, do jeito que se faz no caderno. Também dá para **tirar uma foto da questão** (ou enviar um arquivo) e o site lê a conta e resolve.
 
-- 42 calculadoras, separadas em Fundamental I, Fundamental II e Ensino Médio
+- 44 calculadoras, separadas em Fundamental I, Fundamental II e Ensino Médio
 - Passo a passo em dois modos: **Só a conta** e **Explicação detalhada**
 - Gráficos com zoom (pinça, botões e Ctrl + roda) e tela cheia
 - Resolver por foto: scanner com moldura, recorte e leitura caractere por caractere
@@ -26,7 +26,7 @@ O aluno escolhe o conteúdo, digita os números e vê a resposta com a **conta m
 | Arquivo | Para quem | O que tem |
 |---|---|---|
 | [01 · Manual do usuário](docs/01-manual-do-usuario.md) | alunos e professores | como usar cada parte do site |
-| [02 · Lista de calculadoras](docs/02-lista-de-calculadoras.md) | todos | as 42 calculadoras, com o que cada uma faz |
+| [02 · Lista de calculadoras](docs/02-lista-de-calculadoras.md) | todos | as 44 calculadoras, com o que cada uma faz |
 | [03 · Arquitetura do código](docs/03-arquitetura.md) | quem vai mexer no código | pastas, classes e como as partes se ligam |
 | [04 · Como criar uma calculadora](docs/04-como-criar-uma-calculadora.md) | quem vai mexer no código | passo a passo com exemplo completo |
 | [05 · Leitura por foto](docs/05-leitura-por-foto.md) | quem vai mexer no código | câmera, recorte, leitura e interpretação da questão |
@@ -47,11 +47,14 @@ projeto Calculadora/
 │   ├── utilitarios/        ferramentas: ler números, formatar, contas armadas
 │   ├── nucleo/             classes base: Conteudo, Campo, Resultado, Catalogo…
 │   ├── visual/             gráficos e desenhos (SVG)
-│   ├── conteudos/          as 42 calculadoras (fundamental1, fundamental2, medio)
+│   ├── conteudos/          as 44 calculadoras (fundamental1, fundamental2, medio)
 │   ├── leitura/            foto, câmera, scanner e interpretação da questão
 │   ├── interface/          liga tudo na página (Aplicacao, PaginaFoto…)
 │   ├── CatalogoPadrao.js   lista de calculadoras, na ordem do menu
 │   └── main.js             começa a página principal
+├── calculadora/           uma página por calculadora, para o Google (gerada, não editar)
+├── ferramentas/            gerar-paginas.js (páginas e sitemap) e gerar-icones.js
+├── favicon.svg …           ícone do site (também em PNG)
 ├── docs/                   esta documentação
 ├── servidor-local.js       servidor para testar (só na cópia local, fora do GitHub)
 ├── Abrir site local.bat    liga o servidor com dois cliques (Windows, só na cópia local)

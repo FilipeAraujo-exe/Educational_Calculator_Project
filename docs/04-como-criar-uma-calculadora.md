@@ -8,6 +8,7 @@ Este guia cria, do zero, uma calculadora de **Velocidade média** (v = d ÷ t) p
 2. Escrever as fórmulas em `BibliotecaFormulas`
 3. Registrar no `CatalogoPadrao`
 4. Colocar o `<script>` no `index.html` **e** no `foto.html`
+5. Gerar a página própria dela: `node ferramentas/gerar-paginas.js`
 5. Testar
 
 ---
@@ -139,7 +140,17 @@ No `index.html` **e** no `foto.html`, junto dos outros conteúdos do Fundamental
 
 ---
 
-## Passo 5 · Testar
+## Passo 5 · Gerar a página própria (para o Google)
+
+Na pasta do projeto, rode:
+
+```powershell
+node ferramentas/gerar-paginas.js
+```
+
+Ele cria `calculadora/<id>.html`, com título e descrição próprios para o Google, e atualiza o `sitemap.xml`. O título é `Calculadora de <nome> com passo a passo | QuantixLab` e a descrição sai da `descricao` da classe: escreva-a com as palavras que as pessoas pesquisam. Rode de novo sempre que mudar o `index.html` ou o nome ou a descrição de uma calculadora. Não edite a pasta `calculadora/` à mão.
+
+## Passo 6 · Testar
 
 1. Abra `index.html#velocidade-media`.
 2. Confira a resposta com os valores iniciais (150 km em 2 h = 75 km/h).

@@ -207,6 +207,19 @@ class BibliotecaFormulas {
                 'D<sub>y</sub> = a₁c₂ − a₂c₁',
                 `x = ${fr('D<sub>x</sub>', 'D')}; y = ${fr('D<sub>y</sub>', 'D')}`,
             ],
+            'funcao-1-grau': [
+                'f(x) = ax + b',
+                `Zero da função: ax + b = 0 → x = ${fr('−b', 'a')}`,
+                'a > 0: crescente; a < 0: decrescente; a = 0: constante',
+                'b: ponto onde a reta corta o eixo y, (0; b)',
+            ],
+            'funcao-2-grau': [
+                'f(x) = ax² + bx + c',
+                'Δ = b² − 4ac',
+                `Zeros: x = ${fr('−b ± √Δ', '2a')}`,
+                `Vértice: x<sub>v</sub> = ${fr('−b', '2a')}; y<sub>v</sub> = ${fr('−Δ', '4a')}`,
+                'a > 0: mínimo em y<sub>v</sub>; a < 0: máximo em y<sub>v</sub>',
+            ],
             exponencial: [
                 'f(x) = a · b<sup>x</sup> (b > 0 e b ≠ 1)',
                 'Com a > 0: crescente se b > 1; decrescente se 0 < b < 1',

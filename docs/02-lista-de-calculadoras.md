@@ -1,6 +1,6 @@
 # Lista de calculadoras
 
-São **42 calculadoras**, na mesma ordem do menu. A coluna **Endereço** é o final do link que abre direto aquela calculadora. Exemplo: `index.html#porcentagem`.
+São **44 calculadoras**, na mesma ordem do menu. A coluna **Endereço** é o final do link da página própria daquela calculadora. Exemplo: `quantixlab.netlify.app/calculadora/porcentagem`. O endereço antigo, `index.html#porcentagem`, continua funcionando.
 
 Cada calculadora é uma classe em `js/conteudos/<módulo>/<Arquivo>.js`.
 
@@ -41,10 +41,12 @@ Cada calculadora é uma classe em `js/conteudos/<módulo>/<Arquivo>.js`.
 | Média, mediana e moda | `estatistica` | `Estatistica.js` | Medidas de tendência central de uma lista | — |
 | IMC | `imc` | `Imc.js` | IMC = massa ÷ altura² e faixa de classificação para adultos | — |
 
-## Ensino Médio (17)
+## Ensino Médio (19)
 
 | Calculadora | Endereço | Arquivo | O que faz | Opções |
 |---|---|---|---|---|
+| Função do 1º grau (função afim) | `funcao-1-grau` | `FuncaoAfim.js` | f(x) = ax + b: valor de f(x), zero da função, crescente ou decrescente, estudo do sinal e gráfico da reta | — |
+| Função do 2º grau (função quadrática) | `funcao-2-grau` | `FuncaoQuadratica.js` | f(x) = ax² + bx + c: valor de f(x), zeros, vértice, máximo ou mínimo, conjunto imagem, estudo do sinal e parábola | — |
 | Equação do 2º grau (Bhaskara) | `bhaskara` | `Bhaskara.js` | Completas e incompletas, com parábola, raízes e vértice | completa / ax² + bx = 0 / ax² + c = 0 |
 | Sistema de equações 2×2 | `sistema` | `Sistema2x2.js` | Regra de Cramer | — |
 | Função exponencial | `exponencial` | `FuncaoExponencial.js` | f(x) = a · bˣ, gráfico, crescente ou decrescente | — |

@@ -138,3 +138,17 @@ O que já existe no computador de desenvolvimento: Node 24, npm e Java 17. Falta
 2. Gere a pasta sem os arquivos de teste local.
 3. Netlify → Deploys → arraste a pasta nova.
 4. Se o navegador de alguém mostrar a versão antiga, peça para recarregar (no celular: puxar a página para baixo; no computador: Ctrl + Shift + R).
+
+---
+
+## Aparecer no Google
+
+Cada calculadora tem uma página própria, como `quantixlab.netlify.app/calculadora/funcao-1-grau`, com:
+
+- **título e descrição próprios**, que são o texto azul e o resumo do resultado no Google;
+- **ícone** (`favicon.svg`, `favicon-48.png`, `apple-touch-icon.png`), que é a bolinha ao lado do nome do site;
+- **dados estruturados** (JSON-LD), que dizem ao Google o nome do site ("QuantixLab"), que é uma calculadora educacional gratuita e o caminho QuantixLab › nível › calculadora.
+
+As páginas e o `sitemap.xml` são gerados por `node ferramentas/gerar-paginas.js`. Depois de criar ou mudar uma calculadora, rode-o, faça commit e push.
+
+No **Google Search Console**, depois de publicar, reenvie o sitemap em **Sitemaps** (`sitemap.xml`). O Google leva de dias a semanas para mostrar páginas novas, e o ícone e o nome do site costumam aparecer depois disso.
