@@ -24,9 +24,9 @@ class Aplicacao {
 
         const $ = (id) => document.getElementById(id);
         this.el = {
-            busca: $('busca'),
+            busca: $('qx-pesquisa'),
             filtros: $('filtros'),
-            lista: $('lista'),
+            lista: $('qx-itens'),
             painel: $('painel'),
             nivel: $('nivel'),
             titulo: $('titulo'),

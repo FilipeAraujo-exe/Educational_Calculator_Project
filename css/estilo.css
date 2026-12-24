@@ -271,7 +271,7 @@ aside {
     }
 }
 
-#busca {
+#qx-pesquisa {
     width: 100%;
     font: inherit;
     font-size: var(--tamanho);
@@ -470,7 +470,7 @@ form {
 
 .campo input:focus,
 .campo select:focus,
-#busca:focus {
+#qx-pesquisa:focus {
     outline: 3px solid var(--marca-texto);
     outline-offset: 1px;
     border-color: var(--tinta);
@@ -1349,7 +1349,7 @@ main.pagina-unica {
         font-size: 13pt;
     }
 
-    aside #busca {
+    aside #qx-pesquisa {
         padding: 7px 10px;
     }
 
