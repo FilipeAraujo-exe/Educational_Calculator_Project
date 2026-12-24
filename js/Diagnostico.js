@@ -72,11 +72,23 @@
             ...['#qx-pesquisa', '#qx-itens'].map(quemEsconde),
             `Folhas de estilo: ${[...document.styleSheets].map((f) => f.href ? f.href.split('/').slice(-2).join('/') : `<style> ${f.ownerNode?.id || ''}`).join(', ')}`,
             ...[...document.querySelectorAll('style')].map((s, i) => {
-                const texto = s.textContent || '';
-                const attrs = [...s.attributes].map((a) => `${a.name}=${a.value.slice(0, 30)}`).join(' ');
-                // Só os trechos que podem pegar a barra de conteúdos (aside, nav, input, search…).
-                const trechos = texto.split('}').filter((r) => /aside|nav|input|search|qx-|menu|conte|\[aria|\[type|\[id|\[role|lista|busca/i.test(r)).map((r) => r.trim().slice(0, 160)).slice(0, 12);
-                return `<style> extra ${i + 1} (${attrs || 'sem atributos'}; ${texto.length} letras; pai=${s.parentNode?.nodeName}): ${trechos.join(' } ') || texto.slice(0, 400)}`;
+                // Testa cada seletor do estilo injetado contra a busca e a lista.
+                const texto = (s.textContent || '').replace(/\/\*[\s\S]*?\*\//g, '');
+                const alvos = ['#qx-pesquisa', '#qx-itens', 'aside'].map((q) => [q, document.querySelector(q)]);
+                const pegam = [];
+                for (const bloco of texto.split('}')) {
+                    const seletores = bloco.split('{')[0];
+                    for (const sel of seletores.split(/,(?![^(]*\))/)) {
+                        const limpo = sel.trim();
+                        if (!limpo) continue;
+                        for (const [nome, el] of alvos) {
+                            let casa = false;
+                            try { casa = el && el.matches(limpo); } catch (e) { /* seletor inválido */ }
+                            if (casa) pegam.push(`${nome} ← ${limpo.slice(0, 150)}`);
+                        }
+                    }
+                }
+                return `<style> extra ${i + 1} (${texto.length} letras): ${pegam.length ? '\n   ' + pegam.slice(0, 15).join('\n   ') : 'nenhum seletor pega'}`;
             }),
             `Atributos do html:${[...document.documentElement.attributes].map((a) => a.name + '=' + a.value.slice(0, 40)).join(' ')}`,
             `Atributos do body: ${[...document.body.attributes].map((a) => a.name + '=' + a.value.slice(0, 40)).join(' ') || 'nenhum'}`,
