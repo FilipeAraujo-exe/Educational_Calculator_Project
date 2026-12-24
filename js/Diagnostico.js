@@ -24,6 +24,33 @@
             `transform=${cs.transform} opacity=${cs.opacity} filhos=${el.children.length}`;
     }
 
+    /** Procura, nas folhas de estilo da página, as regras que deixam o elemento com display: none. */
+    function quemEsconde(seletor) {
+        const el = document.querySelector(seletor);
+        if (!el) return `${seletor}: não existe`;
+        const achadas = [];
+        const visitar = (regras, onde) => {
+            for (const regra of regras) {
+                if (regra.cssRules && !regra.selectorText) {
+                    const cond = regra.conditionText || regra.media?.mediaText || '';
+                    visitar(regra.cssRules, `${onde} @${cond}`);
+                    continue;
+                }
+                if (!regra.selectorText || !regra.style) continue;
+                let casa = false;
+                try { casa = el.matches(regra.selectorText); } catch (e) { /* seletor que o navegador não entende */ }
+                if (casa && (regra.style.display || regra.style.visibility)) {
+                    achadas.push(`${regra.selectorText} {display:${regra.style.display || '-'}${regra.style.getPropertyPriority('display') ? ' !important' : ''}} em ${onde}`);
+                }
+            }
+        };
+        for (const folha of document.styleSheets) {
+            const nome = folha.href ? folha.href.split('/').pop() : `<style>${folha.ownerNode?.id ? '#' + folha.ownerNode.id : ''}`;
+            try { visitar(folha.cssRules, nome); } catch (e) { achadas.push(`${nome}: não deu para ler`); }
+        }
+        return `${seletor} hidden=${el.hidden} style="${el.getAttribute('style') || ''}" classe="${el.className}" regras: ${achadas.join(' ; ') || 'nenhuma da página (vem de fora: extensão ou navegador)'}`;
+    }
+
     function mostrar() {
         const consultas = [
             '(min-width: 861px), (min-width: 601px) and (not (pointer: coarse))',
@@ -42,6 +69,10 @@
             medir('#qx-itens'),
             medir('.lista a'),
             `classes do body: "${document.body.className}"  aside: "${document.querySelector('aside')?.className}"`,
+            ...['#qx-pesquisa', '#qx-itens'].map(quemEsconde),
+            `Folhas de estilo: ${[...document.styleSheets].map((f) => f.href ? f.href.split('/').slice(-2).join('/') : `<style> ${f.ownerNode?.id || ''}`).join(', ')}`,
+            `Atributos do html: ${[...document.documentElement.attributes].map((a) => a.name + '=' + a.value.slice(0, 40)).join(' ')}`,
+            `Atributos do body: ${[...document.body.attributes].map((a) => a.name + '=' + a.value.slice(0, 40)).join(' ') || 'nenhum'}`,
             `Erros: ${erros.length ? erros.join(' | ') : 'nenhum'}`,
         ];
         const caixa = document.createElement('pre');
