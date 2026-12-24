@@ -1,0 +1,5 @@
+# QuantixLab: todos os robôs de busca podem visitar o site inteiro.
+User-agent: *
+Allow: /
+
+Sitemap: https://quantixlab.netlify.app/sitemap.xml
