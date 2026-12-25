@@ -79,7 +79,7 @@
 <body data-conteudo="bhaskara">
     <header>
         <div class="conteiner">
-            <h1 class="logo" aria-label="QuantixLab">
+            <p class="logo" aria-label="QuantixLab">
                 <!-- Arte do nome: uma calculadora com visor verde e teclas da paleta -->
                 <svg class="logo-icone" viewBox="0 0 48 48" aria-hidden="true">
                     <rect class="logo-corpo" x="9" y="3" width="30" height="42" rx="5"/>
@@ -96,7 +96,7 @@
                     <rect class="logo-tecla-igual" x="29" y="35" width="6" height="5" rx="1.2"/>
                 </svg>
                 <span class="logo-nome">Quantix<span class="logo-lab">Lab</span></span>
-            </h1>
+            </p>
             <p>
                 Seu laboratório de matemática, do 1º ano do fundamental ao 3º ano do ensino médio.
                 Escolha o conteúdo, digite os números e veja a resposta com a conta montada,
@@ -126,23 +126,39 @@
                  escondem elementos que não são div colocados direto dentro de main > aside. -->
             <div class="menu-corpo">
                 <input id="qx-pesquisa" type="search" placeholder="Buscar conteúdo (ex.: fração)" aria-label="Buscar conteúdo">
-                <div class="filtros" id="filtros"></div>
-                <nav id="qx-itens"></nav>
+                <div class="filtros" id="filtros"><button type="button" data-nivel="0" aria-pressed="true">Todos</button><button type="button" data-nivel="1" aria-pressed="false">Fund. I</button><button type="button" data-nivel="2" aria-pressed="false">Fund. II</button><button type="button" data-nivel="3" aria-pressed="false">Médio</button></div>
+                <nav id="qx-itens"><h3>Fundamental I</h3><div class="lista"><a href="valor-posicional" data-id="valor-posicional">Valor posicional e extenso</a><a href="operacoes" data-id="operacoes">Quatro operações</a><a href="tabuada" data-id="tabuada">Tabuada</a><a href="divisores" data-id="divisores">Divisores e múltiplos</a><a href="fracoes" data-id="fracoes">Frações</a><a href="unidades" data-id="unidades">Conversão de unidades</a><a href="grafico-barras" data-id="grafico-barras">Gráfico de barras</a></div><h3>Fundamental II</h3><div class="lista"><a href="mmc-mdc" data-id="mmc-mdc">MMC e MDC</a><a href="fatoracao" data-id="fatoracao">Fatoração em primos</a><a href="potencia" data-id="potencia">Potenciação</a><a href="raiz" data-id="raiz">Raiz quadrada e cúbica</a><a href="notacao-cientifica" data-id="notacao-cientifica">Notação científica</a><a href="dizima" data-id="dizima">Dízima periódica</a><a href="porcentagem" data-id="porcentagem">Porcentagem</a><a href="regra-de-tres" data-id="regra-de-tres">Regra de três</a><a href="equacao-1-grau" data-id="equacao-1-grau">Equação do 1º grau</a><a href="trinomio" data-id="trinomio">Fatoração de trinômios</a><a href="expressao" data-id="expressao">Expressão numérica</a><a href="angulos" data-id="angulos">Ângulos e polígonos</a><a href="areas" data-id="areas">Área e perímetro</a><a href="solidos" data-id="solidos">Volume de sólidos</a><a href="pitagoras" data-id="pitagoras">Teorema de Pitágoras</a><a href="tales" data-id="tales">Teorema de Tales e semelhança</a><a href="estatistica" data-id="estatistica">Média, mediana e moda</a><a href="imc" data-id="imc">IMC (índice de massa corporal)</a></div><h3>Ensino Médio</h3><div class="lista"><a href="funcao-1-grau" data-id="funcao-1-grau">Função do 1º grau (função afim)</a><a href="funcao-2-grau" data-id="funcao-2-grau">Função do 2º grau (função quadrática)</a><a href="bhaskara" data-id="bhaskara" aria-current="page">Equação do 2º grau (Bhaskara)</a><a href="sistema" data-id="sistema">Sistema de equações 2×2</a><a href="exponencial" data-id="exponencial">Função exponencial</a><a href="logaritmo" data-id="logaritmo">Logaritmo</a><a href="pa" data-id="pa">Progressão aritmética (PA)</a><a href="pg" data-id="pg">Progressão geométrica (PG)</a><a href="trigonometria" data-id="trigonometria">Seno, cosseno e tangente</a><a href="triangulos" data-id="triangulos">Leis dos senos e cossenos</a><a href="probabilidade" data-id="probabilidade">Probabilidade</a><a href="dispersao" data-id="dispersao">Variância e desvio padrão</a><a href="combinatoria" data-id="combinatoria">Análise combinatória</a><a href="juros" data-id="juros">Juros simples e compostos</a><a href="taxas-acumuladas" data-id="taxas-acumuladas">Taxas e índices acumulados</a><a href="tributos" data-id="tributos">Impostos e financiamento</a><a href="reta" data-id="reta">Reta por dois pontos</a><a href="determinante" data-id="determinante">Determinante de matriz</a><a href="resistencia-termica" data-id="resistencia-termica">Resistência térmica (R)</a></div></nav>
             </div>
         </aside>
 
         <section id="painel" aria-live="polite">
             <span class="etiqueta" id="nivel">Ensino Médio</span>
-            <h2 id="titulo">Equação do 2º grau (Bhaskara)</h2>
+            <h1 id="titulo">Equação do 2º grau (Bhaskara)</h1>
             <p id="descricao">Resolva equações do 2º grau completas e incompletas (equação quadrática, segundo grau) e veja a parábola.</p>
 
-            <div id="formulas" class="formulas" hidden></div>
+            <div id="formulas" class="formulas"><h3>Fórmulas</h3><ul><li>ax² + bx + c = 0</li><li>Δ = b² − 4ac</li><li>x = <span class="fracao"><span>−b ± √Δ</span><span>2a</span></span></li><li>Vértice: x<sub>v</sub> = <span class="fracao"><span>−b</span><span>2a</span></span>; y<sub>v</sub> = <span class="fracao"><span>−Δ</span><span>4a</span></span></li></ul></div>
 
-            <form id="formulario" autocomplete="off"></form>
+            <form id="formulario" autocomplete="off">
+            <label class="campo largo" id="envolve-tipo">
+                <span>Tipo de equação</span>
+                <select id="campo-tipo"><option value="completa" selected>completa: ax² + bx + c = 0</option><option value="sem-c">incompleta: ax² + bx = 0</option><option value="sem-b">incompleta: ax² + c = 0</option></select>
+            </label>
+            <label class="campo" id="envolve-a">
+                <span>a</span>
+                <input id="campo-a" type="text" value="1" spellcheck="false">
+            </label>
+            <label class="campo" id="envolve-b">
+                <span>b (termo de 1º grau)</span>
+                <input id="campo-b" type="text" value="-2" spellcheck="false">
+            </label>
+            <label class="campo" id="envolve-c">
+                <span>c (termo independente)</span>
+                <input id="campo-c" type="text" value="-3" spellcheck="false">
+            </label></form>
 
             <div id="resposta">
                 <p class="rotulo">Resposta</p>
-                <div class="valor"></div>
+                <div class="valor">x₁ = <mark>3</mark> &nbsp; x₂ = <mark>−1</mark></div>
             </div>
 
             <div id="grafico" hidden></div>
@@ -153,7 +169,7 @@
                 <div class="modos" id="modos" role="group" aria-label="Como mostrar o passo a passo"></div>
                 <button class="botao" id="copiar" type="button">Copiar resolução</button>
             </div>
-            <ol id="passos"></ol>
+            <ol id="passos"><li>Equação: x² − 2x − 3 = 0</li><li>Coeficientes: a = 1, b = −2, c = −3</li><li>Δ = b² − 4·a·c = (−2)² − 4·1·(−3) = 4 − (−12) = <b>16</b></li><li>x = (−b ± √Δ) ÷ 2a = (2 ± √16) ÷ 2 = (2 ± 4) ÷ 2</li><li>x₁ = (2 + 4) ÷ 2 = <b>3</b></li><li>x₂ = (2 − 4) ÷ 2 = <b>−1</b></li><li>Confira por soma e produto: x₁ + x₂ = 2 = −b/a ✓ e x₁ · x₂ = −3 = c/a ✓</li><li>Vértice: xv = −b ÷ 2a = 1 e yv = −Δ ÷ 4a = −4. A parábola tem concavidade para cima (a > 0): o vértice é ponto de mínimo.</li><li>A parábola corta o eixo y em (0; −3).</li></ol>
         </section>
     </main>
 

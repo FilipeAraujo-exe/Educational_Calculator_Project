@@ -9,7 +9,10 @@
  *   - os caminhos de css/, js/ e imagens começando com ../ (a página fica dentro da pasta);
  *   - o trecho entre <!-- seo:inicio --> e <!-- seo:fim --> trocado pelo título, descrição,
  *     endereço e dados para o Google daquela calculadora;
- *   - o nome e a descrição da calculadora já escritos no HTML (o Google lê mesmo sem JavaScript).
+ *   - o nome da calculadora como título principal (h1);
+ *   - o menu, o formulário, as fórmulas e um exemplo resolvido (com os valores padrão) já
+ *     escritos no HTML, para o Google e as IAs lerem a página mesmo sem rodar o JavaScript.
+ * O index.html também recebe o menu escrito no HTML (com links para essas páginas).
  *
  * Rode de novo sempre que mudar o index.html ou criar, renomear ou descrever um conteúdo:
  *     node ferramentas/gerar-paginas.js
@@ -101,6 +104,79 @@ function substituir(html, antes, depois) {
     return html.replace(antes, depois);
 }
 
+/** Troca o que está dentro de um elemento (achado pela abertura dele), mantendo a abertura e o fechamento. */
+function preencher(html, abertura, fechamento, conteudoNovo) {
+    const inicio = html.indexOf(abertura);
+    if (inicio < 0) throw new Error(`Não achei no index.html: ${abertura}`);
+    const depoisDaAbertura = inicio + abertura.length;
+    const fimDoElemento = html.indexOf(fechamento, depoisDaAbertura);
+    return html.slice(0, depoisDaAbertura) + conteudoNovo + html.slice(fimDoElemento);
+}
+
+/** Calcula o exemplo de cada conteúdo (com os valores padrão), com o mesmo código do site. */
+vm.runInContext(`
+    globalThis.estatico = (id) => {
+        const conteudo = CatalogoPadrao.criar().buscar(id);
+        const valores = {};
+        for (const campo of conteudo.campos) valores[campo.id] = campo.padrao;
+        const rotulos = conteudo.rotulos(valores);
+        const opcoes = conteudo.opcoes(valores);
+        const campos = conteudo.campos
+            .map((campo) => campo.paraHTML(valores[campo.id], rotulos[campo.id] ?? campo.rotulo, rotulos[campo.id] === null, opcoes[campo.id] ?? campo.opcoes))
+            .join('') + (conteudo.dica ? '<p class="dica">' + conteudo.dica + '</p>' : '');
+        let resultado = null;
+        try { resultado = conteudo.calcular(valores); } catch (erro) { /* sem exemplo */ }
+        return {
+            campos,
+            formulas: conteudo.formulas(valores),
+            resposta: resultado ? resultado.resposta : '',
+            passos: resultado ? resultado.explicacoes : [],
+        };
+    };
+`, contexto);
+
+/** Menu de conteúdos já escrito no HTML, igual ao que o JavaScript monta (links reais para o Google). */
+function menu(atual, prefixo) {
+    const filtros = [[0, 'Todos'], [1, 'Fund. I'], [2, 'Fund. II'], [3, 'Médio']]
+        .map(([nivel, texto]) => `<button type="button" data-nivel="${nivel}" aria-pressed="${nivel === 0}">${texto}</button>`)
+        .join('');
+    let lista = '';
+    for (const nivel of [1, 2, 3]) {
+        const links = conteudos
+            .filter((conteudo) => conteudo.nivel === nivel)
+            .map((conteudo) => {
+                const marca = conteudo === atual ? ' aria-current="page"' : '';
+                return `<a href="${prefixo}${conteudo.id}" data-id="${conteudo.id}"${marca}>${conteudo.nome}</a>`;
+            })
+            .join('');
+        if (links) lista += `<h3>${escapar(conteudos.find((conteudo) => conteudo.nivel === nivel).nomeDoNivel)}</h3><div class="lista">${links}</div>`;
+    }
+    return { filtros, lista };
+}
+
+/** Escreve no HTML o menu e, se houver, a calculadora com um exemplo resolvido. */
+function preencherPainel(html, conteudo, prefixo) {
+    const { filtros, lista } = menu(conteudo, prefixo);
+    html = preencher(html, '<div class="filtros" id="filtros">', '</div>', filtros);
+    html = preencher(html, '<nav id="qx-itens">', '</nav>', lista);
+
+    const dados = conteudo ? vm.runInContext(`estatico(${JSON.stringify(conteudo.id)})`, contexto) : null;
+    const formulas = dados && dados.formulas.length
+        ? `<h3>Fórmulas</h3><ul>${dados.formulas.map((formula) => `<li>${formula}</li>`).join('')}</ul>`
+        : '';
+    html = html.replace(/<div id="formulas" class="formulas"( hidden)?>/, `<div id="formulas" class="formulas"${formulas ? '' : ' hidden'}>`);
+    html = preencher(html, '<span class="etiqueta" id="nivel">', '</span>', conteudo ? escapar(conteudo.nomeDoNivel) : '');
+    html = preencher(html, 'id="titulo">', '</h', conteudo ? escapar(conteudo.nome) : 'Calculadoras de matemática com passo a passo');
+    html = preencher(html, '<p id="descricao">', '</p>', conteudo
+        ? escapar(conteudo.descricao)
+        : `${conteudos.length} calculadoras grátis, do 1º ano do fundamental ao 3º ano do ensino médio. Escolha um conteúdo na lista.`);
+    html = preencher(html, `<div id="formulas" class="formulas"${formulas ? '' : ' hidden'}>`, '</div>', formulas);
+    html = preencher(html, '<form id="formulario" autocomplete="off">', '</form>', dados ? dados.campos : '');
+    html = preencher(html, '<div class="valor">', '</div>\n            </div>', dados ? dados.resposta : '');
+    html = preencher(html, '<ol id="passos">', '</ol>', dados ? dados.passos.map((passo) => `<li>${passo}</li>`).join('') : '');
+    return html;
+}
+
 function pagina(conteudo) {
     let html = modelo.replace(/<!-- seo:inicio[\s\S]*?<!-- seo:fim -->/, blocoSeo(conteudo));
     if (html === modelo) throw new Error('O index.html precisa ter os comentários <!-- seo:inicio --> e <!-- seo:fim -->.');
@@ -110,13 +186,18 @@ function pagina(conteudo) {
     // "Calculadoras" leva à página inicial, mas esta página não é ela.
     html = html.replace('<a href="../index.html" aria-current="page">', '<a href="../index.html">');
     html = substituir(html, '<body>', `<body data-conteudo="${conteudo.id}">`);
-    html = substituir(html, '<span class="etiqueta" id="nivel"></span>', `<span class="etiqueta" id="nivel">${escapar(conteudo.nomeDoNivel)}</span>`);
-    html = substituir(html, '<h2 id="titulo">Carregando…</h2>', `<h2 id="titulo">${escapar(conteudo.nome)}</h2>`);
-    html = substituir(html, '<p id="descricao"></p>', `<p id="descricao">${escapar(conteudo.descricao)}</p>`);
+    // Nesta página, o título principal (h1) é o nome da calculadora; o logo vira texto.
+    html = substituir(html, '<h1 class="logo" aria-label="QuantixLab">', '<p class="logo" aria-label="QuantixLab">');
+    html = html.replace(/(<span class="logo-nome">[\s\S]*?<\/span><\/span>\s*)<\/h1>/, '$1</p>');
+    html = html.replace(/<h2 id="titulo">([\s\S]*?)<\/h2>/, '<h1 id="titulo">$1</h1>');
+    html = preencherPainel(html, conteudo, '');
     return `<!-- Página gerada por ferramentas/gerar-paginas.js a partir do index.html. Não edite à mão. -->\n${html}`;
 }
 
 /* ---------- 3. Grava as páginas e o sitemap ---------- */
+
+// A página inicial também recebe o menu escrito no HTML (o resto do painel fica para o JavaScript).
+fs.writeFileSync(path.join(RAIZ, 'index.html'), preencherPainel(modelo, null, `${pasta}/`));
 
 const destino = path.join(RAIZ, pasta);
 fs.rmSync(destino, { recursive: true, force: true });

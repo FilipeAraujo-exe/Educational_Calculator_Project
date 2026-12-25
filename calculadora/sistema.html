@@ -79,7 +79,7 @@
 <body data-conteudo="sistema">
     <header>
         <div class="conteiner">
-            <h1 class="logo" aria-label="QuantixLab">
+            <p class="logo" aria-label="QuantixLab">
                 <!-- Arte do nome: uma calculadora com visor verde e teclas da paleta -->
                 <svg class="logo-icone" viewBox="0 0 48 48" aria-hidden="true">
                     <rect class="logo-corpo" x="9" y="3" width="30" height="42" rx="5"/>
@@ -96,7 +96,7 @@
                     <rect class="logo-tecla-igual" x="29" y="35" width="6" height="5" rx="1.2"/>
                 </svg>
                 <span class="logo-nome">Quantix<span class="logo-lab">Lab</span></span>
-            </h1>
+            </p>
             <p>
                 Seu laboratório de matemática, do 1º ano do fundamental ao 3º ano do ensino médio.
                 Escolha o conteúdo, digite os números e veja a resposta com a conta montada,
@@ -126,23 +126,47 @@
                  escondem elementos que não são div colocados direto dentro de main > aside. -->
             <div class="menu-corpo">
                 <input id="qx-pesquisa" type="search" placeholder="Buscar conteúdo (ex.: fração)" aria-label="Buscar conteúdo">
-                <div class="filtros" id="filtros"></div>
-                <nav id="qx-itens"></nav>
+                <div class="filtros" id="filtros"><button type="button" data-nivel="0" aria-pressed="true">Todos</button><button type="button" data-nivel="1" aria-pressed="false">Fund. I</button><button type="button" data-nivel="2" aria-pressed="false">Fund. II</button><button type="button" data-nivel="3" aria-pressed="false">Médio</button></div>
+                <nav id="qx-itens"><h3>Fundamental I</h3><div class="lista"><a href="valor-posicional" data-id="valor-posicional">Valor posicional e extenso</a><a href="operacoes" data-id="operacoes">Quatro operações</a><a href="tabuada" data-id="tabuada">Tabuada</a><a href="divisores" data-id="divisores">Divisores e múltiplos</a><a href="fracoes" data-id="fracoes">Frações</a><a href="unidades" data-id="unidades">Conversão de unidades</a><a href="grafico-barras" data-id="grafico-barras">Gráfico de barras</a></div><h3>Fundamental II</h3><div class="lista"><a href="mmc-mdc" data-id="mmc-mdc">MMC e MDC</a><a href="fatoracao" data-id="fatoracao">Fatoração em primos</a><a href="potencia" data-id="potencia">Potenciação</a><a href="raiz" data-id="raiz">Raiz quadrada e cúbica</a><a href="notacao-cientifica" data-id="notacao-cientifica">Notação científica</a><a href="dizima" data-id="dizima">Dízima periódica</a><a href="porcentagem" data-id="porcentagem">Porcentagem</a><a href="regra-de-tres" data-id="regra-de-tres">Regra de três</a><a href="equacao-1-grau" data-id="equacao-1-grau">Equação do 1º grau</a><a href="trinomio" data-id="trinomio">Fatoração de trinômios</a><a href="expressao" data-id="expressao">Expressão numérica</a><a href="angulos" data-id="angulos">Ângulos e polígonos</a><a href="areas" data-id="areas">Área e perímetro</a><a href="solidos" data-id="solidos">Volume de sólidos</a><a href="pitagoras" data-id="pitagoras">Teorema de Pitágoras</a><a href="tales" data-id="tales">Teorema de Tales e semelhança</a><a href="estatistica" data-id="estatistica">Média, mediana e moda</a><a href="imc" data-id="imc">IMC (índice de massa corporal)</a></div><h3>Ensino Médio</h3><div class="lista"><a href="funcao-1-grau" data-id="funcao-1-grau">Função do 1º grau (função afim)</a><a href="funcao-2-grau" data-id="funcao-2-grau">Função do 2º grau (função quadrática)</a><a href="bhaskara" data-id="bhaskara">Equação do 2º grau (Bhaskara)</a><a href="sistema" data-id="sistema" aria-current="page">Sistema de equações 2×2</a><a href="exponencial" data-id="exponencial">Função exponencial</a><a href="logaritmo" data-id="logaritmo">Logaritmo</a><a href="pa" data-id="pa">Progressão aritmética (PA)</a><a href="pg" data-id="pg">Progressão geométrica (PG)</a><a href="trigonometria" data-id="trigonometria">Seno, cosseno e tangente</a><a href="triangulos" data-id="triangulos">Leis dos senos e cossenos</a><a href="probabilidade" data-id="probabilidade">Probabilidade</a><a href="dispersao" data-id="dispersao">Variância e desvio padrão</a><a href="combinatoria" data-id="combinatoria">Análise combinatória</a><a href="juros" data-id="juros">Juros simples e compostos</a><a href="taxas-acumuladas" data-id="taxas-acumuladas">Taxas e índices acumulados</a><a href="tributos" data-id="tributos">Impostos e financiamento</a><a href="reta" data-id="reta">Reta por dois pontos</a><a href="determinante" data-id="determinante">Determinante de matriz</a><a href="resistencia-termica" data-id="resistencia-termica">Resistência térmica (R)</a></div></nav>
             </div>
         </aside>
 
         <section id="painel" aria-live="polite">
             <span class="etiqueta" id="nivel">Ensino Médio</span>
-            <h2 id="titulo">Sistema de equações 2×2</h2>
+            <h1 id="titulo">Sistema de equações 2×2</h1>
             <p id="descricao">Resolva a₁x + b₁y = c₁ e a₂x + b₂y = c₂ pela regra de Cramer.</p>
 
-            <div id="formulas" class="formulas" hidden></div>
+            <div id="formulas" class="formulas"><h3>Fórmulas</h3><ul><li>D = a₁b₂ − a₂b₁</li><li>D<sub>x</sub> = c₁b₂ − c₂b₁</li><li>D<sub>y</sub> = a₁c₂ − a₂c₁</li><li>x = <span class="fracao"><span>D<sub>x</sub></span><span>D</span></span>; y = <span class="fracao"><span>D<sub>y</sub></span><span>D</span></span></li></ul></div>
 
-            <form id="formulario" autocomplete="off"></form>
+            <form id="formulario" autocomplete="off">
+            <label class="campo" id="envolve-a1">
+                <span>a₁</span>
+                <input id="campo-a1" type="text" value="2" spellcheck="false">
+            </label>
+            <label class="campo" id="envolve-b1">
+                <span>b₁</span>
+                <input id="campo-b1" type="text" value="1" spellcheck="false">
+            </label>
+            <label class="campo" id="envolve-c1">
+                <span>c₁</span>
+                <input id="campo-c1" type="text" value="7" spellcheck="false">
+            </label>
+            <label class="campo" id="envolve-a2">
+                <span>a₂</span>
+                <input id="campo-a2" type="text" value="1" spellcheck="false">
+            </label>
+            <label class="campo" id="envolve-b2">
+                <span>b₂</span>
+                <input id="campo-b2" type="text" value="-1" spellcheck="false">
+            </label>
+            <label class="campo" id="envolve-c2">
+                <span>c₂</span>
+                <input id="campo-c2" type="text" value="2" spellcheck="false">
+            </label></form>
 
             <div id="resposta">
                 <p class="rotulo">Resposta</p>
-                <div class="valor"></div>
+                <div class="valor">x = <mark>3</mark> &nbsp; y = <mark>1</mark></div>
             </div>
 
             <div id="grafico" hidden></div>
@@ -153,7 +177,7 @@
                 <div class="modos" id="modos" role="group" aria-label="Como mostrar o passo a passo"></div>
                 <button class="botao" id="copiar" type="button">Copiar resolução</button>
             </div>
-            <ol id="passos"></ol>
+            <ol id="passos"><li>Sistema:<br>2x + y = 7<br>x − y = 2</li><li>D = a₁·b₂ − a₂·b₁ = 2·(−1) − 1·1 = <b>−3</b></li><li>Dx = c₁·b₂ − c₂·b₁ = 7·(−1) − 2·1 = −9</li><li>Dy = a₁·c₂ − a₂·c₁ = 2·2 − 1·7 = −3</li><li>x = Dx ÷ D = −9 ÷ (−3) = <b>3</b></li><li>y = Dy ÷ D = −3 ÷ (−3) = <b>1</b></li><li>Verificação: 7 = 7 ✓ e 2 = 2 ✓</li></ol>
         </section>
     </main>
 

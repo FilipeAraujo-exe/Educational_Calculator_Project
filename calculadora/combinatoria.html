@@ -79,7 +79,7 @@
 <body data-conteudo="combinatoria">
     <header>
         <div class="conteiner">
-            <h1 class="logo" aria-label="QuantixLab">
+            <p class="logo" aria-label="QuantixLab">
                 <!-- Arte do nome: uma calculadora com visor verde e teclas da paleta -->
                 <svg class="logo-icone" viewBox="0 0 48 48" aria-hidden="true">
                     <rect class="logo-corpo" x="9" y="3" width="30" height="42" rx="5"/>
@@ -96,7 +96,7 @@
                     <rect class="logo-tecla-igual" x="29" y="35" width="6" height="5" rx="1.2"/>
                 </svg>
                 <span class="logo-nome">Quantix<span class="logo-lab">Lab</span></span>
-            </h1>
+            </p>
             <p>
                 Seu laboratório de matemática, do 1º ano do fundamental ao 3º ano do ensino médio.
                 Escolha o conteúdo, digite os números e veja a resposta com a conta montada,
@@ -126,23 +126,31 @@
                  escondem elementos que não são div colocados direto dentro de main > aside. -->
             <div class="menu-corpo">
                 <input id="qx-pesquisa" type="search" placeholder="Buscar conteúdo (ex.: fração)" aria-label="Buscar conteúdo">
-                <div class="filtros" id="filtros"></div>
-                <nav id="qx-itens"></nav>
+                <div class="filtros" id="filtros"><button type="button" data-nivel="0" aria-pressed="true">Todos</button><button type="button" data-nivel="1" aria-pressed="false">Fund. I</button><button type="button" data-nivel="2" aria-pressed="false">Fund. II</button><button type="button" data-nivel="3" aria-pressed="false">Médio</button></div>
+                <nav id="qx-itens"><h3>Fundamental I</h3><div class="lista"><a href="valor-posicional" data-id="valor-posicional">Valor posicional e extenso</a><a href="operacoes" data-id="operacoes">Quatro operações</a><a href="tabuada" data-id="tabuada">Tabuada</a><a href="divisores" data-id="divisores">Divisores e múltiplos</a><a href="fracoes" data-id="fracoes">Frações</a><a href="unidades" data-id="unidades">Conversão de unidades</a><a href="grafico-barras" data-id="grafico-barras">Gráfico de barras</a></div><h3>Fundamental II</h3><div class="lista"><a href="mmc-mdc" data-id="mmc-mdc">MMC e MDC</a><a href="fatoracao" data-id="fatoracao">Fatoração em primos</a><a href="potencia" data-id="potencia">Potenciação</a><a href="raiz" data-id="raiz">Raiz quadrada e cúbica</a><a href="notacao-cientifica" data-id="notacao-cientifica">Notação científica</a><a href="dizima" data-id="dizima">Dízima periódica</a><a href="porcentagem" data-id="porcentagem">Porcentagem</a><a href="regra-de-tres" data-id="regra-de-tres">Regra de três</a><a href="equacao-1-grau" data-id="equacao-1-grau">Equação do 1º grau</a><a href="trinomio" data-id="trinomio">Fatoração de trinômios</a><a href="expressao" data-id="expressao">Expressão numérica</a><a href="angulos" data-id="angulos">Ângulos e polígonos</a><a href="areas" data-id="areas">Área e perímetro</a><a href="solidos" data-id="solidos">Volume de sólidos</a><a href="pitagoras" data-id="pitagoras">Teorema de Pitágoras</a><a href="tales" data-id="tales">Teorema de Tales e semelhança</a><a href="estatistica" data-id="estatistica">Média, mediana e moda</a><a href="imc" data-id="imc">IMC (índice de massa corporal)</a></div><h3>Ensino Médio</h3><div class="lista"><a href="funcao-1-grau" data-id="funcao-1-grau">Função do 1º grau (função afim)</a><a href="funcao-2-grau" data-id="funcao-2-grau">Função do 2º grau (função quadrática)</a><a href="bhaskara" data-id="bhaskara">Equação do 2º grau (Bhaskara)</a><a href="sistema" data-id="sistema">Sistema de equações 2×2</a><a href="exponencial" data-id="exponencial">Função exponencial</a><a href="logaritmo" data-id="logaritmo">Logaritmo</a><a href="pa" data-id="pa">Progressão aritmética (PA)</a><a href="pg" data-id="pg">Progressão geométrica (PG)</a><a href="trigonometria" data-id="trigonometria">Seno, cosseno e tangente</a><a href="triangulos" data-id="triangulos">Leis dos senos e cossenos</a><a href="probabilidade" data-id="probabilidade">Probabilidade</a><a href="dispersao" data-id="dispersao">Variância e desvio padrão</a><a href="combinatoria" data-id="combinatoria" aria-current="page">Análise combinatória</a><a href="juros" data-id="juros">Juros simples e compostos</a><a href="taxas-acumuladas" data-id="taxas-acumuladas">Taxas e índices acumulados</a><a href="tributos" data-id="tributos">Impostos e financiamento</a><a href="reta" data-id="reta">Reta por dois pontos</a><a href="determinante" data-id="determinante">Determinante de matriz</a><a href="resistencia-termica" data-id="resistencia-termica">Resistência térmica (R)</a></div></nav>
             </div>
         </aside>
 
         <section id="painel" aria-live="polite">
             <span class="etiqueta" id="nivel">Ensino Médio</span>
-            <h2 id="titulo">Análise combinatória</h2>
+            <h1 id="titulo">Análise combinatória</h1>
             <p id="descricao">Fatorial, permutação, arranjo e combinação.</p>
 
-            <div id="formulas" class="formulas" hidden></div>
+            <div id="formulas" class="formulas"><h3>Fórmulas</h3><ul><li>n! = n · (n − 1) · (n − 2) · … · 1</li><li>Permutação: P<sub>n</sub> = n!</li><li>Arranjo: A<sub>n,p</sub> = <span class="fracao"><span>n!</span><span>(n − p)!</span></span></li><li>Combinação: C<sub>n,p</sub> = <span class="fracao"><span>n!</span><span>p! · (n − p)!</span></span></li></ul></div>
 
-            <form id="formulario" autocomplete="off"></form>
+            <form id="formulario" autocomplete="off">
+            <label class="campo" id="envolve-n">
+                <span>Total de elementos (n)</span>
+                <input id="campo-n" type="text" value="6" inputmode="decimal" spellcheck="false">
+            </label>
+            <label class="campo" id="envolve-p">
+                <span>Escolhidos (p)</span>
+                <input id="campo-p" type="text" value="3" inputmode="decimal" spellcheck="false">
+            </label></form>
 
             <div id="resposta">
                 <p class="rotulo">Resposta</p>
-                <div class="valor"></div>
+                <div class="valor">6! = <mark>720</mark> &nbsp; A = <mark>120</mark> &nbsp; C = <mark>20</mark></div>
             </div>
 
             <div id="grafico" hidden></div>
@@ -153,7 +161,7 @@
                 <div class="modos" id="modos" role="group" aria-label="Como mostrar o passo a passo"></div>
                 <button class="botao" id="copiar" type="button">Copiar resolução</button>
             </div>
-            <ol id="passos"></ol>
+            <ol id="passos"><li>Fatorial: 6! = 6 × 5 × 4 × 3 × 2 × 1 = <b>720</b> (permutações de 6 elementos)</li><li>Arranjo (a ordem importa): A(6,3) = 6! ÷ (6−3)! = 6 × 5 × 4 = <b>120</b></li><li>Combinação (a ordem não importa): C(6,3) = 6! ÷ (3! · 3!) = 120 ÷ 6 = <b>20</b></li><li>Dica: se trocar a ordem gera uma possibilidade nova (senha, pódio), use arranjo. Se não gera (grupo, comissão), use combinação.</li></ol>
         </section>
     </main>
 

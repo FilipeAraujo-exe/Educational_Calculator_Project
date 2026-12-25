@@ -60,7 +60,8 @@ header {
     margin: 0 auto;
 }
 
-header h1 {
+header h1,
+header .logo {
     margin: 0;
     font-size: var(--tamanho-titulo);
     line-height: 1.05;
@@ -377,6 +378,7 @@ html {
     padding: 3px 10px;
 }
 
+#painel h1,
 #painel h2 {
     margin: 10px 0 6px;
     font-size: var(--tamanho);
