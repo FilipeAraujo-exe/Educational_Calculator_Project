@@ -169,5 +169,5 @@ No **Google Search Console**, depois de publicar, reenvie o sitemap em **Sitemap
   | CNAME | www.quantixlab.com.br | `quantixlab.netlify.app` |
 
   O Netlify sugere `75.2.60.5`, mas esse endereço não abria em algumas operadoras brasileiras. O `99.83.231.61` é o outro endereço oficial do mesmo balanceador do Netlify (`apex-loadbalancer.netlify.com`).
-- **Netlify:** `quantixlab.com.br` é o domínio principal. `www.quantixlab.com.br` e `quantixlab.netlify.app` levam para ele, e o https é automático.
+- **Netlify:** `quantixlab.com.br` é o domínio principal e o https é automático. `www.quantixlab.com.br` leva para ele pelo próprio Netlify; `quantixlab.netlify.app` leva para ele pelo arquivo `_redirects` (redirecionamento 301, para o Google trocar o endereço). Não apague o `_redirects`.
 - **No código**, o endereço do site aparece em `ferramentas/gerar-paginas.js` (constante `SITE`), `index.html`, `foto.html` e `robots.txt`. Se ele mudar, troque nesses arquivos e rode `node ferramentas/gerar-paginas.js`.
