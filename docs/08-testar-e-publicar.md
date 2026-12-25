@@ -171,3 +171,25 @@ No **Google Search Console**, depois de publicar, reenvie o sitemap em **Sitemap
   O Netlify sugere `75.2.60.5`, mas esse endereço não abria em algumas operadoras brasileiras. O `99.83.231.61` é o outro endereço oficial do mesmo balanceador do Netlify (`apex-loadbalancer.netlify.com`).
 - **Netlify:** `quantixlab.com.br` é o domínio principal e o https é automático. `www.quantixlab.com.br` leva para ele pelo próprio Netlify; `quantixlab.netlify.app` leva para ele pelo arquivo `_redirects` (redirecionamento 301, para o Google trocar o endereço). Não apague o `_redirects`.
 - **No código**, o endereço do site aparece em `ferramentas/gerar-paginas.js` (constante `SITE`), `index.html`, `foto.html` e `robots.txt`. Se ele mudar, troque nesses arquivos e rode `node ferramentas/gerar-paginas.js`.
+
+
+---
+
+## Hospedagem: GitHub Pages
+
+Desde 25/12/2026 o site fica no **GitHub Pages**, que é grátis e não tem limite de publicações. O plano grátis do Netlify cobra créditos por publicação e, se eles acabarem, o site pode ser pausado.
+
+- **Publicar:** é só fazer push na branch `main`. Em um ou dois minutos o site é atualizado.
+- **Configuração** (GitHub → repositório → Settings → Pages): fonte "Deploy from a branch", branch `main`, pasta `/ (root)`, domínio `quantixlab.com.br`, "Enforce HTTPS" ligado.
+- **Arquivos do GitHub Pages:** `CNAME` (o domínio), `.nojekyll` (publica os arquivos como estão) e `404.html` (página de endereço inexistente). Não apague nenhum deles.
+- **DNS no Registro.br:**
+
+  | Tipo | Nome | Dados |
+  |---|---|---|
+  | A | quantixlab.com.br | `185.199.108.153` |
+  | A | quantixlab.com.br | `185.199.109.153` |
+  | A | quantixlab.com.br | `185.199.110.153` |
+  | A | quantixlab.com.br | `185.199.111.153` |
+  | CNAME | www.quantixlab.com.br | `filipearaujo-exe.github.io` |
+
+- **Netlify:** o projeto `quantixlab` continua existindo só para o `quantixlab.netlify.app` redirecionar para o `quantixlab.com.br` (arquivo `_redirects`), o que a Mudança de endereço do Google exige. Não apague o projeto do Netlify.
