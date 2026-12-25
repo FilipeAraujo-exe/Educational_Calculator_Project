@@ -19,7 +19,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const SITE = 'https://quantixlab.netlify.app';
+const SITE = 'https://quantixlab.com.br';
 const RAIZ = path.join(__dirname, '..');
 const ler = (arquivo) => fs.readFileSync(path.join(RAIZ, arquivo), 'utf8');
 
@@ -47,7 +47,7 @@ const escapar = (texto) => String(texto)
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-/** Endereço limpo, como aparece no Google: quantixlab.netlify.app › calculadora › bhaskara */
+/** Endereço limpo, como aparece no Google: quantixlab.com.br › calculadora › bhaskara */
 const enderecoDe = (conteudo) => `${SITE}/${pasta}/${conteudo.id}`;
 
 function blocoSeo(conteudo) {

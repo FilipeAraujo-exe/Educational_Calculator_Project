@@ -1,6 +1,6 @@
 # Lista de calculadoras
 
-São **44 calculadoras**, na mesma ordem do menu. A coluna **Endereço** é o final do link da página própria daquela calculadora. Exemplo: `quantixlab.netlify.app/calculadora/porcentagem`. O endereço antigo, `index.html#porcentagem`, continua funcionando.
+São **44 calculadoras**, na mesma ordem do menu. A coluna **Endereço** é o final do link da página própria daquela calculadora. Exemplo: `quantixlab.com.br/calculadora/porcentagem`. O endereço antigo, `index.html#porcentagem`, continua funcionando.
 
 Cada calculadora é uma classe em `js/conteudos/<módulo>/<Arquivo>.js`.
 

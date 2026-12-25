@@ -143,7 +143,7 @@ O que já existe no computador de desenvolvimento: Node 24, npm e Java 17. Falta
 
 ## Aparecer no Google
 
-Cada calculadora tem uma página própria, como `quantixlab.netlify.app/calculadora/funcao-1-grau`, com:
+Cada calculadora tem uma página própria, como `quantixlab.com.br/calculadora/funcao-1-grau`, com:
 
 - **título e descrição próprios**, que são o texto azul e o resumo do resultado no Google;
 - **ícone** (`favicon.svg`, `favicon-48.png`, `apple-touch-icon.png`), que é a bolinha ao lado do nome do site;
@@ -152,3 +152,19 @@ Cada calculadora tem uma página própria, como `quantixlab.netlify.app/calculad
 As páginas e o `sitemap.xml` são gerados por `node ferramentas/gerar-paginas.js`. Depois de criar ou mudar uma calculadora, rode-o, faça commit e push.
 
 No **Google Search Console**, depois de publicar, reenvie o sitemap em **Sitemaps** (`sitemap.xml`). O Google leva de dias a semanas para mostrar páginas novas, e o ícone e o nome do site costumam aparecer depois disso.
+
+---
+
+## Domínio próprio: quantixlab.com.br
+
+- **Registro:** Registro.br, no CPF do autor. Vence todo ano em **24/12**. Deixe a renovação automática ligada: domínio vencido pode ser registrado por outra pessoa.
+- **DNS** (Registro.br → DNS → Configurar zona DNS, modo avançado):
+
+  | Tipo | Nome | Dados |
+  |---|---|---|
+  | A | quantixlab.com.br | `99.83.231.61` |
+  | CNAME | www.quantixlab.com.br | `quantixlab.netlify.app` |
+
+  O Netlify sugere `75.2.60.5`, mas esse endereço não abria em algumas operadoras brasileiras. O `99.83.231.61` é o outro endereço oficial do mesmo balanceador do Netlify (`apex-loadbalancer.netlify.com`).
+- **Netlify:** `quantixlab.com.br` é o domínio principal. `www.quantixlab.com.br` e `quantixlab.netlify.app` levam para ele, e o https é automático.
+- **No código**, o endereço do site aparece em `ferramentas/gerar-paginas.js` (constante `SITE`), `index.html`, `foto.html` e `robots.txt`. Se ele mudar, troque nesses arquivos e rode `node ferramentas/gerar-paginas.js`.

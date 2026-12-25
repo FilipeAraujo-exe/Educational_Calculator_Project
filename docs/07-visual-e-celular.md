@@ -106,4 +106,4 @@ Algumas extensões de bloqueio de anúncio (por exemplo, o "Ads Blocker" do Fire
 
 Por isso, no `index.html`, a busca, os filtros e a lista ficam dentro de `<div class="menu-corpo">`. **Não tire esse `div`.** Ao criar coisas novas, prefira colocá-las dentro de um `<div>` ou `<section>`, e não direto num `<aside>` ou `<nav>` filho de `<main>`.
 
-**Diagnóstico:** abrindo o site com `?diag` no fim do endereço (`quantixlab.netlify.app/?diag`), aparece no topo uma caixa com as medidas da barra, os erros de JavaScript e as regras de extensões que escondem algum elemento. É o arquivo `js/Diagnostico.js`, que não faz nada no endereço normal.
+**Diagnóstico:** abrindo o site com `?diag` no fim do endereço (`quantixlab.com.br/?diag`), aparece no topo uma caixa com as medidas da barra, os erros de JavaScript e as regras de extensões que escondem algum elemento. É o arquivo `js/Diagnostico.js`, que não faz nada no endereço normal.
