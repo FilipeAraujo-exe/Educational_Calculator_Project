@@ -447,6 +447,11 @@ form {
     color: var(--suave);
 }
 
+/* campo escondido conforme a opção escolhida (Conteudo.rotulos devolve null) */
+.campo[hidden] {
+    display: none;
+}
+
 .campo > span {
     overflow-wrap: anywhere;
 }

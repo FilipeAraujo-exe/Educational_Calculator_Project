@@ -16,8 +16,13 @@ class Catalogo {
         return this;
     }
 
+    /** Endereços antigos de conteúdos que mudaram de nome, para links salvos continuarem abrindo. */
+    static APELIDOS = {
+        'grafico-barras': 'graficos',
+    };
+
     buscar(id) {
-        return this.conteudos.get(id) || null;
+        return this.conteudos.get(Catalogo.APELIDOS[id] || id) || null;
     }
 
     /** Filtra por nível (0 = todos) e por texto de busca. */

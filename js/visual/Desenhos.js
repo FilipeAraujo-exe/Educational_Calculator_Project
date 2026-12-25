@@ -116,30 +116,6 @@ class Desenhos {
         );
     }
 
-    /** Gráfico de barras horizontais. "nomes" já devem estar escapados. */
-    static barras(nomes, valores) {
-        const maior = Math.max(...valores) || 1;
-        const linha = 40;
-        const topo = 10;
-        const inicio = 160;
-        const fim = 540;
-        const altura = topo * 2 + nomes.length * linha;
-        let svg = '';
-
-        nomes.forEach((nome, i) => {
-            const y = topo + i * linha;
-            const largura = Math.max((valores[i] / maior) * (fim - inicio), 2);
-            const destaque = valores[i] === maior;
-            svg +=
-                `<text x="${inicio - 10}" y="${y + 25}" text-anchor="end" class="texto-svg" fill="var(--tinta)">${nome}</text>` +
-                `<rect x="${inicio}" y="${y + 8}" width="${largura}" height="${linha - 16}" rx="4" ` +
-                `fill="${destaque ? 'var(--marca-texto)' : 'var(--azul)'}" stroke="${destaque ? 'var(--tinta)' : 'none'}"/>` +
-                `<text x="${inicio + largura + 8}" y="${y + 25}" class="texto-svg" fill="var(--tinta)">${Formatador.numero(valores[i])}</text>`;
-        });
-
-        return `<svg class="largo" viewBox="0 0 600 ${altura}" role="img" aria-label="Gráfico de barras">${svg}</svg>`;
-    }
-
     /** Desenha a figura pelo nome. "medidas" são textos já formatados. */
     static figura(nome, medidas) {
         const [m1, m2, m3] = medidas;

@@ -62,10 +62,17 @@ class BibliotecaFormulas {
                     energia: ['1 kWh = 3.600.000 J = 3,6 MJ', '1 MWh = 1.000 kWh', '1 cal = 4,184 J; 1 kcal = 1.000 cal = 4.184 J', 'Energia (kWh) = potência (kW) × tempo (h)'],
                 },
             },
-            'grafico-barras': [
-                'Frequência relativa = frequência absoluta ÷ total × 100%',
-                'Soma das frequências relativas = 100%',
-            ],
+            graficos: {
+                campo: 'tipo',
+                opcoes: {
+                    colunas: ['Frequência relativa = frequência absoluta ÷ total × 100%', 'Soma das frequências relativas = 100%', 'Altura da coluna proporcional à quantidade'],
+                    barras: ['Frequência relativa = frequência absoluta ÷ total × 100%', 'Soma das frequências relativas = 100%', 'Comprimento da barra proporcional à quantidade'],
+                    pictograma: ['Número de figuras = quantidade ÷ valor de cada figura', 'Meia figura = metade do valor da figura'],
+                    linhas: ['Variação = valor novo − valor anterior', 'Variação > 0: aumentou; < 0: diminuiu', 'Amplitude = maior valor − menor valor'],
+                    setores: [`Porcentagem = ${fr('quantidade', 'total')} × 100%`, `Ângulo do setor = ${fr('quantidade', 'total')} × 360°`, 'Soma dos ângulos = 360°'],
+                    histograma: ['Amplitude total = maior valor − menor valor', 'Classe a ⊢ b: inclui a, não inclui b', 'Classe modal: a de maior frequência'],
+                },
+            },
 
             /* ---------- Fundamental II ---------- */
             'mmc-mdc': [

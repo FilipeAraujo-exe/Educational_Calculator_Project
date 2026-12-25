@@ -14,7 +14,7 @@ class CatalogoPadrao {
             new DivisoresMultiplos(),
             new Fracoes(),
             new ConversaoUnidades(),
-            new GraficoBarras(),
+            new Graficos(),
 
             // Fundamental II
             new MmcMdc(),

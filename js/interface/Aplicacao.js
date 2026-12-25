@@ -18,7 +18,7 @@ class Aplicacao {
 
         const salvo = armazenamento.carregar();
         this.estado = {
-            conteudoId: catalogo.buscar(salvo.conteudoId) ? salvo.conteudoId : Aplicacao.CONTEUDO_INICIAL,
+            conteudoId: catalogo.buscar(salvo.conteudoId)?.id || Aplicacao.CONTEUDO_INICIAL,
             valores: salvo.valores || {},
             nivel: 0,
             busca: '',
@@ -155,7 +155,7 @@ class Aplicacao {
         const candidatos = [location.hash.slice(1), this.idDoCaminho(), document.body.dataset.conteudo];
         const id = candidatos.find((candidato) => candidato && this.catalogo.buscar(candidato));
         if (id) {
-            this.estado.conteudoId = id;
+            this.estado.conteudoId = this.catalogo.buscar(id).id;
         }
         this.renderizarLista();
         this.renderizarFormulario();

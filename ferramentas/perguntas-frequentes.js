@@ -105,4 +105,16 @@ module.exports = {
         ['O que é a moda?',
             'É o valor que mais se repete. Pode haver mais de uma moda, ou nenhuma.'],
     ],
+    graficos: [
+        ['Qual a diferença entre gráfico de colunas e de barras?',
+            'Nenhuma na ideia: os dois comparam quantidades. No de colunas os retângulos ficam em pé; no de barras ficam deitados, o que ajuda quando os nomes das categorias são longos.'],
+        ['Quando usar o gráfico de linhas?',
+            'Quando os dados mudam ao longo do tempo (dias, meses, anos), como temperatura ou crescimento de uma planta. A inclinação da linha mostra se o valor aumentou ou diminuiu.'],
+        ['Como calcular o ângulo de cada setor do gráfico de pizza?',
+            'Divida a quantidade pelo total e multiplique por 360°. Por exemplo, 12 de 30 alunos: 12 ÷ 30 × 360° = 144°. A soma de todos os ângulos dá 360°.'],
+        ['O que é um pictograma?',
+            'É um gráfico feito com figuras, em que cada figura vale uma quantidade indicada na legenda. Se cada figura vale 2, a quantidade 5 é desenhada com duas figuras e meia.'],
+        ['Qual a diferença entre histograma e gráfico de colunas?',
+            'O histograma mostra dados numéricos agrupados em classes (intervalos), como notas de 4 a 6, de 6 a 8… Por isso as colunas ficam encostadas, sem espaço entre elas.'],
+    ],
 };

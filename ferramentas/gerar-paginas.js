@@ -261,6 +261,29 @@ for (const conteudo of conteudos) {
     fs.writeFileSync(path.join(destino, `${conteudo.id}.html`), pagina(conteudo));
 }
 
+// Endereços antigos (Catalogo.APELIDOS) viram páginas que levam para o endereço novo.
+// O GitHub Pages não tem redirecionamento de verdade; o canonical avisa o Google do endereço certo.
+const apelidos = vm.runInContext('Catalogo.APELIDOS', contexto);
+for (const [antigo, novo] of Object.entries(apelidos)) {
+    const conteudo = conteudos.find((item) => item.id === novo);
+    const endereco = enderecoDe(conteudo);
+    fs.writeFileSync(path.join(destino, `${antigo}.html`), `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <title>${escapar(conteudo.tituloDaPagina)}</title>
+    <link rel="canonical" href="${endereco}">
+    <meta name="robots" content="noindex">
+    <meta http-equiv="refresh" content="0; url=${novo}">
+    <script>location.replace('${novo}' + (location.protocol === 'file:' ? '.html' : ''));</script>
+</head>
+<body>
+    <p>Esta calculadora mudou de endereço: <a href="${novo}">${escapar(conteudo.nome)}</a>.</p>
+</body>
+</html>
+`);
+}
+
 const hoje = new Date().toISOString().slice(0, 10);
 const entradas = [
     [`${SITE}/`, '1.0'],

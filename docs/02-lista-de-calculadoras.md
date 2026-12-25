@@ -16,7 +16,7 @@ Cada calculadora é uma classe em `js/conteudos/<módulo>/<Arquivo>.js`.
 | Divisores e múltiplos | `divisores` | `DivisoresMultiplos.js` | Divisores, múltiplos, par ou ímpar e se é primo | — |
 | Frações | `fracoes` | `Fracoes.js` | Soma, subtração, multiplicação e divisão de frações, com simplificação | + − × ÷ |
 | Conversão de unidades | `unidades` | `ConversaoUnidades.js` | Comprimento, massa, volume, área, tempo, velocidade, temperatura, potência e energia | grandeza, unidade de origem e de destino |
-| Gráfico de barras | `grafico-barras` | `GraficoBarras.js` | Gráfico de barras e tabela de frequências de uma pesquisa | — |
+| Gráficos e tabelas | `graficos` | `Graficos.js` | Gráfico de colunas, barras, pictograma, linhas, setores (pizza) ou histograma, com a tabela de frequências; ângulo dos setores, variações e classes passo a passo | Tipo de gráfico |
 
 ## Fundamental II (18)
 
@@ -70,8 +70,16 @@ Cada calculadora é uma classe em `js/conteudos/<módulo>/<Arquivo>.js`.
 ## Calculadoras com gráfico ou desenho
 
 - **Gráfico de função:** Bhaskara (parábola), Sistema 2×2 (as duas retas e o ponto de encontro), Função exponencial, Logaritmo, Reta por dois pontos, Seno, cosseno e tangente.
-- **Desenho (figura):** Gráfico de barras, Ângulos e polígonos, Área e perímetro, Volume de sólidos, Teorema de Pitágoras, Teorema de Tales, Leis dos senos e cossenos.
+- **Desenho (figura):** Gráficos e tabelas (6 tipos, desenhados por `js/visual/GraficosEstatisticos.js`), Ângulos e polígonos, Área e perímetro, Volume de sólidos, Teorema de Pitágoras, Teorema de Tales, Leis dos senos e cossenos.
 - **Conta armada:** Quatro operações (adição, subtração, multiplicação e divisão no formato do caderno).
-- **Tabela/planilha:** Gráfico de barras (tabela de frequências) e Impostos e financiamento (tabela Price mês a mês).
+- **Tabela/planilha:** Gráficos e tabelas (tabela de frequências, de setores ou de classes) e Impostos e financiamento (tabela Price mês a mês).
 
 A calculadora que abre na primeira visita é a **Equação do 2º grau (Bhaskara)** (`Aplicacao.CONTEUDO_INICIAL`).
+
+## Endereços antigos
+
+Quando uma calculadora muda de `id`, o endereço antigo continua funcionando: ponha o par em `Catalogo.APELIDOS` (`js/nucleo/Catalogo.js`). O gerador cria uma página no endereço antigo que leva ao novo, e links salvos (`#grafico-barras`) também abrem a calculadora nova.
+
+| Antigo | Novo |
+|---|---|
+| `grafico-barras` | `graficos` |
