@@ -108,4 +108,30 @@ function png(tamanho, pixels) {
 const raiz = path.join(__dirname, '..');
 fs.writeFileSync(path.join(raiz, 'favicon-48.png'), desenhar(48));
 fs.writeFileSync(path.join(raiz, 'apple-touch-icon.png'), desenhar(180));
-console.log('Ícones gerados: favicon-48.png e apple-touch-icon.png');
+fs.writeFileSync(path.join(raiz, 'favicon.ico'), ico([16, 32, 48]));
+console.log('Ícones gerados: favicon-48.png, apple-touch-icon.png e favicon.ico');
+
+/**
+ * favicon.ico com várias medidas (cada uma é um PNG dentro do .ico).
+ * Muitos programas e serviços procuram o ícone em /favicon.ico, sem ler o HTML.
+ */
+function ico(tamanhos) {
+    const imagens = tamanhos.map((tamanho) => desenhar(tamanho));
+    const cabecalho = Buffer.alloc(6);
+    cabecalho.writeUInt16LE(0, 0);
+    cabecalho.writeUInt16LE(1, 2); // 1 = ícone
+    cabecalho.writeUInt16LE(imagens.length, 4);
+    let posicao = 6 + 16 * imagens.length;
+    const entradas = imagens.map((imagem, i) => {
+        const entrada = Buffer.alloc(16);
+        entrada.writeUInt8(tamanhos[i] % 256, 0); // largura (0 = 256)
+        entrada.writeUInt8(tamanhos[i] % 256, 1); // altura
+        entrada.writeUInt16LE(1, 4); // planos
+        entrada.writeUInt16LE(32, 6); // bits por pixel
+        entrada.writeUInt32LE(imagem.length, 8);
+        entrada.writeUInt32LE(posicao, 12);
+        posicao += imagem.length;
+        return entrada;
+    });
+    return Buffer.concat([cabecalho, ...entradas, ...imagens]);
+}
