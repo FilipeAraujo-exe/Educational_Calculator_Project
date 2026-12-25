@@ -1,0 +1,5 @@
+# Regras de redirecionamento do Netlify (https://docs.netlify.com/routing/redirects/).
+# O endereço antigo leva para o domínio próprio, com redirecionamento permanente (301),
+# para o Google trocar o endereço nos resultados. O "!" vale mesmo quando o arquivo existe.
+https://quantixlab.netlify.app/*  https://quantixlab.com.br/:splat  301!
+http://quantixlab.netlify.app/*   https://quantixlab.com.br/:splat  301!
