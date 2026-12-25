@@ -21,6 +21,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const PERGUNTAS = require('./perguntas-frequentes.js');
 
 const SITE = 'https://quantixlab.com.br';
 const RAIZ = path.join(__dirname, '..');
@@ -82,6 +83,18 @@ function blocoSeo(conteudo) {
             ],
         },
     ];
+    const perguntas = PERGUNTAS[conteudo.id] || [];
+    if (perguntas.length) {
+        dados.push({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: perguntas.map(([pergunta, resposta]) => ({
+                '@type': 'Question',
+                name: pergunta,
+                acceptedAnswer: { '@type': 'Answer', text: resposta.replace(/<[^>]+>/g, '') },
+            })),
+        });
+    }
     const json = JSON.stringify(dados, null, 4).replace(/</g, '\\u003c').replace(/\n/g, '\n    ');
     return `<!-- seo:inicio (gerado por ferramentas/gerar-paginas.js) -->
     <title>${titulo}</title>
@@ -126,7 +139,15 @@ vm.runInContext(`
             .join('') + (conteudo.dica ? '<p class="dica">' + conteudo.dica + '</p>' : '');
         let resultado = null;
         try { resultado = conteudo.calcular(valores); } catch (erro) { /* sem exemplo */ }
+        const usados = conteudo.campos
+            .filter((campo) => rotulos[campo.id] !== null && campo.padrao !== '')
+            .map((campo) => {
+                const lista = opcoes[campo.id] ?? campo.opcoes;
+                const opcao = lista && lista.find(([valor]) => String(valor) === String(valores[campo.id]));
+                return [rotulos[campo.id] ?? campo.rotulo, opcao ? opcao[1] : valores[campo.id]];
+            });
         return {
+            usados,
             campos,
             formulas: conteudo.formulas(valores),
             resposta: resultado ? resultado.resposta : '',
@@ -177,6 +198,39 @@ function preencherPainel(html, conteudo, prefixo) {
     return html;
 }
 
+/** Parte fixa da página (o JavaScript não mexe): explicação, exemplo resolvido e perguntas frequentes. */
+function blocoSobre(conteudo) {
+    const dados = vm.runInContext(`estatico(${JSON.stringify(conteudo.id)})`, contexto);
+    const nome = escapar(conteudo.nome);
+    // "Capital (R$): 1000; Tipo de juros: compostos; O que você quer calcular? valor com desconto"
+    const valores = dados.usados
+        .map(([rotulo, valor]) => {
+            const texto = String(rotulo).replace(/\s*[=:]\s*$/, '');
+            const separador = texto.endsWith('?') ? ' ' : ': ';
+            return escapar(texto + separador + String(valor).replace(/^-/, '−'));
+        })
+        .join('; ');
+    let html = `<div class="sobre">
+                <h2>Como usar a calculadora de ${nome}</h2>
+                <p>${escapar(conteudo.descricao)} Digite os valores nos campos acima: a resposta, as fórmulas e o passo a passo aparecem na hora, do jeito que se faz no caderno. É grátis e não precisa de cadastro.</p>`;
+    if (dados.passos.length) {
+        html += `
+                <h3>Exemplo resolvido</h3>
+                <p>${valores ? `Valores do exemplo: ${valores}.` : 'Com os valores de exemplo:'}</p>
+                <ol class="exemplo">${dados.passos.map((passo) => `<li>${passo}</li>`).join('')}</ol>
+                <p><strong>Resposta:</strong> ${dados.resposta}</p>`;
+    }
+    const perguntas = PERGUNTAS[conteudo.id] || [];
+    if (perguntas.length) {
+        html += `
+                <h3>Perguntas frequentes</h3>${perguntas.map(([pergunta, resposta]) => `
+                <h4>${escapar(pergunta)}</h4>
+                <p>${resposta}</p>`).join('')}`;
+    }
+    return `${html}
+            </div>`;
+}
+
 function pagina(conteudo) {
     let html = modelo.replace(/<!-- seo:inicio[\s\S]*?<!-- seo:fim -->/, blocoSeo(conteudo));
     if (html === modelo) throw new Error('O index.html precisa ter os comentários <!-- seo:inicio --> e <!-- seo:fim -->.');
@@ -191,6 +245,7 @@ function pagina(conteudo) {
     html = html.replace(/(<span class="logo-nome">[\s\S]*?<\/span><\/span>\s*)<\/h1>/, '$1</p>');
     html = html.replace(/<h2 id="titulo">([\s\S]*?)<\/h2>/, '<h1 id="titulo">$1</h1>');
     html = preencherPainel(html, conteudo, '');
+    html = html.replace(/(<!-- sobre:inicio[^>]*-->)[\s\S]*?(\s*<!-- sobre:fim -->)/, `$1\n            ${blocoSobre(conteudo)}$2`);
     return `<!-- Página gerada por ferramentas/gerar-paginas.js a partir do index.html. Não edite à mão. -->\n${html}`;
 }
 

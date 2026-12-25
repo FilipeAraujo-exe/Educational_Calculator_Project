@@ -63,6 +63,28 @@
                     "item": "https://quantixlab.com.br/calculadora/sistema"
                 }
             ]
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "Como resolver um sistema de equações 2×2?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Pelos métodos da substituição, da adição ou pela regra de Cramer (determinantes). A calculadora mostra a regra de Cramer passo a passo."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Quando o sistema não tem solução?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Quando o determinante principal D é zero e Dx ou Dy não é zero: as retas são paralelas e não se cruzam (sistema impossível)."
+                    }
+                }
+            ]
         }
     ]
     </script>
@@ -178,6 +200,22 @@
                 <button class="botao" id="copiar" type="button">Copiar resolução</button>
             </div>
             <ol id="passos"><li>Sistema:<br>2x + y = 7<br>x − y = 2</li><li>D = a₁·b₂ − a₂·b₁ = 2·(−1) − 1·1 = <b>−3</b></li><li>Dx = c₁·b₂ − c₂·b₁ = 7·(−1) − 2·1 = −9</li><li>Dy = a₁·c₂ − a₂·c₁ = 2·2 − 1·7 = −3</li><li>x = Dx ÷ D = −9 ÷ (−3) = <b>3</b></li><li>y = Dy ÷ D = −3 ÷ (−3) = <b>1</b></li><li>Verificação: 7 = 7 ✓ e 2 = 2 ✓</li></ol>
+
+            <!-- sobre:inicio (nas páginas de cada calculadora: explicação, exemplo resolvido e perguntas frequentes, gerados por ferramentas/gerar-paginas.js) -->
+            <div class="sobre">
+                <h2>Como usar a calculadora de Sistema de equações 2×2</h2>
+                <p>Resolva a₁x + b₁y = c₁ e a₂x + b₂y = c₂ pela regra de Cramer. Digite os valores nos campos acima: a resposta, as fórmulas e o passo a passo aparecem na hora, do jeito que se faz no caderno. É grátis e não precisa de cadastro.</p>
+                <h3>Exemplo resolvido</h3>
+                <p>Valores do exemplo: a₁: 2; b₁: 1; c₁: 7; a₂: 1; b₂: −1; c₂: 2.</p>
+                <ol class="exemplo"><li>Sistema:<br>2x + y = 7<br>x − y = 2</li><li>D = a₁·b₂ − a₂·b₁ = 2·(−1) − 1·1 = <b>−3</b></li><li>Dx = c₁·b₂ − c₂·b₁ = 7·(−1) − 2·1 = −9</li><li>Dy = a₁·c₂ − a₂·c₁ = 2·2 − 1·7 = −3</li><li>x = Dx ÷ D = −9 ÷ (−3) = <b>3</b></li><li>y = Dy ÷ D = −3 ÷ (−3) = <b>1</b></li><li>Verificação: 7 = 7 ✓ e 2 = 2 ✓</li></ol>
+                <p><strong>Resposta:</strong> x = <mark>3</mark> &nbsp; y = <mark>1</mark></p>
+                <h3>Perguntas frequentes</h3>
+                <h4>Como resolver um sistema de equações 2×2?</h4>
+                <p>Pelos métodos da substituição, da adição ou pela regra de Cramer (determinantes). A calculadora mostra a regra de Cramer passo a passo.</p>
+                <h4>Quando o sistema não tem solução?</h4>
+                <p>Quando o determinante principal D é zero e Dx ou Dy não é zero: as retas são paralelas e não se cruzam (sistema impossível).</p>
+            </div>
+            <!-- sobre:fim -->
         </section>
     </main>
 

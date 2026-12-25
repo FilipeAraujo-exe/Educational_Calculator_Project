@@ -63,6 +63,36 @@
                     "item": "https://quantixlab.com.br/calculadora/estatistica"
                 }
             ]
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "Como calcular a média?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Some todos os valores e divida pela quantidade de valores."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Como encontrar a mediana?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Coloque os valores em ordem. Com quantidade ímpar, a mediana é o do meio; com quantidade par, é a média dos dois do meio."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "O que é a moda?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "É o valor que mais se repete. Pode haver mais de uma moda, ou nenhuma."
+                    }
+                }
+            ]
         }
     ]
     </script>
@@ -158,6 +188,24 @@
                 <button class="botao" id="copiar" type="button">Copiar resolução</button>
             </div>
             <ol id="passos"><li>Some todos: 7 + 8 + 5 + 9 + 8 + 6 + 10 = 53</li><li>Média = soma ÷ quantidade = 53 ÷ 7 = <b>7,5714</b></li><li>Coloque em ordem: 5, 6, 7, 8, 8, 9, 10</li><li>Quantidade ímpar (7): a mediana é o termo do meio, o 4º = <b>8</b></li><li>Moda: o que mais aparece (2 vezes) = <b>8</b></li><li>Amplitude: maior − menor = 10 − 5 = 5</li></ol>
+
+            <!-- sobre:inicio (nas páginas de cada calculadora: explicação, exemplo resolvido e perguntas frequentes, gerados por ferramentas/gerar-paginas.js) -->
+            <div class="sobre">
+                <h2>Como usar a calculadora de Média, mediana e moda</h2>
+                <p>Medidas de tendência central de uma lista de números. Digite os valores nos campos acima: a resposta, as fórmulas e o passo a passo aparecem na hora, do jeito que se faz no caderno. É grátis e não precisa de cadastro.</p>
+                <h3>Exemplo resolvido</h3>
+                <p>Valores do exemplo: Números (separe por espaço ou ponto e vírgula): 7 8 5 9 8 6 10.</p>
+                <ol class="exemplo"><li>Some todos: 7 + 8 + 5 + 9 + 8 + 6 + 10 = 53</li><li>Média = soma ÷ quantidade = 53 ÷ 7 = <b>7,5714</b></li><li>Coloque em ordem: 5, 6, 7, 8, 8, 9, 10</li><li>Quantidade ímpar (7): a mediana é o termo do meio, o 4º = <b>8</b></li><li>Moda: o que mais aparece (2 vezes) = <b>8</b></li><li>Amplitude: maior − menor = 10 − 5 = 5</li></ol>
+                <p><strong>Resposta:</strong> Média = <mark>7,5714</mark> &nbsp; Mediana = <mark>8</mark> &nbsp; Moda = <mark>8</mark></p>
+                <h3>Perguntas frequentes</h3>
+                <h4>Como calcular a média?</h4>
+                <p>Some todos os valores e divida pela quantidade de valores.</p>
+                <h4>Como encontrar a mediana?</h4>
+                <p>Coloque os valores em ordem. Com quantidade ímpar, a mediana é o do meio; com quantidade par, é a média dos dois do meio.</p>
+                <h4>O que é a moda?</h4>
+                <p>É o valor que mais se repete. Pode haver mais de uma moda, ou nenhuma.</p>
+            </div>
+            <!-- sobre:fim -->
         </section>
     </main>
 

@@ -63,6 +63,36 @@
                     "item": "https://quantixlab.com.br/calculadora/pitagoras"
                 }
             ]
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "Qual é a fórmula do Teorema de Pitágoras?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Em um triângulo retângulo, a² = b² + c², em que a é a hipotenusa (o lado oposto ao ângulo reto) e b e c são os catetos."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Como calcular a hipotenusa?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Some os quadrados dos catetos e tire a raiz: a = √(b² + c²). Com catetos 3 e 4, a hipotenusa é √25 = 5."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Como calcular um cateto?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Subtraia o quadrado do outro cateto do quadrado da hipotenusa e tire a raiz: b = √(a² − c²)."
+                    }
+                }
+            ]
         }
     ]
     </script>
@@ -166,6 +196,24 @@
                 <button class="botao" id="copiar" type="button">Copiar resolução</button>
             </div>
             <ol id="passos"><li>Fórmula: a² = b² + c² (hipotenusa ao quadrado = soma dos quadrados dos catetos)</li><li>a² = 3² + 4² = 9 + 16 = 25</li><li>a = √25 = <b>5</b></li></ol>
+
+            <!-- sobre:inicio (nas páginas de cada calculadora: explicação, exemplo resolvido e perguntas frequentes, gerados por ferramentas/gerar-paginas.js) -->
+            <div class="sobre">
+                <h2>Como usar a calculadora de Teorema de Pitágoras</h2>
+                <p>Triângulo retângulo: preencha duas medidas e deixe em branco a que você quer descobrir. Digite os valores nos campos acima: a resposta, as fórmulas e o passo a passo aparecem na hora, do jeito que se faz no caderno. É grátis e não precisa de cadastro.</p>
+                <h3>Exemplo resolvido</h3>
+                <p>Valores do exemplo: Cateto (b): 3; Cateto (c): 4.</p>
+                <ol class="exemplo"><li>Fórmula: a² = b² + c² (hipotenusa ao quadrado = soma dos quadrados dos catetos)</li><li>a² = 3² + 4² = 9 + 16 = 25</li><li>a = √25 = <b>5</b></li></ol>
+                <p><strong>Resposta:</strong> a = <mark>5</mark></p>
+                <h3>Perguntas frequentes</h3>
+                <h4>Qual é a fórmula do Teorema de Pitágoras?</h4>
+                <p>Em um triângulo retângulo, a² = b² + c², em que a é a hipotenusa (o lado oposto ao ângulo reto) e b e c são os catetos.</p>
+                <h4>Como calcular a hipotenusa?</h4>
+                <p>Some os quadrados dos catetos e tire a raiz: a = √(b² + c²). Com catetos 3 e 4, a hipotenusa é √25 = 5.</p>
+                <h4>Como calcular um cateto?</h4>
+                <p>Subtraia o quadrado do outro cateto do quadrado da hipotenusa e tire a raiz: b = √(a² − c²).</p>
+            </div>
+            <!-- sobre:fim -->
         </section>
     </main>
 

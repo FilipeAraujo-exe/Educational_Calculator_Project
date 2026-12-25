@@ -63,6 +63,36 @@
                     "item": "https://quantixlab.com.br/calculadora/mmc-mdc"
                 }
             ]
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "Qual a diferença entre MMC e MDC?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "O MMC (mínimo múltiplo comum) é o menor número que é múltiplo de todos. O MDC (máximo divisor comum) é o maior número que divide todos."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Como calcular o MMC?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Fatore os números em primos e multiplique todos os fatores, cada um com o maior expoente que aparece. Exemplo: MMC(12, 18) = 2² × 3² = 36."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Para que serve o MMC?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Para somar e subtrair frações com denominadores diferentes e para resolver problemas de coisas que se repetem e voltam a coincidir."
+                    }
+                }
+            ]
         }
     ]
     </script>
@@ -158,6 +188,24 @@
                 <button class="botao" id="copiar" type="button">Copiar resolução</button>
             </div>
             <ol id="passos"><li>12 = 2<sup>2</sup> × 3</li><li>18 = 2 × 3<sup>2</sup></li><li>30 = 2 × 3 × 5</li><li>MDC: use só os fatores que aparecem em todos, com o menor expoente: 2 × 3 = <b>6</b></li><li>MMC: use todos os fatores, com o maior expoente: 2<sup>2</sup> × 3<sup>2</sup> × 5 = <b>180</b></li></ol>
+
+            <!-- sobre:inicio (nas páginas de cada calculadora: explicação, exemplo resolvido e perguntas frequentes, gerados por ferramentas/gerar-paginas.js) -->
+            <div class="sobre">
+                <h2>Como usar a calculadora de MMC e MDC</h2>
+                <p>Mínimo múltiplo comum e máximo divisor comum por fatoração. Separe os números por vírgula. Digite os valores nos campos acima: a resposta, as fórmulas e o passo a passo aparecem na hora, do jeito que se faz no caderno. É grátis e não precisa de cadastro.</p>
+                <h3>Exemplo resolvido</h3>
+                <p>Valores do exemplo: Números: 12, 18, 30.</p>
+                <ol class="exemplo"><li>12 = 2<sup>2</sup> × 3</li><li>18 = 2 × 3<sup>2</sup></li><li>30 = 2 × 3 × 5</li><li>MDC: use só os fatores que aparecem em todos, com o menor expoente: 2 × 3 = <b>6</b></li><li>MMC: use todos os fatores, com o maior expoente: 2<sup>2</sup> × 3<sup>2</sup> × 5 = <b>180</b></li></ol>
+                <p><strong>Resposta:</strong> MMC = <mark>180</mark> &nbsp; MDC = <mark>6</mark></p>
+                <h3>Perguntas frequentes</h3>
+                <h4>Qual a diferença entre MMC e MDC?</h4>
+                <p>O MMC (mínimo múltiplo comum) é o menor número que é múltiplo de todos. O MDC (máximo divisor comum) é o maior número que divide todos.</p>
+                <h4>Como calcular o MMC?</h4>
+                <p>Fatore os números em primos e multiplique todos os fatores, cada um com o maior expoente que aparece. Exemplo: MMC(12, 18) = 2² × 3² = 36.</p>
+                <h4>Para que serve o MMC?</h4>
+                <p>Para somar e subtrair frações com denominadores diferentes e para resolver problemas de coisas que se repetem e voltam a coincidir.</p>
+            </div>
+            <!-- sobre:fim -->
         </section>
     </main>
 

@@ -1461,3 +1461,38 @@ main.pagina-unica {
         font-weight: 700;
     }
 }
+
+/* ---------- Parte fixa das páginas de cada calculadora: como usar, exemplo e perguntas ---------- */
+.sobre {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--borda);
+    font-size: var(--tamanho);
+    line-height: 1.5;
+}
+
+.sobre h2,
+.sobre h3,
+.sobre h4 {
+    margin: 16px 0 6px;
+    font-size: var(--tamanho);
+    font-weight: 700;
+}
+
+.sobre h2 {
+    margin-top: 0;
+}
+
+.sobre p {
+    margin: 0 0 8px;
+}
+
+.sobre .exemplo {
+    margin: 0 0 8px;
+    padding-left: 22px;
+    overflow-wrap: anywhere;
+}
+
+.sobre .exemplo li + li {
+    margin-top: 4px;
+}

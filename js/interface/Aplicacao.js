@@ -4,6 +4,8 @@
  */
 class Aplicacao {
     static CONTEUDO_INICIAL = 'bhaskara';
+    /** Aviso (no sessionStorage) para a próxima página rolar até a calculadora, no celular. */
+    static ROLAR_PARA_PAINEL = 'quantixlab-rolar-para-painel';
     static FILTROS = [
         [0, 'Todos'],
         [1, 'Fund. I'],
@@ -53,14 +55,14 @@ class Aplicacao {
     iniciar() {
         this.ligarEventos();
         this.abrirPeloEndereco();
+        if (sessionStorage.getItem(Aplicacao.ROLAR_PARA_PAINEL)) {
+            sessionStorage.removeItem(Aplicacao.ROLAR_PARA_PAINEL);
+            if (this.celular.matches) this.el.painel.scrollIntoView({ block: 'start' });
+        }
     }
 
     ligarEventos() {
         window.addEventListener('hashchange', () => this.abrirPeloEndereco());
-        // Voltar e avançar do navegador entre as páginas próprias das calculadoras.
-        window.addEventListener('popstate', () => {
-            if (this.idDoCaminho()) this.abrirPeloEndereco();
-        });
 
         this.el.busca.addEventListener('input', (evento) => {
             this.estado.busca = evento.target.value;
@@ -75,17 +77,10 @@ class Aplicacao {
         });
 
         this.el.lista.addEventListener('click', (evento) => {
-            const link = evento.target.closest('a[data-id]');
-            if (!link) return;
-            // Troca de calculadora sem recarregar a página (Ctrl+clique continua abrindo em outra aba).
-            if (!evento.ctrlKey && !evento.metaKey && !evento.shiftKey && evento.button === 0) {
-                evento.preventDefault();
-                this.irPara(link.dataset.id, link.getAttribute('href'));
-            }
-            // No celular, fecha o menu e mostra a calculadora do começo.
-            if (this.celular.matches) {
-                this.fecharMenu();
-                setTimeout(() => this.el.painel.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+            // Cada link abre a página própria da calculadora (um endereço por calculadora, como o
+            // Google pede). No celular, a página nova já abre mostrando a calculadora.
+            if (evento.target.closest('a[data-id]') && this.celular.matches) {
+                sessionStorage.setItem(Aplicacao.ROLAR_PARA_PAINEL, '1');
             }
         });
 
@@ -181,20 +176,6 @@ class Aplicacao {
         // Aberto direto do computador (file://) precisa do .html; no site, o endereço fica limpo.
         const extensao = location.protocol === 'file:' ? '.html' : '';
         return `${pasta}${conteudo.id}${extensao}`;
-    }
-
-    irPara(id, endereco) {
-        if (!this.catalogo.buscar(id)) return;
-        if (!this.idDoCaminho()) {
-            // Na página inicial, troca só o #: os links e arquivos da página continuam valendo.
-            location.hash = id;
-            return;
-        }
-        history.pushState(null, '', endereco);
-        this.estado.conteudoId = id;
-        this.renderizarLista();
-        this.renderizarFormulario();
-        this.salvar();
     }
 
     /** Título e descrição da aba (e do Google) conforme a calculadora aberta. */

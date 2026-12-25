@@ -149,6 +149,8 @@ Cada calculadora tem uma página própria, como `quantixlab.com.br/calculadora/f
 - **ícone** (`favicon.svg`, `favicon-48.png`, `apple-touch-icon.png`), que é a bolinha ao lado do nome do site;
 - **dados estruturados** (JSON-LD), que dizem ao Google o nome do site ("QuantixLab"), que é uma calculadora educacional gratuita e o caminho QuantixLab › nível › calculadora;
 - **conteúdo já escrito no HTML**: o nome da calculadora como título principal (h1), o menu com links para todas as calculadoras, o formulário, as fórmulas e um **exemplo resolvido** passo a passo (com os valores padrão). Assim o Google e as IAs (Gemini, Resumos de IA) leem a página inteira mesmo sem rodar o JavaScript. Quando a página abre, o JavaScript refaz tudo normalmente.
+- **seção fixa "Como usar"** no fim de cada página: explicação, exemplo resolvido e **perguntas frequentes**. As perguntas ficam em `ferramentas/perguntas-frequentes.js` (por enquanto, nas 12 calculadoras mais procuradas) e também vão para o Google como dados estruturados (FAQPage). Para pôr perguntas em outra calculadora, escreva-as nesse arquivo e rode o gerador.
+- **cada link do menu abre o endereço da calculadora** (`/calculadora/<id>`), e não só troca o conteúdo na mesma página.
 
 As páginas e o `sitemap.xml` são gerados por `node ferramentas/gerar-paginas.js`. Depois de criar ou mudar uma calculadora, rode-o, faça commit e push.
 

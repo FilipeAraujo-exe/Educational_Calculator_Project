@@ -63,6 +63,36 @@
                     "item": "https://quantixlab.com.br/calculadora/bhaskara"
                 }
             ]
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "Qual é a fórmula de Bhaskara?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "x = (−b ± √Δ) ÷ 2a, com Δ = b² − 4ac. Ela resolve qualquer equação do 2º grau ax² + bx + c = 0."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "O que acontece quando o delta é negativo?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Se Δ \u003c 0, a equação não tem raízes reais, porque não existe raiz quadrada real de número negativo. A calculadora mostra as raízes complexas."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Como resolver uma equação do 2º grau incompleta?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Sem o c (ax² + bx = 0), coloque o x em evidência: x(ax + b) = 0, então x = 0 ou x = −b ÷ a. Sem o b (ax² + c = 0), isole o x²: x² = −c ÷ a e tire a raiz, com ±."
+                    }
+                }
+            ]
         }
     ]
     </script>
@@ -170,6 +200,24 @@
                 <button class="botao" id="copiar" type="button">Copiar resolução</button>
             </div>
             <ol id="passos"><li>Equação: x² − 2x − 3 = 0</li><li>Coeficientes: a = 1, b = −2, c = −3</li><li>Δ = b² − 4·a·c = (−2)² − 4·1·(−3) = 4 − (−12) = <b>16</b></li><li>x = (−b ± √Δ) ÷ 2a = (2 ± √16) ÷ 2 = (2 ± 4) ÷ 2</li><li>x₁ = (2 + 4) ÷ 2 = <b>3</b></li><li>x₂ = (2 − 4) ÷ 2 = <b>−1</b></li><li>Confira por soma e produto: x₁ + x₂ = 2 = −b/a ✓ e x₁ · x₂ = −3 = c/a ✓</li><li>Vértice: xv = −b ÷ 2a = 1 e yv = −Δ ÷ 4a = −4. A parábola tem concavidade para cima (a > 0): o vértice é ponto de mínimo.</li><li>A parábola corta o eixo y em (0; −3).</li></ol>
+
+            <!-- sobre:inicio (nas páginas de cada calculadora: explicação, exemplo resolvido e perguntas frequentes, gerados por ferramentas/gerar-paginas.js) -->
+            <div class="sobre">
+                <h2>Como usar a calculadora de Equação do 2º grau (Bhaskara)</h2>
+                <p>Resolva equações do 2º grau completas e incompletas (equação quadrática, segundo grau) e veja a parábola. Digite os valores nos campos acima: a resposta, as fórmulas e o passo a passo aparecem na hora, do jeito que se faz no caderno. É grátis e não precisa de cadastro.</p>
+                <h3>Exemplo resolvido</h3>
+                <p>Valores do exemplo: Tipo de equação: completa: ax² + bx + c = 0; a: 1; b (termo de 1º grau): −2; c (termo independente): −3.</p>
+                <ol class="exemplo"><li>Equação: x² − 2x − 3 = 0</li><li>Coeficientes: a = 1, b = −2, c = −3</li><li>Δ = b² − 4·a·c = (−2)² − 4·1·(−3) = 4 − (−12) = <b>16</b></li><li>x = (−b ± √Δ) ÷ 2a = (2 ± √16) ÷ 2 = (2 ± 4) ÷ 2</li><li>x₁ = (2 + 4) ÷ 2 = <b>3</b></li><li>x₂ = (2 − 4) ÷ 2 = <b>−1</b></li><li>Confira por soma e produto: x₁ + x₂ = 2 = −b/a ✓ e x₁ · x₂ = −3 = c/a ✓</li><li>Vértice: xv = −b ÷ 2a = 1 e yv = −Δ ÷ 4a = −4. A parábola tem concavidade para cima (a > 0): o vértice é ponto de mínimo.</li><li>A parábola corta o eixo y em (0; −3).</li></ol>
+                <p><strong>Resposta:</strong> x₁ = <mark>3</mark> &nbsp; x₂ = <mark>−1</mark></p>
+                <h3>Perguntas frequentes</h3>
+                <h4>Qual é a fórmula de Bhaskara?</h4>
+                <p>x = (−b ± √Δ) ÷ 2a, com Δ = b² − 4ac. Ela resolve qualquer equação do 2º grau ax² + bx + c = 0.</p>
+                <h4>O que acontece quando o delta é negativo?</h4>
+                <p>Se Δ < 0, a equação não tem raízes reais, porque não existe raiz quadrada real de número negativo. A calculadora mostra as raízes complexas.</p>
+                <h4>Como resolver uma equação do 2º grau incompleta?</h4>
+                <p>Sem o c (ax² + bx = 0), coloque o x em evidência: x(ax + b) = 0, então x = 0 ou x = −b ÷ a. Sem o b (ax² + c = 0), isole o x²: x² = −c ÷ a e tire a raiz, com ±.</p>
+            </div>
+            <!-- sobre:fim -->
         </section>
     </main>
 

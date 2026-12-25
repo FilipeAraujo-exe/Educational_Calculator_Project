@@ -63,6 +63,36 @@
                     "item": "https://quantixlab.com.br/calculadora/juros"
                 }
             ]
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "Qual a diferença entre juros simples e compostos?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "No simples, os juros de cada período são calculados só sobre o capital inicial: J = C · i · t. No composto, os juros entram no cálculo do período seguinte (juros sobre juros): M = C · (1 + i)t."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "A taxa e o tempo precisam estar na mesma unidade?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Sim. Se a taxa é ao mês, o tempo deve estar em meses; se é ao ano, em anos."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Como calcular o montante?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "O montante é o capital mais os juros: M = C + J."
+                    }
+                }
+            ]
         }
     ]
     </script>
@@ -170,6 +200,24 @@
                 <button class="botao" id="copiar" type="button">Copiar resolução</button>
             </div>
             <ol id="passos"><li>Taxa em decimal: 2% = 0,02</li><li>Montante: M = C · (1 + i)ᵗ = 1.000 · (1,02)<sup>12</sup> = 1.000 · 1,2682 = <b>R$ 1.268,24</b></li><li>Juros: J = M − C = R$ 1.268,24 − R$ 1.000,00 = <b>R$ 268,24</b></li><li>Evolução período a período:<div class="tabela"><span>1: R$ 1.020,00</span><span>2: R$ 1.040,40</span><span>3: R$ 1.061,21</span><span>4: R$ 1.082,43</span><span>5: R$ 1.104,08</span><span>6: R$ 1.126,16</span><span>7: R$ 1.148,69</span><span>8: R$ 1.171,66</span><span>9: R$ 1.195,09</span><span>10: R$ 1.218,99</span><span>11: R$ 1.243,37</span><span>12: R$ 1.268,24</span></div></li><li>Nos juros simples o montante seria R$ 1.240,00.</li></ol>
+
+            <!-- sobre:inicio (nas páginas de cada calculadora: explicação, exemplo resolvido e perguntas frequentes, gerados por ferramentas/gerar-paginas.js) -->
+            <div class="sobre">
+                <h2>Como usar a calculadora de Juros simples e compostos</h2>
+                <p>Montante e juros. A taxa e o tempo devem estar na mesma unidade (mês com mês, ano com ano). Digite os valores nos campos acima: a resposta, as fórmulas e o passo a passo aparecem na hora, do jeito que se faz no caderno. É grátis e não precisa de cadastro.</p>
+                <h3>Exemplo resolvido</h3>
+                <p>Valores do exemplo: Tipo de juros: compostos; Capital (R$): 1000; Taxa (% por período): 2; Tempo (períodos): 12.</p>
+                <ol class="exemplo"><li>Taxa em decimal: 2% = 0,02</li><li>Montante: M = C · (1 + i)ᵗ = 1.000 · (1,02)<sup>12</sup> = 1.000 · 1,2682 = <b>R$ 1.268,24</b></li><li>Juros: J = M − C = R$ 1.268,24 − R$ 1.000,00 = <b>R$ 268,24</b></li><li>Evolução período a período:<div class="tabela"><span>1: R$ 1.020,00</span><span>2: R$ 1.040,40</span><span>3: R$ 1.061,21</span><span>4: R$ 1.082,43</span><span>5: R$ 1.104,08</span><span>6: R$ 1.126,16</span><span>7: R$ 1.148,69</span><span>8: R$ 1.171,66</span><span>9: R$ 1.195,09</span><span>10: R$ 1.218,99</span><span>11: R$ 1.243,37</span><span>12: R$ 1.268,24</span></div></li><li>Nos juros simples o montante seria R$ 1.240,00.</li></ol>
+                <p><strong>Resposta:</strong> Montante = <mark>R$ 1.268,24</mark> &nbsp; Juros = <mark>R$ 268,24</mark></p>
+                <h3>Perguntas frequentes</h3>
+                <h4>Qual a diferença entre juros simples e compostos?</h4>
+                <p>No simples, os juros de cada período são calculados só sobre o capital inicial: J = C · i · t. No composto, os juros entram no cálculo do período seguinte (juros sobre juros): M = C · (1 + i)<sup>t</sup>.</p>
+                <h4>A taxa e o tempo precisam estar na mesma unidade?</h4>
+                <p>Sim. Se a taxa é ao mês, o tempo deve estar em meses; se é ao ano, em anos.</p>
+                <h4>Como calcular o montante?</h4>
+                <p>O montante é o capital mais os juros: M = C + J.</p>
+            </div>
+            <!-- sobre:fim -->
         </section>
     </main>
 
