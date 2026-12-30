@@ -325,6 +325,61 @@ class Grafico {
         return 10 * potencia;
     }
 
+    /** Largura em pixels de um texto na fonte dos rótulos (.texto-svg: Arial negrito 12pt). */
+    static larguraDoTexto(texto) {
+        Grafico.regua ??= document.createElement('canvas').getContext('2d');
+        if (!Grafico.regua) return texto.length * 10;
+        Grafico.regua.font = '700 16px Arial, Helvetica, sans-serif';
+        return Grafico.regua.measureText(texto).width;
+    }
+
+    /**
+     * Escolhe onde escrever o rótulo de cada ponto para um não cobrir o outro.
+     * Cada rótulo testa posições em volta do ponto (acima à direita primeiro) e fica
+     * na primeira que não bate em outro rótulo, em outro ponto, num número dos eixos nem sai da área.
+     * Se nenhuma servir, fica na que cobre menos.
+     * @param {{px:number, py:number, rotulo?:string}[]} pontos posição de cada ponto já em pixels
+     * @returns {{texto:string, x:number, y:number}[]} x e y são o início e a linha de base do texto
+     */
+    static posicionarRotulos(pontos, raio, limites, numeros = []) {
+        const ALTURA = 16, SUBIDA = 12, FOLGA = 3;
+        const ocupados = pontos.map((p) => ({ x0: p.px - raio - 2, y0: p.py - raio - 2, x1: p.px + raio + 2, y1: p.py + raio + 2 }));
+        const sobra = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+        const fora = (c) => {
+            const dentro = { x0: Math.max(c.x0, limites.esquerda), y0: Math.max(c.y0, limites.topo), x1: Math.min(c.x1, limites.direita), y1: Math.min(c.y1, limites.baixo) };
+            return (c.x1 - c.x0) * (c.y1 - c.y0) - Math.max(0, dentro.x1 - dentro.x0) * Math.max(0, dentro.y1 - dentro.y0);
+        };
+        const resultado = [];
+        for (const ponto of pontos) {
+            if (!ponto.rotulo) continue;
+            const w = Grafico.larguraDoTexto(ponto.rotulo);
+            const { px, py } = ponto;
+            // [x do início do texto, linha de base]
+            const candidatos = [
+                [px + 8, py - 9], [px - 8 - w, py - 9],
+                [px + 8, py + 9 + SUBIDA], [px - 8 - w, py + 9 + SUBIDA],
+                [px - w / 2, py - 12], [px - w / 2, py + 12 + SUBIDA],
+                [px + raio + 6, py + 5], [px - raio - 6 - w, py + 5],
+                [px - w / 2, py - 32], [px - w / 2, py + 32 + SUBIDA],
+                [px + 8, py - 30], [px - 8 - w, py - 30],
+                [px - w / 2, py - 52], [px + 8, py - 50], [px - 8 - w, py - 50],
+                [px - w / 2, py + 52 + SUBIDA],
+            ];
+            let melhor = null;
+            for (const [x, y] of candidatos) {
+                const caixa = { x0: x - FOLGA, y0: y - SUBIDA - FOLGA, x1: x + w + FOLGA, y1: y - SUBIDA + ALTURA + FOLGA };
+                // Cobrir um número do eixo é ruim, mas menos que cobrir outro rótulo ou ponto.
+                const custo = ocupados.reduce((soma, o) => soma + sobra(caixa, o), 0) * 3
+                    + numeros.reduce((soma, o) => soma + sobra(caixa, o), 0) + fora(caixa) * 6;
+                if (!melhor || custo < melhor.custo) melhor = { x, y, caixa, custo };
+                if (custo === 0) break;
+            }
+            ocupados.push(melhor.caixa);
+            resultado.push({ texto: ponto.rotulo, x: melhor.x, y: melhor.y });
+        }
+        return resultado;
+    }
+
     /** Calcula o intervalo de y olhando as funções e os pontos. */
     calcularIntervaloY(x0, x1) {
         const ys = [0];
@@ -408,16 +463,24 @@ class Grafico {
             svg += `<line x1="${m}" y1="${Y(valor)}" x2="${largura - m}" y2="${Y(valor)}" stroke="var(--quadricula)"/>`;
         }
 
-        // Números dos eixos
+        // Números dos eixos (as caixas deles entram como obstáculo para os rótulos dos pontos)
+        const numerosDosEixos = [];
+        const caixaDoNumero = (texto, x, y, ancora) => {
+            const w = Grafico.larguraDoTexto(texto);
+            const inicio = ancora === 'middle' ? x - w / 2 : x - w;
+            numerosDosEixos.push({ x0: inicio, y0: y - 12, x1: inicio + w, y1: y + 4 });
+        };
         for (let v = Math.ceil(x0 / passoX) * passoX; v <= x1 + 1e-9; v += passoX) {
             const valor = limpo(v, passoX);
             if (Math.abs(valor) > passoX * 1e-6) {
+                caixaDoNumero(f(valor), X(valor), Math.min(eixoX + 16, altura - 8), 'middle');
                 svg += `<text x="${X(valor)}" y="${Math.min(eixoX + 16, altura - 8)}" text-anchor="middle" class="texto-svg" fill="var(--suave)">${f(valor)}</text>`;
             }
         }
         for (let v = Math.ceil(y0 / passoY) * passoY; v <= y1 + 1e-9; v += passoY) {
             const valor = limpo(v, passoY);
             if (Math.abs(valor) > passoY * 1e-6) {
+                caixaDoNumero(f(valor), Math.max(eixoY - 6, 26), Y(valor) + 4, 'end');
                 svg += `<text x="${Math.max(eixoY - 6, 26)}" y="${Y(valor) + 4}" text-anchor="end" class="texto-svg" fill="var(--suave)">${f(valor)}</text>`;
             }
         }
@@ -471,12 +534,20 @@ class Grafico {
         svg += `<g clip-path="url(#${this.idRecorte})">${curvas}</g>${legendas}`;
 
         // Pontos destacados (só os que estão na parte visível)
-        for (const ponto of this.dados.pontos || []) {
-            if (!dentro(ponto.x, ponto.y)) continue;
-            svg += `<circle cx="${X(ponto.x)}" cy="${Y(ponto.y)}" r="${raio}" fill="var(--marca-texto)" stroke="var(--tinta)" stroke-width="2"/>`;
-            if (ponto.rotulo) {
-                svg += `<text x="${X(ponto.x) + 8}" y="${Y(ponto.y) - 9}" class="texto-svg" fill="var(--tinta)" stroke="var(--papel)" stroke-width="4" paint-order="stroke">${ponto.rotulo}</text>`;
-            }
+        const visiveis = (this.dados.pontos || [])
+            .filter((ponto) => dentro(ponto.x, ponto.y))
+            .map((ponto) => ({ ...ponto, px: X(ponto.x), py: Y(ponto.y) }));
+        for (const ponto of visiveis) {
+            svg += `<circle cx="${ponto.px}" cy="${ponto.py}" r="${raio}" fill="var(--marca-texto)" stroke="var(--tinta)" stroke-width="2"/>`;
+        }
+        // Linhas dos eixos também contam como obstáculo: rótulo riscado pelo eixo fica difícil de ler.
+        const linhasDosEixos = [
+            { x0: m, y0: eixoX - 2, x1: largura - m, y1: eixoX + 2 },
+            { x0: eixoY - 2, y0: m, x1: eixoY + 2, y1: altura - m },
+        ];
+        const posicoes = Grafico.posicionarRotulos(visiveis, raio, { esquerda: m, topo: 0, direita: largura, baixo: altura }, [...numerosDosEixos, ...linhasDosEixos]);
+        for (const { texto, x, y } of posicoes) {
+            svg += `<text x="${x}" y="${y}" class="texto-svg" fill="var(--tinta)" stroke="var(--papel)" stroke-width="4" paint-order="stroke">${texto}</text>`;
         }
 
         this.area.innerHTML = `<svg width="${largura}" height="${altura}" viewBox="0 0 ${largura} ${altura}" role="img" aria-label="Gráfico">${svg}</svg>`;

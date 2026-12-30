@@ -28,6 +28,7 @@ return new Resultado(resposta)
 - A primeira curva usa a cor `--azul` (cinza do tema) e a segunda usa `--vermelho` (`Grafico.CORES`).
 - Os passos da grade são "redondos" (1, 2, 5, 10, 20…), escolhidos por `passoBonito`.
 - As curvas são cortadas na borda do quadro (`clipPath`).
+- Os nomes dos pontos não se cobrem: `posicionarRotulos` testa posições em volta de cada bolinha (acima à direita, acima à esquerda, abaixo, dos lados e mais alto) e fica na primeira que não bate em outro nome, em outra bolinha, nos números ou nas linhas dos eixos, nem sai do quadro. A largura do texto vem de `larguraDoTexto` (mede na fonte dos rótulos).
 
 Sem `comGrafico`, o gráfico fica escondido.
 
