@@ -2,10 +2,15 @@
  * Um campo de entrada do formulário (número, texto ou lista de opções).
  */
 class Campo {
-    constructor({ id, rotulo, padrao = '', tipo = 'numero', opcoes = [], largo = false, positivo = false }) {
+    constructor({ id, rotulo, padrao = '', tipo = 'numero', opcoes = [], largo = false, positivo = false, constante = false }) {
         this.id = id;
         this.rotulo = rotulo;
-        this.padrao = padrao;
+        // Os campos de número e de texto começam vazios: o aluno digita os dados da questão.
+        // O valor de exemplo fica guardado em "exemplo" (usado nos testes e na leitura por foto).
+        // Só as constantes da natureza (g = 10, c, h, R...) já vêm preenchidas.
+        this.exemplo = padrao;
+        this.padrao = tipo === 'selecao' || constante ? padrao : '';
+        this.constante = constante;
         this.tipo = tipo;
         this.opcoes = opcoes;
         this.largo = largo;

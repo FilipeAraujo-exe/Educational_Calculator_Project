@@ -9,9 +9,16 @@
  * então a página principal continua leve e funcionando sem internet.
  */
 class LeitorDeArquivo {
-    static TESSERACT = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    // Versões fixas: uma versão nova da biblioteca só entra no site depois de testada aqui.
+    static TESSERACT = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
     static PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';
     static PDFJS_WORKER = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+
+    /** Impressão digital de cada arquivo (SRI): se o CDN entregar outro conteúdo, o navegador recusa. */
+    static INTEGRIDADE = {
+        [LeitorDeArquivo.TESSERACT]: 'sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F',
+        [LeitorDeArquivo.PDFJS]: 'sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e',
+    };
 
     /** Linhas lidas com confiança abaixo disso costumam ser sujeira do papel. */
     static CONFIANCA_MINIMA = 50;
@@ -56,6 +63,8 @@ class LeitorDeArquivo {
      * Para assim que três leituras concordam, para não demorar no celular.
      * 4. Numa conta de uma linha, confere caractere por caractere (LeitorDeCaracteres).
      *    O resultado fica em this.ultimaTranscricao, para mostrar e corrigir na tela.
+     * Questão de 2 a 8 linhas (enunciado): cada linha é recortada e lida sozinha, com votos,
+     * e as linhas são juntadas. Ler o bloco inteiro de uma vez perde e embaralha linhas.
      * @param imagem canvas ou imagem com a foto (ou só o recorte da conta).
      */
     async lerImagem(imagem) {
@@ -72,7 +81,11 @@ class LeitorDeArquivo {
         let tentativas;
         let linha = null;
         this.ultimaTranscricao = null;
-        if (tinta && tinta.w / tinta.h >= 2.2) {
+        const faixas = tinta ? tinta.linhas : [];
+        if (faixas.length >= 2 && faixas.length <= LeitorDeArquivo.LINHAS_POR_FAIXA) {
+            return this.lerLinhaPorLinha(leitor, imagem, faixas, { AUTO, LINHA });
+        }
+        if (tinta && faixas.length <= 1 && tinta.w / tinta.h >= 2.2) {
             // Uma linha só: a conta, recortada e em tamanhos de letra que o leitor lê bem.
             linha = LeitorDeArquivo.recortarArea(imagem, tinta);
             const em = (altura, pretoEBranco) => () => LeitorDeArquivo.prepararCanvas(linha, pretoEBranco, altura);
@@ -92,6 +105,46 @@ class LeitorDeArquivo {
             ];
         }
 
+        const vencedor = await this.votar(leitor, tentativas, { CONTA, AUTO }, 0, 95);
+
+        // Conta numa linha só (sem palavras): confere caractere por caractere.
+        if (linha && typeof LeitorDeCaracteres !== 'undefined' && !(vencedor && LeitorDeArquivo.temPalavras(vencedor.texto))) {
+            this.aoProgredir('Conferindo cada caractere…', 95);
+            const leitura = LeitorDeCaracteres.ler(linha);
+            if (LeitorDeCaracteres.combinar(leitura.caracteres, vencedor ? vencedor.texto : '')) {
+                this.ultimaTranscricao = leitura;
+                return LeitorDeCaracteres.texto(leitura.caracteres);
+            }
+        }
+        return vencedor ? vencedor.texto : '';
+    }
+
+    /** Até quantas linhas a questão é lida linha por linha (mais que isso é uma página). */
+    static LINHAS_POR_FAIXA = 8;
+
+    /** Lê cada linha do enunciado sozinha e junta as linhas na ordem. */
+    async lerLinhaPorLinha(leitor, imagem, faixas, { AUTO, LINHA }) {
+        const textos = [];
+        const passo = 95 / faixas.length;
+        for (let i = 0; i < faixas.length; i++) {
+            const recorte = LeitorDeArquivo.recortarArea(imagem, faixas[i]);
+            const em = (altura, pretoEBranco) => () => LeitorDeArquivo.prepararCanvas(recorte, pretoEBranco, altura);
+            const tentativas = [
+                [em(50, true), LINHA],
+                [em(80, false), LINHA],
+                [em(80, true), LINHA],
+            ];
+            const vencedor = await this.votar(leitor, tentativas, { AUTO }, i * passo, (i + 1) * passo, 2);
+            if (vencedor && vencedor.texto.trim()) textos.push(vencedor.texto.trim());
+        }
+        return textos.join('\n');
+    }
+
+    /**
+     * Lê a imagem de vários jeitos (tentativas) e fica com a leitura de mais votos e pontos.
+     * @param acordo quantas leituras iguais bastam para parar antes.
+     */
+    async votar(leitor, tentativas, { CONTA = null, AUTO }, de, ate, acordo = 3) {
         // Cada leitura vira um "voto". Leituras iguais (depois de arrumadas) somam votos.
         const votos = new Map();
         // Cada voto a mais vale 20 pontos: uma leitura que se repete é mais confiável.
@@ -103,7 +156,7 @@ class LeitorDeArquivo {
             // Questão com palavras ("raiz quadrada de 144"): não usa o modo só-conta, que apagaria as palavras.
             if (modo === CONTA && atual && LeitorDeArquivo.temPalavras(atual.texto)) continue;
 
-            this.aoProgredir('Lendo cada caractere da imagem…', Math.round((k / tentativas.length) * 100));
+            this.aoProgredir('Lendo cada caractere da imagem…', Math.round(de + (k / tentativas.length) * (ate - de)));
             await leitor.setParameters(modo);
             const { data } = await leitor.recognize(figura());
             const leitura = LeitorDeArquivo.linhasConfiaveis(data);
@@ -118,24 +171,13 @@ class LeitorDeArquivo {
             } else {
                 votos.set(chave, { ...leitura, vezes: 1 });
             }
-            // Três leituras chegaram na mesma conta: pode parar.
+            // Várias leituras chegaram no mesmo texto: pode parar.
             const lider = melhorVoto();
-            if (lider.vezes >= 3 && lider.pontos >= 100) break;
+            if (lider.vezes >= acordo && lider.pontos >= 100) break;
         }
         await leitor.setParameters(AUTO);
         this.ultimasLeituras = [...votos.values()]; // para conferir as leituras candidatas
-        const vencedor = melhorVoto();
-
-        // Conta numa linha só (sem palavras): confere caractere por caractere.
-        if (linha && typeof LeitorDeCaracteres !== 'undefined' && !(vencedor && LeitorDeArquivo.temPalavras(vencedor.texto))) {
-            this.aoProgredir('Conferindo cada caractere…', 95);
-            const leitura = LeitorDeCaracteres.ler(linha);
-            if (LeitorDeCaracteres.combinar(leitura.caracteres, vencedor ? vencedor.texto : '')) {
-                this.ultimaTranscricao = leitura;
-                return LeitorDeCaracteres.texto(leitura.caracteres);
-            }
-        }
-        return vencedor ? vencedor.texto : '';
+        return melhorVoto();
     }
 
     /** Forma "arrumada" da leitura, para comparar leituras: sem espaços, x minúsculo. */
@@ -343,7 +385,43 @@ class LeitorDeArquivo {
         const x1 = Math.min(w, colunas[1] + 1 + folga);
         const y0 = Math.max(0, topo - folga);
         const y1 = Math.min(h, baixo + 1 + folga);
-        return { x: x0 / escala, y: y0 / escala, w: (x1 - x0) / escala, h: (y1 - y0) / escala };
+        const linhas = LeitorDeArquivo.faixasDeTexto(tinta, colunas[0], colunas[1], topo, baixo)
+            .map(({ topo: t, baixo: b }) => {
+                const margem = (b - t + 1) * 0.3;
+                const ya = Math.max(0, t - margem);
+                const yb = Math.min(h, b + 1 + margem);
+                return { x: x0 / escala, y: ya / escala, w: (x1 - x0) / escala, h: (yb - ya) / escala };
+            });
+        return { x: x0 / escala, y: y0 / escala, w: (x1 - x0) / escala, h: (y1 - y0) / escala, linhas };
+    }
+
+    /**
+     * Separa a área de tinta em linhas de texto: faixas de linhas da imagem com tinta,
+     * separadas por faixas vazias. Faixa muito baixa (acento, expoente, risco) se junta
+     * à linha mais próxima.
+     */
+    static faixasDeTexto(tinta, xa, xb, topo, baixo) {
+        const faixas = [];
+        for (let y = topo; y <= baixo; y++) {
+            let pontos = 0;
+            for (let x = xa; x <= xb; x++) if (tinta(x, y)) pontos++;
+            const ultima = faixas[faixas.length - 1];
+            if (pontos < 1) continue;
+            if (ultima && y - ultima.baixo <= 1) ultima.baixo = y;
+            else faixas.push({ topo: y, baixo: y });
+        }
+        if (faixas.length < 2) return faixas;
+        const alturas = faixas.map((f) => f.baixo - f.topo + 1).sort((a, b) => a - b);
+        const tipica = alturas[Math.floor(alturas.length / 2)];
+        const juntas = [];
+        for (const faixa of faixas) {
+            const anterior = juntas[juntas.length - 1];
+            const baixa = faixa.baixo - faixa.topo + 1 < tipica * 0.45;
+            const anteriorBaixa = anterior && anterior.baixo - anterior.topo + 1 < tipica * 0.45;
+            if (anterior && (baixa || anteriorBaixa)) anterior.baixo = faixa.baixo;
+            else juntas.push({ ...faixa });
+        }
+        return juntas;
     }
 
     /** Canvas só com um pedaço da imagem. */
@@ -508,6 +586,10 @@ class LeitorDeArquivo {
             const promessa = new Promise((resolver, rejeitar) => {
                 const script = document.createElement('script');
                 script.src = url;
+                if (LeitorDeArquivo.INTEGRIDADE[url]) {
+                    script.integrity = LeitorDeArquivo.INTEGRIDADE[url];
+                    script.crossOrigin = 'anonymous';
+                }
                 script.onload = resolver;
                 script.onerror = () => {
                     LeitorDeArquivo.scriptsCarregados.delete(url);

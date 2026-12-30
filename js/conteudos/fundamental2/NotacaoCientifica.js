@@ -7,7 +7,7 @@ class NotacaoCientifica extends Conteudo {
             id: 'notacao-cientifica',
             nivel: 2,
             nome: 'Notação científica',
-            descricao: 'Escreva números muito grandes ou muito pequenos na forma a × 10ⁿ, e o contrário.',
+            descricao: 'Escreva números muito grandes ou muito pequenos na forma a × 10ⁿ, e o contrário, com a ordem de grandeza e os algarismos significativos.',
             campos: [
                 Campo.selecao('tipo', 'O que você quer fazer?', [
                     ['para', 'número comum → científica'],
@@ -54,7 +54,27 @@ class NotacaoCientifica extends Conteudo {
             resultado.passo(`A vírgula andou ${-expoente} casa(s) para a <b>direita</b>: o número era pequeno, o expoente é negativo (${expoente}).`);
         }
 
-        return resultado.passo(`Resposta: ${Formatador.exato(mantissa)} × 10<sup>${expoente}</sup>`);
+        // Ordem de grandeza: a potência de 10 mais próxima (se a ≥ √10 ≅ 3,16, sobe uma)
+        const ordem = Math.abs(mantissa) >= Math.sqrt(10) ? expoente + 1 : expoente;
+        resultado.passo(`Ordem de grandeza: compare a = ${Formatador.exato(Math.abs(mantissa))} com √10 ≅ 3,16. ` +
+            (ordem > expoente ? `Como a ≥ 3,16, a ordem sobe um: <b>10<sup>${ordem}</sup></b>.` : `Como a < 3,16, a ordem fica <b>10<sup>${ordem}</sup></b>.`));
+
+        const significativos = NotacaoCientifica.significativos(texto);
+        if (significativos) {
+            resultado.passo(`Algarismos significativos: ${significativos}. Zeros à esquerda não contam; zeros entre algarismos e no fim, depois da vírgula, contam.`);
+        }
+
+        return resultado.passo(`Resposta: ${Formatador.exato(mantissa)} × 10<sup>${expoente}</sup> (ordem de grandeza 10<sup>${ordem}</sup>)`);
+    }
+
+    /** Conta os algarismos significativos do número como foi digitado ("0,00450" → 3). */
+    static significativos(texto) {
+        const s = Leitor.normalizar(texto).replace(/^[-+]/, '');
+        if (!/^\d*\.?\d*$/.test(s)) return 0;
+        const algarismos = s.replace('.', '').replace(/^0+/, '');
+        // Sem vírgula, os zeros do fim de um inteiro (ex.: 4500) são ambíguos: não contam.
+        const conta = s.includes('.') ? algarismos : algarismos.replace(/0+$/, '');
+        return conta.length;
     }
 
     deNotacao(textoA, textoE) {

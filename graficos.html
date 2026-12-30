@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="color-scheme" content="only light">
+    <title>QuantixLab Gráficos: calculadora de gráficos de funções e de dados</title>
+    <meta name="description" content="Calculadora de gráficos do QuantixLab: desenhe funções, equações, inequações, pontos e polígonos, veja zeros, vértice e cruzamentos, ou monte gráficos de colunas, pizza, histograma e dispersão.">
+    <link rel="canonical" href="https://quantixlab.com.br/graficos">
+    <meta property="og:title" content="QuantixLab Gráficos">
+    <meta property="og:description" content="Desenhe funções e gráficos de dados, com os pontos importantes marcados.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+
+<body data-area="graficos">
+    <header>
+        <div class="conteiner">
+            <!-- O logo leva para a página inicial -->
+            <a class="logo-link" href="index.html">
+                <h1 class="logo" aria-label="QuantixLab">
+                    <!-- Arte do nome: uma calculadora com visor verde e teclas da paleta -->
+                    <svg class="logo-icone" viewBox="0 0 48 48" aria-hidden="true">
+                        <rect class="logo-corpo" x="9" y="3" width="30" height="42" rx="5"/>
+                        <rect class="logo-visor" x="13" y="7.5" width="22" height="10" rx="2"/>
+                        <text class="logo-numero" x="32.5" y="15.5">123</text>
+                        <rect class="logo-tecla" x="13" y="21" width="6" height="5" rx="1.2"/>
+                        <rect class="logo-tecla" x="21" y="21" width="6" height="5" rx="1.2"/>
+                        <rect class="logo-tecla-op" x="29" y="21" width="6" height="5" rx="1.2"/>
+                        <rect class="logo-tecla" x="13" y="28" width="6" height="5" rx="1.2"/>
+                        <rect class="logo-tecla" x="21" y="28" width="6" height="5" rx="1.2"/>
+                        <rect class="logo-tecla-op" x="29" y="28" width="6" height="5" rx="1.2"/>
+                        <rect class="logo-tecla" x="13" y="35" width="6" height="5" rx="1.2"/>
+                        <rect class="logo-tecla" x="21" y="35" width="6" height="5" rx="1.2"/>
+                        <rect class="logo-tecla-igual" x="29" y="35" width="6" height="5" rx="1.2"/>
+                    </svg>
+                    <span class="logo-nome"><svg class="logo-texto logo-quantix" viewBox="0 -730 3726 750" aria-hidden="true" focusable="false"><path d="M338 14Q206 14 128 -58.5Q50 -131 50 -266L50 -434Q50 -569 128 -641.5Q206 -714 338 -714Q470 -714 548 -641.5Q626 -569 626 -434L626 -266Q626 -131 548 -58.5Q470 14 338 14ZM338 -104Q412 -104 453 -147Q494 -190 494 -262L494 -438Q494 -510 453 -553Q412 -596 338 -596Q265 -596 223.5 -553Q182 -510 182 -438L182 -262Q182 -190 223.5 -147Q265 -104 338 -104ZM384 180Q335 180 304.5 149.5Q274 119 274 68L274 0L402 0L402 48Q402 78 430 78L489 78L489 180ZM925 8Q867 8 823.5 -18.5Q780 -45 756 -92Q732 -139 732 -200L732 -496L858 -496L858 -210Q858 -154 885.5 -126Q913 -98 964 -98Q1022 -98 1054 -136.5Q1086 -175 1086 -244L1086 -496L1212 -496L1212 0L1088 0L1088 -65L1070 -65Q1058 -40 1025 -16Q992 8 925 8ZM1496 14Q1443 14 1401 -4.5Q1359 -23 1334.5 -58.5Q1310 -94 1310 -145Q1310 -196 1334.5 -230.5Q1359 -265 1402.5 -282.5Q1446 -300 1502 -300L1638 -300L1638 -328Q1638 -363 1616 -385.5Q1594 -408 1546 -408Q1499 -408 1476 -386.5Q1453 -365 1446 -331L1330 -370Q1342 -408 1368.5 -439.5Q1395 -471 1439.5 -490.5Q1484 -510 1548 -510Q1646 -510 1703 -461Q1760 -412 1760 -319L1760 -134Q1760 -104 1788 -104L1828 -104L1828 0L1744 0Q1707 0 1683 -18Q1659 -36 1659 -66L1659 -67L1640 -67Q1636 -55 1622 -35.5Q1608 -16 1578 -1Q1548 14 1496 14ZM1518 -88Q1571 -88 1604.5 -117.5Q1638 -147 1638 -196L1638 -206L1511 -206Q1476 -206 1456 -191Q1436 -176 1436 -149Q1436 -122 1457 -105Q1478 -88 1518 -88ZM1910 0L1910 -496L2034 -496L2034 -431L2052 -431Q2064 -457 2097 -480.5Q2130 -504 2197 -504Q2255 -504 2298.5 -477.5Q2342 -451 2366 -404.5Q2390 -358 2390 -296L2390 0L2264 0L2264 -286Q2264 -342 2236.5 -370Q2209 -398 2158 -398Q2100 -398 2068 -359.5Q2036 -321 2036 -252L2036 0ZM2692 0Q2643 0 2612.5 -30.5Q2582 -61 2582 -112L2582 -392L2458 -392L2458 -496L2582 -496L2582 -650L2708 -650L2708 -496L2844 -496L2844 -392L2708 -392L2708 -134Q2708 -104 2736 -104L2832 -104L2832 0ZM2948 0L2948 -496L3074 -496L3074 0ZM3011 -554Q2977 -554 2953.5 -576Q2930 -598 2930 -634Q2930 -670 2953.5 -692Q2977 -714 3011 -714Q3046 -714 3069 -692Q3092 -670 3092 -634Q3092 -598 3069 -576Q3046 -554 3011 -554ZM3160 0L3340 -250L3162 -496L3308 -496L3421 -331L3439 -331L3552 -496L3698 -496L3520 -250L3700 0L3552 0L3439 -167L3421 -167L3308 0Z"/></svg><span class="logo-lab"><svg class="logo-texto logo-lab-texto" viewBox="0 -730 1738 750" aria-hidden="true" focusable="false"><path d="M66 0L66 -700L198 -700L198 -120L518 -120L518 0ZM756 14Q703 14 661 -4.5Q619 -23 594.5 -58.5Q570 -94 570 -145Q570 -196 594.5 -230.5Q619 -265 662.5 -282.5Q706 -300 762 -300L898 -300L898 -328Q898 -363 876 -385.5Q854 -408 806 -408Q759 -408 736 -386.5Q713 -365 706 -331L590 -370Q602 -408 628.5 -439.5Q655 -471 699.5 -490.5Q744 -510 808 -510Q906 -510 963 -461Q1020 -412 1020 -319L1020 -134Q1020 -104 1048 -104L1088 -104L1088 0L1004 0Q967 0 943 -18Q919 -36 919 -66L919 -67L900 -67Q896 -55 882 -35.5Q868 -16 838 -1Q808 14 756 14ZM778 -88Q831 -88 864.5 -117.5Q898 -147 898 -196L898 -206L771 -206Q736 -206 716 -191Q696 -176 696 -149Q696 -122 717 -105Q738 -88 778 -88ZM1468 14Q1401 14 1365 -9Q1329 -32 1312 -60L1294 -60L1294 0L1170 0L1170 -700L1296 -700L1296 -439L1314 -439Q1325 -457 1343.5 -473Q1362 -489 1392.5 -499.5Q1423 -510 1468 -510Q1528 -510 1579 -480.5Q1630 -451 1661 -394Q1692 -337 1692 -256L1692 -240Q1692 -159 1661 -102Q1630 -45 1579 -15.5Q1528 14 1468 14ZM1430 -96Q1488 -96 1527 -133.5Q1566 -171 1566 -243L1566 -253Q1566 -325 1527.5 -362.5Q1489 -400 1430 -400Q1372 -400 1333 -362.5Q1294 -325 1294 -253L1294 -243Q1294 -171 1333 -133.5Q1372 -96 1430 -96Z"/></svg></span></span>
+                </h1>
+            </a>
+            <p>
+                Desenhe qualquer gráfico da escola: funções, equações, inequações, pontos e polígonos,
+                ou gráficos de dados com tabela. Os pontos importantes aparecem marcados no plano.
+            </p>
+            <!-- Hub das matérias: a página atual fica marcada com aria-current (ferramentas/gerar-paginas.js troca nas outras páginas). -->
+            <nav class="hub" aria-label="Matérias">
+                <a class="hub-materia" data-area="matematica" href="matematica.html">
+                    <svg class="hub-icone" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5v8M5 9h8M19 9h8M6 20l6 6M12 20l-6 6M19 21h8M19 25h8"/></svg>
+                    <span class="hub-nome">Matemática</span>
+                </a>
+                <a class="hub-materia" data-area="fisica" href="fisica.html">
+                    <svg class="hub-icone" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="5"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(120 16 16)"/><circle class="hub-cheio" cx="16" cy="16" r="2.2"/></svg>
+                    <span class="hub-nome">Física</span>
+                </a>
+                <a class="hub-materia" data-area="quimica" href="quimica.html">
+                    <svg class="hub-icone" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 4h8M13 4v9L6 25a2 2 0 0 0 2 3h16a2 2 0 0 0 2-3l-7-12V4M9 20h14"/><circle class="hub-cheio" cx="14" cy="24" r="1.4"/><circle class="hub-cheio" cx="19" cy="23" r="1"/></svg>
+                    <span class="hub-nome">Química</span>
+                </a>
+                <a class="hub-materia" data-area="graficos" href="graficos.html" aria-current="page">
+                    <svg class="hub-icone" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27h23M7 29V4"/><path d="M9 23c3-10 6-14 9-9s5 4 8-8"/><circle class="hub-cheio" cx="18" cy="14" r="1.8"/></svg>
+                    <span class="hub-nome">Gráficos</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="pagina-graficos" id="calculadora-graficos">
+        <div class="abas-graficos" role="tablist" aria-label="Tipo de gráfico">
+            <button type="button" role="tab" id="aba-funcoes" data-aba="funcoes" aria-controls="painel-funcoes" aria-selected="true">Funções</button>
+            <button type="button" role="tab" id="aba-dados" data-aba="dados" aria-controls="painel-dados" aria-selected="false" tabindex="-1">Dados</button>
+        </div>
+
+        <!-- Aba Funções: as linhas à esquerda e o plano cartesiano à direita -->
+        <section class="painel-graficos painel-funcoes" id="painel-funcoes" role="tabpanel" aria-labelledby="aba-funcoes">
+            <div class="coluna-linhas">
+                <h2 class="sr-only">Funções</h2>
+                <p class="dica-funcoes">Uma função, equação, inequação ou ponto por linha. Enter cria uma linha nova.</p>
+                <div id="lista-funcoes" class="lista-funcoes"></div>
+                <div class="acoes-funcoes">
+                    <button type="button" class="botao" id="adicionar-linha">+ Adicionar linha</button>
+                    <button type="button" class="botao" id="limpar-tudo">Limpar tudo</button>
+                </div>
+                <div id="teclado-funcoes" class="teclado-funcoes" aria-label="Teclado de símbolos"></div>
+                <div id="controles" class="controles" hidden></div>
+                <details class="exemplos-funcoes">
+                    <summary>Exemplos do que dá para escrever</summary>
+                    <div id="exemplos-funcoes"></div>
+                </details>
+            </div>
+            <div class="coluna-plano">
+                <div id="plano"></div>
+                <div class="rodape-plano">
+                    <p class="dica-plano">Arraste para mover · rodinha ou pinça para zoom · toque na curva para ver as coordenadas.</p>
+                    <div id="exportar-funcoes"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Aba Dados: tabela e gráfico estatístico -->
+        <section class="painel-graficos painel-dados" id="painel-dados" role="tabpanel" aria-labelledby="aba-dados" hidden>
+            <div class="coluna-linhas">
+                <h2 class="sr-only">Gráficos de dados</h2>
+                <div id="tipos-dados" class="tipos-dados" role="group" aria-label="Tipo de gráfico"></div>
+                <label class="campo-titulo">Título do gráfico (se quiser)
+                    <input id="titulo-dados" type="text" autocomplete="off">
+                </label>
+                <div id="entrada-tabela">
+                    <table id="tabela-dados" class="tabela-dados">
+                        <thead></thead>
+                        <tbody></tbody>
+                    </table>
+                    <p class="dica-funcoes">Dá para colar uma tabela copiada do Excel ou do Google Planilhas.</p>
+                </div>
+                <div id="entrada-histograma" hidden>
+                    <label class="campo-titulo">Dados (separados por espaço)
+                        <textarea id="valores-histograma" rows="5" inputmode="decimal" placeholder="Ex.: 12 15 15 18 20 21 25"></textarea>
+                    </label>
+                    <label class="campo-titulo">Largura de cada classe (deixe vazio para o site escolher)
+                        <input id="largura-classe" type="text" inputmode="decimal" autocomplete="off">
+                    </label>
+                </div>
+                <div class="acoes-funcoes">
+                    <button type="button" class="botao" id="adicionar-dado">+ Adicionar linha</button>
+                    <button type="button" class="botao" id="limpar-dados">Limpar tudo</button>
+                </div>
+            </div>
+            <div class="coluna-plano">
+                <p id="aviso-dados" class="aviso-dados" role="alert" hidden></p>
+                <div id="grafico-dados" class="grafico-dados"></div>
+                <div class="rodape-plano">
+                    <p class="dica-plano">O gráfico sai com o título e as cores que estão na tela.</p>
+                    <div id="exportar-dados"></div>
+                </div>
+                <dl id="medidas-dados" class="medidas-dados"></dl>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p class="direitos">
+            © 2026 QuantixLab · Criado por Filipe Araujo · Site gratuito.
+            Licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br" target="_blank" rel="noopener license">Creative Commons BY-NC-SA 4.0</a>.
+        </p>
+    </footer>
+
+    <!-- Utilitários -->
+    <script src="js/utilitarios/ErroEntrada.js"></script>
+    <script src="js/utilitarios/Formatador.js"></script>
+    <script src="js/utilitarios/Leitor.js"></script>
+    <script src="js/visual/GraficosEstatisticos.js"></script>
+
+    <!-- Calculadora de gráficos -->
+    <script src="js/graficos/ExpressaoMatematica.js"></script>
+    <script src="js/graficos/InterpretadorDeLinha.js"></script>
+    <script src="js/graficos/AnaliseDeFuncao.js"></script>
+    <script src="js/graficos/PlanoCartesiano.js"></script>
+    <script src="js/graficos/Exportador.js"></script>
+    <script src="js/graficos/AbaFuncoes.js"></script>
+    <script src="js/graficos/GraficoDeDados.js"></script>
+    <script src="js/graficos/AbaDados.js"></script>
+    <script src="js/graficos/PaginaGraficos.js"></script>
+
+    <!-- Interface -->
+    <script src="js/interface/SemZoom.js"></script>
+    <script src="js/interface/Armazenamento.js"></script>
+
+    <!-- Ponto de entrada -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            new PaginaGraficos().iniciar();
+        });
+    </script>
+</body>
+
+</html>

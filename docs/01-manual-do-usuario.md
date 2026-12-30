@@ -56,7 +56,7 @@ O último conteúdo aberto e os números digitados ficam salvos **no próprio na
 
 ### Compartilhar um conteúdo
 
-Cada conteúdo tem um endereço próprio, por exemplo `…/index.html#bhaskara` ou `…/index.html#porcentagem`. Mandando esse link, a pessoa abre direto naquela calculadora. Os nomes de todos os endereços estão na [lista de calculadoras](02-lista-de-calculadoras.md).
+Cada conteúdo tem um endereço próprio, por exemplo `…/calculadora/bhaskara` ou `…/calculadora/porcentagem`. Mandando esse link, a pessoa abre direto naquela calculadora. Os nomes de todos os endereços estão na [lista de calculadoras](02-lista-de-calculadoras.md).
 
 ---
 

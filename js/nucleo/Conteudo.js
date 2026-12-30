@@ -5,21 +5,19 @@
  *   1. Crie uma classe que herda de Conteudo.
  *   2. No construtor, chame super({ id, nivel, nome, descricao, campos }).
  *   3. Implemente calcular(valores), devolvendo um Resultado.
- *   4. Registre a classe em js/CatalogoPadrao.js e adicione o <script> no index.html e no foto.html.
+ *   4. Registre a classe em js/CatalogoPadrao.js e adicione o <script> no matematica.html, no foto.html e no index.html.
  *   5. Rode "node ferramentas/gerar-paginas.js" para criar a página própria dele (calculadora/<id>.html).
  */
 class Conteudo {
-    static NIVEIS = {
-        1: 'Fundamental I',
-        2: 'Fundamental II',
-        3: 'Ensino Médio',
-    };
+    /** Níveis da Matemática (as outras matérias têm os seus em Area.TODAS). */
+    static NIVEIS = Area.buscar('matematica').niveis;
 
-    constructor({ id, nivel, nome, descricao, campos, dica = '' }) {
+    constructor({ id, nivel, nome, descricao, campos, dica = '', area = Area.PADRAO }) {
         if (new.target === Conteudo) {
             throw new Error('Conteudo é uma classe abstrata: crie uma subclasse.');
         }
         this.id = id;
+        this.area = area;   // 'matematica', 'fisica' ou 'quimica' (ver Area.js)
         this.nivel = nivel;
         this.nome = nome;
         this.descricao = descricao;
@@ -27,8 +25,18 @@ class Conteudo {
         this.dica = dica;
     }
 
+    /** A matéria do conteúdo (objeto Area). */
+    get materia() {
+        return Area.buscar(this.area);
+    }
+
     get nomeDoNivel() {
-        return Conteudo.NIVEIS[this.nivel];
+        return this.materia.nomeDoNivel(this.nivel);
+    }
+
+    /** Etapa escolar: "Ensino Médio" em Física e Química; na Matemática, o próprio nível. */
+    get etapa() {
+        return this.materia.etapa || this.nomeDoNivel;
     }
 
     /** Pasta das páginas próprias de cada conteúdo (geradas por ferramentas/gerar-paginas.js). */
@@ -41,7 +49,7 @@ class Conteudo {
 
     /** Descrição da página própria: é o texto que aparece embaixo do título no Google. */
     get descricaoDaPagina() {
-        return `${this.descricao} Grátis, sem cadastro, com a conta montada passo a passo (${this.nomeDoNivel}).`;
+        return `${this.descricao} Grátis, sem cadastro, com a conta montada passo a passo (${this.materia.etapa ? `${this.nomeDoNivel}, ${this.etapa}` : this.nomeDoNivel}).`;
     }
 
     /**

@@ -68,7 +68,8 @@ class Grafico {
         if (dados) {
             // Área "original" do gráfico: é dela que o zoom parte.
             const [x0, x1] = dados.intervaloX;
-            this.base = { x: [x0, x1], y: this.calcularIntervaloY(x0, x1) };
+            // "intervaloY" fixa a altura do quadro (ex.: figuras que não podem ficar achatadas).
+            this.base = { x: [x0, x1], y: dados.intervaloY || this.calcularIntervaloY(x0, x1) };
             this.reiniciarVista();
         }
         this.desenhar();
@@ -336,6 +337,9 @@ class Grafico {
         for (const ponto of this.dados.pontos || []) {
             ys.push(ponto.y);
         }
+        for (const poligono of this.dados.poligonos || []) {
+            for (const v of poligono.vertices) ys.push(v.y);
+        }
 
         let y0 = Math.min(...ys);
         let y1 = Math.max(...ys);
@@ -454,6 +458,15 @@ class Grafico {
         (this.dados.verticais || []).forEach((x, k) => {
             const cor = Grafico.CORES[(k + funcoes.length) % 2];
             curvas += `<line x1="${X(x)}" y1="${m}" x2="${X(x)}" y2="${altura - m}" stroke="${cor}" stroke-width="${traco}"/>`;
+        });
+        // Polígonos (ex.: figura original e figura transformada), cada um com uma cor
+        (this.dados.poligonos || []).forEach((poligono, k) => {
+            const cor = Grafico.CORES[k % 2];
+            const contorno = poligono.vertices.map((v) => `${X(v.x).toFixed(1)},${Y(v.y).toFixed(1)}`).join(' ');
+            curvas += `<polygon points="${contorno}" fill="${cor}" fill-opacity=".18" stroke="${cor}" stroke-width="${traco}" stroke-linejoin="round"${k ? ' stroke-dasharray="8 5"' : ''}/>`;
+            if (poligono.legenda) {
+                legendas += `<text x="${m + 8 + k * 80}" y="${m - 10}" class="texto-svg" fill="${cor}">${poligono.legenda}</text>`;
+            }
         });
         svg += `<g clip-path="url(#${this.idRecorte})">${curvas}</g>${legendas}`;
 

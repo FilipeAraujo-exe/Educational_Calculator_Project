@@ -49,7 +49,16 @@ body {
 
 /* ---------- Cabeçalho ---------- */
 header {
-    background: var(--papel);
+    /* Fundo temático: desenhos de matemática, física e química (css/fundo-cabecalho.svg)
+       sobre manchas suaves de verde, laranja e azul. */
+    background-color: var(--papel);
+    background-image:
+        url("fundo-cabecalho.svg"),
+        radial-gradient(ellipse 55% 90% at 0% 0%, rgba(77, 255, 188, 0.55), rgba(77, 255, 188, 0) 70%),
+        radial-gradient(ellipse 50% 80% at 100% 15%, rgba(255, 196, 107, 0.55), rgba(255, 196, 107, 0) 70%),
+        radial-gradient(ellipse 60% 70% at 55% 110%, rgba(111, 211, 255, 0.5), rgba(111, 211, 255, 0) 70%);
+    background-size: 520px 260px, auto, auto, auto;
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat;
     color: var(--tinta);
     border-bottom: 2px solid var(--cinza);
     padding: 28px 16px 30px;
@@ -135,6 +144,8 @@ header p {
     max-width: none; /* a descrição ocupa a largura toda, em linhas longas */
     font-size: var(--tamanho);
     color: var(--tinta);
+    /* Contorno branco suave nas letras: a descrição fica legível sobre os desenhos do fundo. */
+    text-shadow: 0 0 3px var(--papel), 0 0 6px var(--papel), 0 0 10px var(--papel);
 }
 
 /* ---------- Layout principal ---------- */
@@ -519,6 +530,12 @@ form {
     white-space: nowrap; /* não separa "R$" do número */
 }
 
+#resposta.vazio .valor {
+    font-size: 1em;
+    font-weight: 400;
+    color: var(--cinza);
+}
+
 #resposta.erro {
     background: transparent;
     border: 2px dashed var(--borda);
@@ -895,30 +912,151 @@ footer .direitos a {
     }
 }
 
-/* ---------- Abas do cabeçalho (Calculadoras / Foto) ---------- */
-.abas {
+/* ---------- Hub das matérias (Matemática / Física / Química) e botão da câmera ---------- */
+/* Cada matéria tem a sua cor de destaque: ela pinta o cartão escolhido e os itens marcados da página. */
+body[data-area="fisica"] {
+    --verde: #6FD3FF;
+}
+
+body[data-area="quimica"] {
+    --verde: #FFC46B;
+}
+
+/* Botões das matérias: do tamanho do ícone + nome, um ao lado do outro. */
+.hub {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 14px;
+    margin-top: 8px;
 }
 
-.abas a {
-    padding: 6px 14px;
+.hub-materia,
+.hub-camera {
     border: 2px solid var(--cinza);
-    border-radius: 99px;
+    border-radius: 14px;
+    background: var(--papel);
     color: var(--tinta);
     text-decoration: none;
-    font-weight: 700;
 }
 
-.abas a:hover {
+.hub-materia {
+    --cor: #4DFFBC;
+    display: inline-grid;
+    flex: none;
+    grid-template-columns: auto auto;
+    column-gap: 10px;
+    align-items: center;
+    padding: 5px 14px 5px 6px;
+}
+
+.hub-materia[data-area="fisica"] {
+    --cor: #6FD3FF;
+}
+
+.hub-materia[data-area="quimica"] {
+    --cor: #FFC46B;
+}
+
+.hub-materia .hub-icone {
+    width: 28px;
+    height: 28px;
+    padding: 5px;
+    border-radius: 10px;
+    background: var(--cor);
+}
+
+.hub-icone {
+    fill: none;
+    stroke: var(--tinta);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.hub-icone .hub-cheio {
+    fill: var(--tinta);
+    stroke: none;
+}
+
+.hub-nome {
+    font-weight: 700;
+    font-size: 1.1em;
+    line-height: 1.2;
+}
+
+.hub-materia:hover,
+.hub-camera:hover {
     background: var(--cinza-claro);
 }
 
-.abas a[aria-current="page"] {
-    background: var(--verde);
+.hub-materia[aria-current="page"] {
+    background: var(--cor);
     border-color: var(--tinta);
+}
+
+.hub-materia[aria-current="page"] .hub-icone {
+    background: var(--papel);
+}
+
+.hub-camera {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    margin-top: 6px;
+    padding: 2px 10px;
+    border-radius: 99px;
+    border-style: dashed;
+    font-size: 0.9em;
+}
+
+.hub-camera .hub-icone {
+    width: 20px;
+    height: 20px;
+}
+
+/* Botão pequeno: só o nome; a explicação fica para a página da foto. */
+.hub-camera small {
+    display: none;
+}
+
+.hub-camera[aria-current="page"] {
+    background: var(--verde);
+    border-style: solid;
+    border-color: var(--tinta);
+}
+
+/* Física e Química não têm filtros de nível (Química é uma lista só). */
+.filtros[hidden] {
+    display: none;
+}
+
+/* Celular: os quatro botões (Matemática, Física, Química e Gráficos) lado a lado,
+   com o ícone em cima e o nome embaixo. */
+@media (max-width: 600px) {
+    .hub {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .hub-materia {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: 5px 2px;
+        text-align: center;
+    }
+
+    .hub-materia .hub-icone {
+        width: 24px;
+        height: 24px;
+        padding: 4px;
+    }
+
+    .hub-nome {
+        font-size: 0.78em;
+    }
 }
 
 /* ---------- Página de foto ou arquivo ---------- */
@@ -1500,4 +1638,1731 @@ main.pagina-unica {
 
 .sobre .exemplo li + li {
     margin-top: 4px;
+}
+
+/* ---------- Painel sem calculadora escolhida ---------- */
+/* Nas páginas das matérias nada abre sozinho: aparecem só o título e o convite para escolher. */
+#painel.sem-conteudo > :not(#titulo):not(#descricao) {
+    display: none !important;
+}
+
+/* Planilha dos juros (período, simples e compostos) */
+.tabela-juros {
+    display: block;
+    max-height: 320px;
+    overflow: auto;
+    margin-top: 8px;
+    border-collapse: collapse;
+    font-size: 0.92em;
+    font-variant-numeric: tabular-nums;
+}
+
+.tabela-juros th,
+.tabela-juros td {
+    padding: 4px 5px;
+    border-bottom: 1px solid var(--borda);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.tabela-juros th {
+    position: sticky;
+    top: 0;
+    background: var(--papel);
+}
+
+/* ---------- Cabeçalho mais baixo ---------- */
+/* Menos espaço em cima e embaixo, logo e cartões menores: sobra mais tela para a calculadora. */
+header {
+    padding: 10px 16px 12px;
+}
+
+.logo-icone {
+    width: 34px;
+    height: 34px;
+}
+
+header p {
+    margin-top: 4px;
+    line-height: 1.35;
+}
+
+/* ---------- Computador: o site usa toda a largura da tela ---------- */
+@media (min-width: 861px), (min-width: 601px) and (not (pointer: coarse)) {
+    .conteiner,
+    main,
+    footer p {
+        max-width: none;
+    }
+
+    main {
+        padding-left: 24px;
+        padding-right: 24px;
+        grid-template-columns: 320px minmax(0, 1fr);
+    }
+
+    header,
+    footer {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+}
+
+/* Logo que leva para a página inicial */
+.logo-link {
+    display: inline-block;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 10px;
+}
+
+/* ======================================================================
+   Página inicial (index.html)
+   Cabeçalho com o fundo temático (hub das matérias + caixa da questão),
+   cartões animados, calculadoras populares, texto "Tudo sobre" e rodapé.
+   ====================================================================== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.inicio [data-area="matematica"] { --cor: #4DFFBC; }
+.inicio [data-area="fisica"] { --cor: #6FD3FF; }
+.inicio [data-area="quimica"] { --cor: #FFC46B; }
+.inicio [data-area="foto"] { --cor: #FFC46B; }
+.inicio [data-area="graficos"] { --cor: #6FD3FF; }
+.inicio [data-area="geometria"] { --cor: #4DFFBC; }
+
+/* ---------- Cabeçalho (o fundo temático vem da regra geral de header) ---------- */
+header.topo-inicio {
+    padding: 0 0 30px;
+}
+
+.topo-barra {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* os botões das matérias ficam logo ao lado do logo */
+    position: relative;
+    gap: 28px;
+    padding: 8px 28px;
+    background: rgba(255, 255, 255, 0.55);
+    border-bottom: 2px solid rgba(0, 0, 0, 0.12);
+}
+
+.barra-links {
+    display: flex;
+    gap: 6px;
+}
+
+.barra-links a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    min-width: 84px;
+    padding: 5px 10px;
+    color: var(--tinta);
+    text-decoration: none;
+    font-size: 0.85em;
+    font-weight: 700;
+    border-radius: 12px;
+}
+
+.barra-links .hub-icone {
+    width: 34px;
+    height: 34px;
+    padding: 5px;
+    border: 2px solid var(--cinza);
+    border-radius: 10px;
+    background: var(--cor);
+}
+
+.barra-links a:hover,
+.barra-links a:focus-visible {
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.destaque {
+    padding: 30px 24px 0;
+    text-align: center;
+}
+
+.destaque h2 {
+    margin: 0 0 18px;
+    font-size: 2em;
+    line-height: 1.15;
+}
+
+.caixa-questao {
+    display: flex;
+    align-items: center;
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--papel);
+    border: 2px solid var(--cinza);
+    border-radius: 14px;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+}
+
+.caixa-questao:focus-within {
+    outline: 3px solid var(--marca-texto);
+    outline-offset: 2px;
+}
+
+.caixa-questao svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: var(--tinta);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.caixa-lupa {
+    display: grid;
+    place-items: center;
+    flex: none;
+    padding-left: 14px;
+}
+
+#questao {
+    flex: 1;
+    min-width: 0;
+    min-height: 56px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 1.15em;
+    color: var(--tinta);
+    background: transparent;
+    border: 0;
+    outline: 0;
+}
+
+.caixa-botao {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    color: var(--tinta);
+    background: transparent;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.caixa-botao:hover,
+.caixa-botao[aria-expanded="true"] {
+    background: var(--cinza-claro);
+}
+
+.caixa-ir {
+    flex: none;
+    align-self: stretch;
+    padding: 0 24px;
+    margin-left: 6px;
+    font: inherit;
+    font-weight: 700;
+    font-size: 1.05em;
+    color: var(--tinta);
+    background: #4DFFBC;
+    border: 0;
+    border-left: 2px solid var(--cinza);
+    cursor: pointer;
+}
+
+.caixa-ir:hover {
+    background: #3BE6A6;
+}
+
+.teclado {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    max-width: 760px;
+    margin: 10px auto 0;
+}
+
+.teclado[hidden] {
+    display: none;
+}
+
+.teclado button {
+    min-width: 44px;
+    height: 40px;
+    font: inherit;
+    font-size: 1.1em;
+    font-weight: 700;
+    color: var(--tinta);
+    background: var(--papel);
+    border: 2px solid var(--cinza);
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.teclado button:hover {
+    background: var(--cinza-claro);
+}
+
+.aviso-questao {
+    max-width: 760px;
+    margin: 12px auto 0;
+    padding: 8px 12px;
+    background: var(--papel);
+    border: 2px solid var(--cinza);
+    border-radius: 10px;
+}
+
+.sugestoes {
+    list-style: none;
+    max-width: 760px;
+    margin: 10px auto 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 8px;
+    text-align: left;
+}
+
+.sugestoes a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    color: var(--tinta);
+    text-decoration: none;
+    background: var(--papel);
+    border: 2px solid var(--cinza-claro);
+    border-left: 6px solid var(--cor);
+    border-radius: 10px;
+}
+
+.sugestoes a:hover,
+.sugestoes a:focus-visible {
+    border-color: var(--cinza);
+    border-left-color: var(--cor);
+}
+
+.sugestoes small {
+    flex: none;
+    font-size: 0.85em;
+}
+
+/* Procurar, no lado direito da barra do topo */
+.barra-procurar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 280px;
+    margin-left: auto; /* empurra a caixa para o outro lado da barra */
+    padding: 0 14px;
+    background: var(--papel);
+    border: 2px solid var(--cinza);
+    border-radius: 999px;
+}
+
+.barra-procurar:focus-within {
+    outline: 3px solid var(--marca-texto);
+    outline-offset: 1px;
+}
+
+.barra-procurar svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: var(--tinta);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+}
+
+#procurar {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 0;
+    font: inherit;
+    color: var(--tinta);
+    background: transparent;
+    border: 0;
+    outline: 0;
+}
+
+.resultados-procurar {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 30;
+    width: 340px;
+    max-height: 360px;
+    overflow-y: auto;
+    list-style: none;
+    margin: 0;
+    padding: 6px;
+    text-align: left;
+    background: var(--papel);
+    border: 2px solid var(--cinza);
+    border-radius: 12px;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.1);
+}
+
+.resultados-procurar[hidden] {
+    display: none;
+}
+
+.resultados-procurar a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    color: var(--tinta);
+    text-decoration: none;
+    border-left: 5px solid var(--cor);
+    border-radius: 8px;
+}
+
+.resultados-procurar a:hover,
+.resultados-procurar a:focus-visible {
+    background: var(--cinza-claro);
+    outline: 0;
+}
+
+.resultados-procurar small {
+    flex: none;
+    font-size: 0.82em;
+}
+
+.resultados-procurar .sem-resultado {
+    padding: 8px 10px;
+}
+
+/* Cartões das matérias: clicáveis, levam para as calculadoras */
+.cartao-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 14px;
+}
+
+.cartao-link .arte {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cartao-link:hover .arte,
+.cartao-link:focus-visible .arte {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
+}
+
+.cartao-link:hover h3,
+.cartao-link:focus-visible h3 {
+    text-decoration: underline;
+}
+
+.cartao-link:focus-visible {
+    outline: 3px solid var(--marca-texto);
+    outline-offset: 4px;
+}
+
+/* ---------- Corpo da página ---------- */
+main.pagina-inicio {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 56px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 44px 24px 56px;
+}
+
+.titulo-secao {
+    margin: 0 0 28px;
+    font-size: 1.75em;
+    text-align: center;
+}
+
+/* Cartões animados (não são links) */
+.grade-inicio {
+    display: grid;
+    grid-template-columns: repeat(3, 200px);
+    justify-content: center;
+    gap: 36px 34px;
+}
+
+.cartao-inicio {
+    text-align: center;
+}
+
+.arte {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--cor);
+    border: 2px solid var(--cinza);
+    border-radius: 14px;
+    font-family: var(--fonte);
+    font-weight: 700;
+}
+
+.arte text {
+    font-size: 14px;
+    fill: var(--tinta);
+}
+
+.arte .arte-grande {
+    font-size: 32px;
+}
+
+.cartao-inicio h3 {
+    margin: 16px 0 6px;
+    font-size: 1.1em;
+}
+
+.cartao-inicio p {
+    margin: 0 auto;
+    max-width: 190px;
+    font-size: 0.88em;
+    line-height: 1.4;
+    color: #555;
+}
+
+.arte-folha {
+    fill: var(--papel);
+    stroke: var(--tinta);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+}
+
+.arte-traco,
+.arte-seta,
+.arte-mira,
+.arte-escrita {
+    fill: none;
+    stroke: var(--tinta);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.arte-grade {
+    fill: none;
+    stroke: rgba(0, 0, 0, 0.18);
+    stroke-width: 1;
+}
+
+.arte-curva {
+    fill: none;
+    stroke: var(--tinta);
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.arte-curva2 {
+    fill: none;
+    stroke: var(--papel);
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.arte-liquido {
+    fill: #6FD3FF;
+    stroke: none;
+}
+
+.arte-bolha,
+.arte-ponto {
+    fill: var(--papel);
+    stroke: var(--tinta);
+    stroke-width: 2;
+}
+
+.arte-cheio {
+    fill: var(--tinta);
+}
+
+.arte-scan {
+    stroke: #FF4D4D;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+/* --- As animações --- */
+.arte * {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+/* Matemática: as linhas da conta se escrevem e a resposta aparece */
+.arte-escrita {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: escrever 4s ease-in-out infinite;
+}
+
+.arte-escrita.e2 { animation-delay: 0.4s; }
+.arte-escrita.e3 { animation-delay: 0.8s; }
+
+.arte-resposta {
+    animation: aparecer 4s ease-in-out infinite;
+}
+
+.arte-flutua {
+    animation: flutuar 3s ease-in-out infinite;
+}
+
+.arte-flutua.f2 { animation-delay: 1.2s; }
+
+@keyframes escrever {
+    0%, 10% { stroke-dashoffset: 100; }
+    45%, 85% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 100; }
+}
+
+@keyframes aparecer {
+    0%, 45% { opacity: 0; }
+    60%, 88% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes flutuar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* Física: o bloco desce a rampa e volta */
+.arte-desliza {
+    animation: deslizar 3.2s ease-in infinite;
+}
+
+.arte-pisca {
+    animation: piscar 1.6s ease-in-out infinite;
+}
+
+@keyframes deslizar {
+    0%, 8% { transform: translate(0, 0); }
+    70% { transform: translate(-96px, 58px); }
+    72%, 100% { transform: translate(-96px, 58px); opacity: 0; }
+}
+
+@keyframes piscar {
+    0%, 100% { opacity: 0.25; transform: translateX(-4px); }
+    50% { opacity: 1; transform: translateX(4px); }
+}
+
+/* Química: bolhas sobem no frasco */
+.arte-bolha {
+    animation: borbulhar 2.4s ease-in infinite;
+}
+
+.arte-bolha.b2 { animation-delay: 0.8s; }
+.arte-bolha.b3 { animation-delay: 1.6s; }
+
+@keyframes borbulhar {
+    0% { transform: translateY(0); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translateY(-80px); opacity: 0; }
+}
+
+/* Foto: a linha vermelha passa lendo a questão e a mira pulsa */
+.arte-scan {
+    animation: escanear 2.6s ease-in-out infinite;
+}
+
+.arte-mira {
+    animation: mirar 2.6s ease-in-out infinite;
+}
+
+@keyframes escanear {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(60px); }
+}
+
+@keyframes mirar {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(0.94); }
+}
+
+/* Gráficos: a parábola e a reta se desenham */
+.arte-curva,
+.arte-curva2 {
+    stroke-dasharray: 100;
+    animation: desenhar 4s ease-in-out infinite;
+}
+
+.arte-curva2 { animation-delay: 0.6s; }
+
+.arte-ponto {
+    animation: aparecer 4s ease-in-out infinite;
+}
+
+@keyframes desenhar {
+    0% { stroke-dashoffset: 100; }
+    50%, 85% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 100; }
+}
+
+/* Geometria: as três figuras pulam uma depois da outra */
+.arte-pula {
+    animation: pular 2.4s ease-in-out infinite;
+}
+
+.arte-pula.p2 { animation-delay: 0.3s; }
+.arte-pula.p3 { animation-delay: 0.6s; }
+
+@keyframes pular {
+    0%, 40%, 100% { transform: translateY(0); }
+    20% { transform: translateY(-16px); }
+}
+
+/* Quem pede menos movimento no aparelho vê os desenhos parados */
+@media (prefers-reduced-motion: reduce) {
+    .arte * {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+        opacity: 1 !important;
+    }
+}
+
+/* Calculadoras populares: duas colunas com o sinal de certo */
+.populares-colunas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 60px;
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+.populares-colunas ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.populares-colunas li {
+    margin: 0 0 14px;
+}
+
+.populares-colunas a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--tinta);
+    text-decoration: none;
+    font-size: 0.95em;
+}
+
+.populares-colunas a:hover {
+    text-decoration: underline;
+}
+
+.certo {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    font-weight: 700;
+    color: #0B8F5F;
+    background: rgba(77, 255, 188, 0.35);
+    border-radius: 7px;
+}
+
+/* Tudo sobre o QuantixLab: painel cinza de texto */
+.sobre-inicio {
+    padding: 32px 36px 28px;
+    background: #F5F5F5;
+    border-radius: 6px;
+    line-height: 1.55;
+}
+
+.sobre-inicio h2 {
+    margin: 0 0 12px;
+    font-size: 1.35em;
+}
+
+.sobre-inicio h3 {
+    margin: 26px 0 8px;
+    font-size: 1.2em;
+}
+
+.sobre-inicio h4 {
+    margin: 16px 0 4px;
+    font-size: 1em;
+}
+
+.sobre-inicio p {
+    margin: 0 0 10px;
+}
+
+.sobre-inicio ul {
+    margin: 6px 0 12px;
+    padding-left: 22px;
+}
+
+.sobre-inicio li {
+    margin: 0 0 6px;
+}
+
+.tabela-rolagem {
+    overflow-x: auto;
+    margin: 6px 0 12px;
+}
+
+.tabela-comparacao {
+    border-collapse: collapse;
+    background: var(--papel);
+    font-size: 0.92em;
+}
+
+.tabela-comparacao th,
+.tabela-comparacao td {
+    padding: 6px 14px;
+    border: 1px solid var(--cinza);
+    text-align: center;
+}
+
+.tabela-comparacao thead th {
+    background: var(--cinza-claro);
+}
+
+.tabela-comparacao tbody th {
+    font-weight: 400;
+    text-align: left;
+}
+
+.sim,
+.nao {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    font-size: 0.85em;
+    font-weight: 700;
+    border-radius: 4px;
+}
+
+.sim {
+    color: #0B6B47;
+    background: #4DFFBC;
+}
+
+.nao {
+    color: #FF4D4D;
+}
+
+/* Rodapé em colunas */
+.rodape-inicio {
+    padding: 40px 28px 22px;
+    border-top: 2px solid var(--cinza-claro);
+}
+
+.rodape-colunas {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1180px;
+    margin: 0 auto 28px;
+}
+
+.rodape-marca .logo-nome {
+    font-size: 1.4em;
+    font-weight: 700;
+}
+
+.rodape-marca p {
+    margin: 8px 0 0;
+}
+
+.rodape-colunas nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rodape-colunas h2 {
+    margin: 0 0 4px;
+    font-size: 0.8em;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.rodape-colunas a {
+    color: var(--tinta);
+    text-decoration: none;
+    font-size: 0.9em;
+}
+
+.rodape-colunas a:hover {
+    text-decoration: underline;
+}
+
+.rodape-inicio .direitos {
+    max-width: 1180px;
+    margin: 0 auto;
+    font-size: 0.85em;
+}
+
+/* ---------- Telas menores ---------- */
+@media (max-width: 760px) {
+    .grade-inicio {
+        grid-template-columns: repeat(2, minmax(0, 200px));
+        gap: 28px 20px;
+    }
+
+    .populares-colunas {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rodape-colunas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rodape-marca {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .topo-barra {
+        padding: 6px 10px;
+        gap: 6px;
+    }
+
+    .topo-barra .logo-nome {
+        display: none;
+    }
+
+    .barra-procurar {
+        width: 44px;
+        padding: 0 10px;
+        transition: width 0.15s ease;
+    }
+
+    .barra-procurar:focus-within {
+        position: absolute;
+        right: 10px;
+        left: 10px;
+        width: auto;
+        z-index: 40;
+    }
+
+    .resultados-procurar {
+        width: auto;
+        left: 0;
+    }
+
+    .barra-links a {
+        min-width: 0;
+        padding: 3px 8px;
+        font-size: 0.75em;
+    }
+
+    .barra-links .hub-icone {
+        width: 30px;
+        height: 30px;
+    }
+
+    .destaque {
+        padding: 22px 12px 0;
+    }
+
+    .destaque h2 {
+        font-size: 1.45em;
+    }
+
+    .caixa-lupa {
+        display: none;
+    }
+
+    #questao {
+        min-height: 50px;
+        padding: 8px 12px;
+        font-size: 1em;
+    }
+
+    .caixa-botao {
+        width: 34px;
+    }
+
+    .caixa-ir {
+        margin-left: 2px;
+        padding: 0 10px;
+        font-size: 0.95em;
+    }
+
+    main.pagina-inicio {
+        gap: 40px;
+        padding: 30px 14px 40px;
+    }
+
+    .titulo-secao {
+        font-size: 1.3em;
+    }
+
+    .grade-inicio {
+        gap: 24px 14px;
+    }
+
+    .sobre-inicio {
+        padding: 22px 16px;
+    }
+
+    .sugestoes {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ---------- Logo com a fonte Space Grotesk Bold (desenhada em SVG) ----------
+   As letras de "Quantix" e "Lab" são caminhos SVG feitos a partir da Space Grotesk
+   (Google Fonts, licença SIL Open Font License 1.1). Assim o site não precisa
+   carregar nenhuma fonte: o logo abre na hora e fica igual em qualquer aparelho. */
+.logo-nome {
+    display: inline-flex;
+    align-items: center;
+    letter-spacing: 0;
+}
+
+.logo-texto {
+    display: block;
+    height: 0.95em;
+    width: auto;
+    fill: currentColor;
+    overflow: visible; /* a perninha do Q passa um pouco da linha de base */
+}
+
+.logo-lab {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px 3px;
+}
+
+.logo-lab .logo-texto {
+    height: 0.82em;
+}
+
+/* ==========================================================================
+   Calculadora de gráficos (graficos.html)
+   Aba Funções: linhas à esquerda e o plano cartesiano à direita.
+   Aba Dados: tabela à esquerda e o gráfico estatístico à direita.
+   ========================================================================== */
+
+/* Gráficos usa as três cores da marca juntas no ícone (o azul fica para bordas e marcas) */
+:root {
+    --gradiente-graficos: linear-gradient(135deg, #4DFFBC 0%, #6FD3FF 55%, #FFC46B 100%);
+}
+
+.hub-materia[data-area="graficos"] {
+    --cor: #6FD3FF;
+}
+
+.hub-materia[data-area="graficos"] .hub-icone,
+.barra-links [data-area="graficos"] .hub-icone,
+.hub-materia[data-area="graficos"][aria-current="page"] {
+    background: var(--gradiente-graficos);
+}
+
+main.pagina-graficos {
+    display: block;
+    max-width: none;
+    padding: 16px 24px 32px;
+}
+
+.abas-graficos {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    margin-bottom: 14px;
+    border: 2px solid var(--cinza);
+    border-radius: 999px;
+    background: var(--papel);
+}
+
+.abas-graficos [role="tab"] {
+    min-height: 40px;
+    padding: 6px 22px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--tinta);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.abas-graficos [role="tab"][aria-selected="true"] {
+    background: linear-gradient(135deg, #4DFFBC, #6FD3FF);
+}
+
+.painel-graficos {
+    display: grid;
+    grid-template-columns: minmax(300px, 400px) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.painel-graficos[hidden] {
+    display: none;
+}
+
+.coluna-linhas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.dica-funcoes,
+.dica-plano {
+    margin: 0;
+    font-size: 0.88em;
+    line-height: 1.35;
+}
+
+.dica-plano {
+    margin-top: 6px;
+}
+
+.botao-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--tinta);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* ---------- Linhas das funções ---------- */
+.lista-funcoes {
+    display: flex;
+    flex-direction: column;
+    border: 2px solid var(--cinza);
+    border-radius: 12px;
+    background: var(--papel);
+    overflow: hidden;
+}
+
+.linha-funcao {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) 34px;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 8px 6px;
+    border-left: 6px solid var(--cor);
+}
+
+.linha-funcao + .linha-funcao {
+    border-top: 1px solid var(--borda);
+}
+
+.linha-cor {
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--cor);
+    border-radius: 50%;
+    background: var(--papel);
+    cursor: pointer;
+}
+
+.linha-cor[aria-pressed="true"] {
+    background: var(--cor);
+}
+
+.linha-texto {
+    width: 100%;
+    min-height: 40px;
+    padding: 6px 8px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 1.1em;
+    background: transparent;
+}
+
+.linha-texto:focus {
+    outline: none;
+    border-color: var(--cinza);
+    background: #fafafa;
+}
+
+.linha-apagar {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+.linha-apagar:hover {
+    background: var(--cinza-claro);
+}
+
+.linha-info {
+    grid-column: 2 / 4;
+    margin: 0;
+    font-size: 0.82em;
+    line-height: 1.35;
+}
+
+.linha-info:empty {
+    display: none;
+}
+
+.linha-info.erro {
+    color: #B00020;
+    font-weight: 700;
+}
+
+.acoes-funcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Teclado de símbolos */
+.teclado-funcoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    gap: 5px;
+}
+
+.teclado-funcoes button {
+    min-height: 38px;
+    border: 1px solid var(--cinza);
+    border-radius: 8px;
+    background: var(--papel);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.teclado-funcoes button:hover {
+    background: var(--cinza-claro);
+}
+
+/* Controles deslizantes das letras (a, b, k...) */
+.controles {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 2px solid var(--cinza);
+    border-radius: 12px;
+    background: #f6fffb;
+}
+
+.controles-titulo {
+    margin: 0;
+    font-weight: 700;
+    font-size: 0.9em;
+}
+
+.controle {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) 56px;
+    grid-template-areas:
+        "nome nome animar"
+        "minimo barra maximo";
+    align-items: center;
+    gap: 4px 8px;
+}
+
+.controle-nome {
+    grid-area: nome;
+    font-size: 1.05em;
+}
+
+.controle-nome output {
+    font-weight: 700;
+}
+
+.controle-animar {
+    grid-area: animar;
+    justify-self: end;
+    width: 36px;
+    height: 30px;
+    border: 1px solid var(--cinza);
+    border-radius: 8px;
+    background: var(--papel);
+    cursor: pointer;
+}
+
+.controle-animar[aria-pressed="true"] {
+    background: var(--verde);
+}
+
+.controle-barra {
+    grid-area: barra;
+    width: 100%;
+    accent-color: #0A9E6E;
+}
+
+.controle-minimo,
+.controle-maximo {
+    width: 100%;
+    min-height: 30px;
+    padding: 2px 4px;
+    border: 1px solid var(--cinza);
+    border-radius: 6px;
+    font: inherit;
+    font-size: 0.85em;
+    text-align: center;
+}
+
+.controle-minimo {
+    grid-area: minimo;
+}
+
+.controle-maximo {
+    grid-area: maximo;
+}
+
+.exemplos-funcoes summary {
+    cursor: pointer;
+    font-weight: 700;
+}
+
+#exemplos-funcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+#exemplos-funcoes button,
+.tipos-dados button {
+    min-height: 34px;
+    padding: 4px 12px;
+    border: 1px solid var(--cinza);
+    border-radius: 999px;
+    background: var(--papel);
+    font: inherit;
+    font-size: 0.9em;
+    cursor: pointer;
+}
+
+#exemplos-funcoes button:hover,
+.tipos-dados button:hover {
+    background: var(--cinza-claro);
+}
+
+/* ---------- Plano cartesiano ---------- */
+.coluna-plano {
+    min-width: 0;
+}
+
+.plano {
+    position: relative;
+    height: clamp(380px, calc(100vh - 190px), 900px);
+    border: 2px solid var(--cinza);
+    border-radius: 12px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.plano-tela {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+}
+
+.plano-tela:active {
+    cursor: grabbing;
+}
+
+.plano-botoes {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.plano-botoes button {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--cinza);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.95);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.plano-botoes button:hover {
+    background: var(--cinza-claro);
+}
+
+.plano-etiqueta {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    padding: 4px 9px;
+    border: 2px solid var(--tinta);
+    border-radius: 8px;
+    background: #fff;
+    font-size: 0.9em;
+    line-height: 1.25;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12);
+}
+
+.plano-etiqueta small {
+    font-size: 0.8em;
+}
+
+/* Tela cheia (também quando o navegador não deixa usar a tela cheia de verdade) */
+.plano.plano-cheio {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    height: 100vh;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+}
+
+/* ---------- Aba Dados ---------- */
+.tipos-dados {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tipos-dados button[aria-pressed="true"] {
+    border-color: var(--tinta);
+    background: linear-gradient(135deg, #4DFFBC, #6FD3FF);
+    font-weight: 700;
+}
+
+.campo-titulo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.9em;
+    font-weight: 700;
+}
+
+.campo-titulo input,
+.campo-titulo textarea,
+.tabela-dados input {
+    width: 100%;
+    min-height: 38px;
+    padding: 6px 8px;
+    border: 1px solid var(--cinza);
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 400;
+    background: var(--papel);
+}
+
+.campo-titulo textarea {
+    resize: vertical;
+}
+
+.tabela-dados {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 4px;
+}
+
+.tabela-dados th {
+    padding: 0 4px;
+    text-align: left;
+    font-size: 0.9em;
+}
+
+.tabela-dados td {
+    padding: 0 3px;
+}
+
+.tabela-dados td:last-child {
+    width: 36px;
+}
+
+.apagar-dado {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    cursor: pointer;
+}
+
+.apagar-dado:hover {
+    background: var(--cinza-claro);
+}
+
+.grafico-dados {
+    padding: 12px;
+    border: 2px solid var(--cinza);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.grafico-dados svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 70vh;
+}
+
+.titulo-grafico {
+    margin: 0 0 6px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.15em;
+}
+
+.vazio-dados {
+    margin: 30px 10px;
+    text-align: center;
+}
+
+.aviso-dados {
+    margin: 0 0 10px;
+    padding: 8px 12px;
+    border: 2px solid #B00020;
+    border-radius: 10px;
+    color: #B00020;
+    font-weight: 700;
+}
+
+.medidas-dados {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 8px;
+    margin: 12px 0 0;
+}
+
+.medidas-dados div {
+    padding: 8px 10px;
+    border: 1px solid var(--cinza);
+    border-radius: 10px;
+    background: var(--papel);
+}
+
+.medidas-dados dt {
+    font-size: 0.8em;
+}
+
+.medidas-dados dd {
+    margin: 2px 0 0;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+/* ---------- Celular e telas estreitas: o plano vem primeiro ---------- */
+@media (max-width: 860px) {
+    main.pagina-graficos {
+        padding: 12px 10px 24px;
+    }
+
+    .painel-graficos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .painel-funcoes .coluna-plano {
+        order: -1;
+    }
+
+    .plano {
+        height: 52vh;
+        min-height: 300px;
+    }
+
+    .abas-graficos {
+        display: flex;
+    }
+
+    .abas-graficos [role="tab"] {
+        flex: 1;
+    }
+}
+
+.controles[hidden] {
+    display: none;
+}
+
+/* ---------- Exportar gráficos (PNG, SVG, copiar, PDF, CSV) ---------- */
+.rodape-plano {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-top: 8px;
+}
+
+.rodape-plano .dica-plano {
+    flex: 1 1 260px;
+    margin: 0;
+    align-self: center;
+}
+
+.exportar {
+    position: relative;
+    flex: none;
+}
+
+.botao-exportar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #4DFFBC, #6FD3FF);
+    border-color: var(--tinta);
+    font-weight: 700;
+}
+
+.botao-exportar svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.menu-exportar {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 6px);
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    width: 290px;
+    max-width: calc(100vw - 20px);
+    padding: 6px;
+    border: 2px solid var(--cinza);
+    border-radius: 12px;
+    background: var(--papel);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+}
+
+.menu-exportar[hidden] {
+    display: none;
+}
+
+.menu-exportar button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--tinta);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.menu-exportar button:hover,
+.menu-exportar button:focus-visible {
+    background: var(--cinza-claro);
+    outline: none;
+}
+
+.menu-exportar small {
+    font-size: 0.8em;
+}
+
+.aviso-exportar {
+    margin: 6px 0 0;
+    max-width: 290px;
+    font-size: 0.85em;
+    font-weight: 700;
+    text-align: right;
+}
+
+.aviso-exportar:empty {
+    display: none;
+}
+
+/* Na aba Dados o botão fica logo abaixo do gráfico: o menu abre para baixo. */
+.painel-dados .menu-exportar {
+    top: calc(100% + 6px);
+    bottom: auto;
+}
+
+/* Celular: o botão Exportar desce para a esquerda, então o menu abre alinhado à esquerda. */
+@media (max-width: 600px) {
+    .menu-exportar {
+        left: 0;
+        right: auto;
+    }
+
+    .aviso-exportar {
+        text-align: left;
+    }
+}
+
+/* Gráfico de dados mais compacto e limpo: quadro fino, centralizado e de largura contida. */
+.grafico-dados {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 14px 16px 10px;
+    border: 1px solid var(--cinza-claro);
+    border-radius: 12px;
+}
+
+.grafico-dados svg,
+.grafico-dados svg.grafico-limpo {
+    max-width: 640px;
+    max-height: 340px;
+    margin: 0 auto;
+}
+
+.titulo-grafico {
+    margin: 0 0 8px;
+    font-size: 1em;
+}
+
+.painel-dados .rodape-plano,
+.painel-dados .medidas-dados,
+.painel-dados .aviso-dados {
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.painel-dados .medidas-dados {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 6px;
+}
+
+.painel-dados .medidas-dados div {
+    padding: 6px 9px;
+    border-color: var(--cinza-claro);
+}
+
+.painel-dados .medidas-dados dd {
+    font-size: 0.92em;
+}
+
+/* ---------- Página 404 (endereço que não existe) ---------- */
+main.pagina-erro {
+    display: block;
+    max-width: 640px;
+    margin: 40px auto;
+    padding: 0 16px;
 }

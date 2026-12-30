@@ -166,7 +166,11 @@ class BibliotecaFormulas {
                     paralelepipedo: ['V = a · b · c', 'A<sub>t</sub> = 2 · (ab + ac + bc)', 'd = √(a² + b² + c²)'],
                     cilindro: ['V = π · r² · h', 'A<sub>l</sub> = 2 · π · r · h', 'A<sub>t</sub> = 2 · π · r² + 2 · π · r · h'],
                     cone: [`V = ${fr('π · r² · h', '3')}`, 'g = √(r² + h²)', 'A<sub>t</sub> = π · r² + π · r · g'],
+                    'prisma-triangular': ['V = A<sub>b</sub> · h', `A<sub>b</sub> = ${fr('l² · √3', '4')}`, 'A<sub>t</sub> = 2 · A<sub>b</sub> + 3 · l · h'],
+                    'prisma-hexagonal': ['V = A<sub>b</sub> · h', `A<sub>b</sub> = 6 · ${fr('l² · √3', '4')}`, 'A<sub>t</sub> = 2 · A<sub>b</sub> + 6 · l · h'],
+                    'piramide-triangular': [`V = ${fr('A<sub>b</sub> · h', '3')}`, `A<sub>b</sub> = ${fr('l² · √3', '4')}`, 'apótema da face = √(h² + apótema da base²)'],
                     piramide: [`V = ${fr('l² · h', '3')}`, 'A<sub>t</sub> = l² + 4 · (l · apótema ÷ 2)'],
+                    'piramide-hexagonal': [`V = ${fr('A<sub>b</sub> · h', '3')}`, `A<sub>b</sub> = 6 · ${fr('l² · √3', '4')}`, 'apótema da face = √(h² + apótema da base²)'],
                     esfera: [`V = ${fr('4 · π · r³', '3')}`, 'A = 4 · π · r²'],
                 },
             },
@@ -254,6 +258,38 @@ class BibliotecaFormulas {
                 'sen²θ + cos²θ = 1',
                 'rad = graus × π ÷ 180',
             ],
+            'funcao-modular': [
+                'f(x) = |ax + b| + c',
+                '|u| = u, se u ≥ 0; |u| = −u, se u < 0',
+                `Vértice: x = ${fr('−b', 'a')}, y = c`,
+                'Imagem: [c, +∞)',
+            ],
+            'poligonos-regulares': [
+                'Perímetro: 2p = n · l',
+                `Área = ${fr('perímetro · apótema', '2')}`,
+                `Ângulo interno = ${fr('(n − 2) · 180°', 'n')}; ângulo central = ${fr('360°', 'n')}`,
+                'Hexágono: R = l; a = l·√3 ÷ 2',
+            ],
+            'funcao-trigonometrica': [
+                'y = a + b · sen(c · x + d) ou y = a + b · cos(c · x + d)',
+                'Amplitude = |b|',
+                `Período = ${fr('2π', '|c|')}`,
+                'Imagem = [a − |b|, a + |b|]',
+            ],
+            transformacoes: {
+                campo: 'tipo',
+                opcoes: {
+                    translacao: ['(x, y) → (x + a, y + b)'],
+                    'reflexao-x': ['(x, y) → (x, −y)'],
+                    'reflexao-y': ['(x, y) → (−x, y)'],
+                    'reflexao-origem': ['(x, y) → (−x, −y)'],
+                    'reflexao-bissetriz': ['(x, y) → (y, x)'],
+                    'rotacao-90': ['(x, y) → (−y, x)'],
+                    'rotacao-180': ['(x, y) → (−x, −y)'],
+                    'rotacao-270': ['(x, y) → (y, −x)'],
+                    homotetia: ['(x, y) → (k · x, k · y)', 'lado novo = |k| · lado', 'área nova = k² · área'],
+                },
+            },
             triangulos: {
                 campo: 'tipo',
                 opcoes: {
@@ -269,6 +305,7 @@ class BibliotecaFormulas {
                     simples: [`P(A) = ${fr('casos favoráveis', 'casos possíveis')}`, 'P(não A) = 1 − P(A)'],
                     e: ['P(A e B) = P(A) × P(B) (eventos independentes)'],
                     ou: ['P(A ou B) = P(A) + P(B) − P(A e B)'],
+                    condicional: [`P(A | B) = ${fr('P(A e B)', 'P(B)')}`, 'Eventos independentes: P(A | B) = P(A)'],
                 },
             },
             dispersao: {
@@ -278,12 +315,22 @@ class BibliotecaFormulas {
                     amostra: [`s² = ${fr('Σ(x − média)²', 'n − 1')}`, 's = √s²', `CV = ${fr('s', 'média')} × 100%`],
                 },
             },
-            combinatoria: [
-                'n! = n · (n − 1) · (n − 2) · … · 1',
-                'Permutação: P<sub>n</sub> = n!',
-                `Arranjo: A<sub>n,p</sub> = ${fr('n!', '(n − p)!')}`,
-                `Combinação: C<sub>n,p</sub> = ${fr('n!', 'p! · (n − p)!')}`,
-            ],
+            combinatoria: {
+                campo: 'tipo',
+                opcoes: {
+                    simples: [
+                        'n! = n · (n − 1) · (n − 2) · … · 1',
+                        'Permutação: P<sub>n</sub> = n!',
+                        `Arranjo: A<sub>n,p</sub> = ${fr('n!', '(n − p)!')}`,
+                        `Combinação: C<sub>n,p</sub> = ${fr('n!', 'p! · (n − p)!')}`,
+                    ],
+                    anagrama: [`P<sub>n</sub><sup>a, b, …</sup> = ${fr('n!', 'a! · b! · …')}`],
+                    'arranjo-repeticao': ['AR<sub>n,p</sub> = n<sup>p</sup>'],
+                    'combinacao-repeticao': [`CR<sub>n,p</sub> = C<sub>n+p−1,p</sub> = ${fr('(n + p − 1)!', 'p! · (n − 1)!')}`],
+                    multiplicativo: ['Total = n₁ × n₂ × n₃ × …'],
+                    aditivo: ['Total = n₁ + n₂ + n₃ + …'],
+                },
+            },
             juros: {
                 campo: 'tipo',
                 opcoes: {

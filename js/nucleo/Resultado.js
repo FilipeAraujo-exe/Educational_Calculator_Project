@@ -29,7 +29,8 @@ class Resultado {
 
     /**
      * Dados do gráfico:
-     * { intervaloX: [min, max], funcoes: [fn], verticais: [x], pontos: [{ x, y, rotulo }], legendas: [] }
+     * { intervaloX: [min, max], intervaloY?: [min, max], funcoes: [fn], verticais: [x], pontos: [{ x, y, rotulo }],
+     *   poligonos: [{ vertices: [{ x, y }], legenda? }], legendas: [] }
      */
     comGrafico(dados) {
         this.grafico = dados;

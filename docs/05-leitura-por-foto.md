@@ -110,9 +110,17 @@ Os desenhos são feitos uma vez (≈ 200 ms) e guardados em `LeitorDeCaracteres.
 - Lê até **3 páginas** (`PAGINAS_PDF`).
 - **.txt:** lê o texto direto.
 
-## 6. Interpretar a questão (`InterpretadorQuestao`)
+## 6. Interpretar a questão (`Interpretador`)
 
-`InterpretadorQuestao.interpretar(texto)` devolve `{ id, valores, tipo, lido }` ou `null`.
+`Interpretador.interpretar(texto, catalogo)` é a porta de entrada (usada na página de foto e na caixa da página inicial). Ela tenta, nesta ordem, e devolve `{ id, valores, tipo, lido }` ou `null`:
+
+1. **`InterpretadorQuimica`**: massa molar e número de mols ("quantos mols há em 36 g de água?", aceita nomes como água, glicose, gás carbônico), Nox e balanceamento. Corrige `H2S 04` → `H2SO4` e `H20` → `H2O`.
+2. **`InterpretadorCiencias`**: Física e Química com números e unidades; testa as fórmulas das calculadoras. A primeira palavra depois de "qual/quanto" pesa mais ("Quanto **tempo** leva para chegar ao chão?" pede o tempo, não a velocidade). Corrige `g = 10 m/s?` → `m/s²` e `10 O` → `10 Ω` em texto de resistor.
+3. **`InterpretadorQuestao`**: Matemática, descrita abaixo.
+
+### Leitura de várias linhas
+
+`LeitorDeArquivo.areaDaTinta` separa a tinta em faixas (linhas de texto). Uma linha só: lê a conta em vários tamanhos e confere caractere por caractere. De 2 a 8 linhas: cada linha é recortada e lida sozinha, com votos, e as linhas são juntadas (ler o bloco de uma vez embaralhava e perdia linhas). Mais que isso: lê como página.
 
 ### 6.1 Limpeza e correção de enganos comuns da leitura
 
@@ -131,7 +139,19 @@ Os desenhos são feitos uma vez (≈ 200 ms) e guardados em `LeitorDeCaracteres.
 
 ### 6.2 Detectores
 
-Cada linha (e por último o texto todo) passa pelos detectores, nesta ordem:
+Primeiro, o texto inteiro passa pelos detectores de enunciado:
+
+| Detector | Exemplo | Calculadora |
+|---|---|---|
+| `sistema` | `x + y = 10` e `x − y = 2` (na mesma linha ou em linhas) | Sistema 2x2 |
+| `poligono` | `soma dos ângulos internos de um hexágono` | Ângulos de polígonos |
+| `pitagoras` | `os catetos medem 3 cm e 4 cm`, `hipotenusa 10 e cateto 6` | Pitágoras |
+| `media` | `média de 4, 8, 6 e 10` | Média, mediana e moda |
+| `progressao` | `numa PA, a1 = 2 e r = 3, qual o 10º termo?` (PG com q) | PA ou PG |
+| `juros` | `R$ 1000 a juros compostos de 10% ao mês durante 2 meses` | Juros |
+| `probabilidade` | `sair 6 num dado`, `número par`, `cara numa moeda` | Probabilidade |
+
+Depois, cada linha (e por último o texto todo) passa pelos detectores de conta, nesta ordem:
 
 | Detector | Exemplo | Calculadora |
 |---|---|---|

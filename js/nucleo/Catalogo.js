@@ -25,10 +25,11 @@ class Catalogo {
         return this.conteudos.get(Catalogo.APELIDOS[id] || id) || null;
     }
 
-    /** Filtra por nível (0 = todos) e por texto de busca. */
-    filtrar(nivel = 0, termo = '') {
+    /** Filtra por matéria, por nível (0 = todos) e por texto de busca. */
+    filtrar(area = Area.PADRAO, nivel = 0, termo = '') {
         return [...this.conteudos.values()].filter((conteudo) => {
-            const nivelOk = !nivel || conteudo.nivel === nivel;
+            if (conteudo.area !== area) return false;
+            const nivelOk = !nivel || conteudo.nivel === nivel || (nivel < 10 && Math.floor(conteudo.nivel / 10) === nivel);
             const buscaOk = conteudo.combinaCom(termo);
             return nivelOk && buscaOk;
         });

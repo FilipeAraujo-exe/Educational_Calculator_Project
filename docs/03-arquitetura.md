@@ -14,7 +14,7 @@ O QuantixLab é escrito em **JavaScript puro com orientação a objetos**: cada 
 
 Os arquivos são carregados com `<script src>` comuns, **sem módulos** (`import`/`export`). Assim o site abre até direto do arquivo (`file://`), sem servidor.
 
-Por isso **a ordem dos `<script>` importa**: uma classe só pode usar outra que já foi carregada antes. A ordem no `index.html` é:
+Por isso **a ordem dos `<script>` importa**: uma classe só pode usar outra que já foi carregada antes. A ordem no `matematica.html` é:
 
 1. `utilitarios/`: ferramentas sem dependências (`ErroEntrada`, `Matematica`, `Formatador`, `Leitor`, `ContaArmada`)
 2. `nucleo/`: classes base (`Campo`, `Resultado`, `BibliotecaFormulas`, `Conteudo`, `Catalogo`, `AvaliadorExpressao`)
@@ -30,7 +30,7 @@ O `foto.html` carrega os mesmos utilitários, núcleo, visual e conteúdos, mais
 ## 2. Visão geral
 
 ```
-              index.html                                foto.html
+            matematica.html                             foto.html
                   │                                         │
                main.js                               PaginaFoto (interface)
                   │                                  │      │       │
@@ -139,4 +139,5 @@ Detalhes em [05-leitura-por-foto.md](05-leitura-por-foto.md).
 - **Erros amigáveis:** toda validação lança `ErroEntrada` com uma frase para o aluno ("Preencha “a” com um número.").
 - **Números no padrão brasileiro:** vírgula decimal, ponto de milhar, sinal `−` tipográfico, `≅` quando arredonda e até 4 casas decimais.
 - **Nada sai do aparelho:** não há servidor, login, anúncios ou coleta de dados. As fotos são lidas no próprio navegador.
-- **Bibliotecas pesadas sob demanda:** Tesseract.js e PDF.js só são baixados quando o aluno usa a página de foto.
+- **Bibliotecas pesadas sob demanda:** Tesseract.js e PDF.js só são baixados quando o aluno usa a página de foto. As versões são fixas e o navegador confere a impressão digital (SRI) de cada arquivo em `LeitorDeArquivo.INTEGRIDADE`. Ao trocar de versão, calcule o novo `sha384` e atualize os dois juntos.
+- **Texto do aluno nunca vira HTML:** tudo o que o aluno digita passa por `Formatador.escapar` antes de ir para `innerHTML` (inclusive mensagens de `ErroEntrada`), ou é mostrado com `textContent`.

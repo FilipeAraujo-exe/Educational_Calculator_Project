@@ -69,3 +69,24 @@ O botão **⛶** chama `alternarTelaCheia()`:
 Para sair: **⛶** de novo, **Esc** ou o botão voltar do celular. Em tela cheia, os botões de zoom ficam maiores (44 px), para o dedo.
 
 O gráfico redesenha sozinho quando o tamanho muda (`ResizeObserver`), inclusive ao entrar e sair da tela cheia e ao girar o celular.
+
+
+---
+
+## Calculadora de gráficos (graficos.html)
+
+Página própria, com o botão **Gráficos** no hub (ao lado de Matemática, Física e Química), na barra da página inicial e no cartão "Gráficos". Os arquivos ficam em `js/graficos/`:
+
+| Arquivo | O que faz |
+|---|---|
+| `ExpressaoMatematica.js` | Lê a expressão do jeito da escola (2x², sen x, √(x+1), \|x − 2\|, 2,5x, log_2(8), π) e a transforma numa função rápida. Multiplicação sem sinal: 2x, ax, 3(x+1). |
+| `InterpretadorDeLinha.js` | Descobre o que a linha é: função (y = …, f(x) = …, s = 5 + 2t), por partes (… se x < 0; … se x ≥ 0), reta vertical (x = 3), equação com x e y (x² + y² = 25), inequação (y > 2x − 1, x < 2, x² + y² < 9), pontos (A(1; 2) B(4; 6)), polígono e parâmetro fixo (a = 2). |
+| `AnaliseDeFuncao.js` | Contas numéricas: zeros, corte no eixo y, máximos, mínimos (sem contar saltos e assíntotas) e cruzamentos. |
+| `PlanoCartesiano.js` | O plano em canvas: quadrícula, eixos com números, curvas (com quebra nas assíntotas), curvas implícitas (quadradinhos), regiões pintadas (borda tracejada quando é < ou >), zoom (rodinha, pinça, + e −), arrastar, enquadrar, tela cheia e etiqueta com as coordenadas ao tocar na curva. |
+| `AbaFuncoes.js` | A lista de linhas (cada uma com cor, esconder e apagar), os controles deslizantes das letras soltas (a, b, c… com ▶ para animar), o teclado de símbolos, os exemplos e o botão "Baixar imagem". |
+| `AbaDados.js` | Tabela (aceita colar do Excel/Google Planilhas) e os gráficos de colunas, barras, linhas, setores, histograma (classes pela regra de Sturges ou largura escolhida) e dispersão (reta de tendência e correlação r). |
+| `GraficoDeDados.js` | O desenho dos gráficos da aba Dados, num visual limpo (colunas e barras finas sem contorno, grade clara, letras pequenas, rosca com o total no meio). A largura acompanha a tela: no celular o desenho fica mais estreito e as letras continuam legíveis. As calculadoras de matemática continuam usando `GraficosEstatisticos`. |
+| `Exportador.js` | Menu **Exportar** das duas abas: PNG, PNG em alta resolução (4×), copiar a imagem, imprimir ou salvar em PDF e, na aba Dados, SVG em vetor (cores e letras copiadas para dentro do arquivo, sem depender do CSS) e a tabela em CSV (ponto e vírgula, abre direto no Excel em português). Na aba Funções a imagem sai com a legenda (cor e texto de cada linha e o valor dos controles). Nada é enviado para a internet. |
+| `PaginaGraficos.js` | Troca as abas (graficos.html#dados abre na aba Dados) e guarda tudo no navegador (chave `quantixlab-graficos`). |
+
+A página começa vazia: nada vem preenchido. Funções só com t (s = 5 + 2t, v(t) = 10 − 2t) trocam os nomes dos eixos para t e s.

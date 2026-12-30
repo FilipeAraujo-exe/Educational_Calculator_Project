@@ -70,6 +70,11 @@ class Desenhos {
                     T(130, 172, 'l = ' + m1) +
                     T(156, 90, 'h = ' + m2, 'start')
                 );
+            case 'prisma-triangular':
+            case 'prisma-hexagonal':
+            case 'piramide-triangular':
+            case 'piramide-hexagonal':
+                return Desenhos.prismaOuPiramide(nome, m1, m2);
             case 'esfera':
                 return Desenhos.moldura(
                     `<circle cx="150" cy="92" r="75"/>` +
@@ -80,6 +85,67 @@ class Desenhos {
             default:
                 return '';
         }
+    }
+
+    /**
+     * Prisma ou pirâmide de base regular (3 ou 6 lados) em perspectiva:
+     * a base vira um polígono "achatado" e as faces de trás são desenhadas primeiro.
+     */
+    static prismaOuPiramide(nome, l, h) {
+        const lados = nome.endsWith('triangular') ? 3 : 6;
+        const prisma = nome.startsWith('prisma');
+        const [cx, rx, ry, baixo, alto] = [150, 85, 24, 150, prisma ? 45 : 22];
+        const inicio = lados === 3 ? Math.PI / 2 : Math.PI / 6;
+        const base = Array.from({ length: lados }, (_, i) => {
+            const angulo = inicio + (2 * Math.PI * i) / lados;
+            return [cx + rx * Math.cos(angulo), ry * Math.sin(angulo)];
+        });
+        const ponto = ([x, y], altura) => `${x.toFixed(1)},${(altura + y).toFixed(1)}`;
+        const faces = base.map((v, i) => {
+            const w = base[(i + 1) % lados];
+            const profundidade = (v[1] + w[1]) / 2;
+            const contorno = prisma
+                ? [ponto(v, baixo), ponto(w, baixo), ponto(w, alto), ponto(v, alto)]
+                : [ponto(v, baixo), ponto(w, baixo), `${cx},${alto}`];
+            return { profundidade, contorno, v, w };
+        });
+        faces.sort((p, q) => p.profundidade - q.profundidade);
+        let svg = faces
+            .map((face) => `<polygon points="${face.contorno.join(' ')}" opacity="${face.profundidade > 0 ? 1 : 0.55}"/>`)
+            .join('');
+        if (prisma) svg += `<polygon points="${base.map((v) => ponto(v, alto)).join(' ')}" opacity=".85"/>`;
+        // Altura tracejada (do centro da base ao topo) e a aresta da frente
+        svg += Desenhos.tracejado(cx, baixo, cx, alto);
+        const frente = faces[faces.length - 1];
+        const meio = [(frente.v[0] + frente.w[0]) / 2, baixo + (frente.v[1] + frente.w[1]) / 2];
+        svg += Desenhos.texto(meio[0], meio[1] + 22, 'l = ' + l);
+        svg += Desenhos.texto(cx + 6, (baixo + alto) / 2, 'h = ' + h, 'start');
+        return Desenhos.moldura(svg);
+    }
+
+    /** Polígono regular com o centro, o apótema (até o meio de um lado) e o raio (até um vértice). */
+    static poligonoRegular(n, lado, apotema, raio) {
+        if (n > 40) return '';
+        const [cx, cy, r] = [150, 95, 80];
+        // Um lado fica embaixo, na horizontal, para o apótema descer reto até ele.
+        const inicio = Math.PI / 2 + Math.PI / n;
+        const pontos = Array.from({ length: n }, (_, i) => {
+            const angulo = inicio + (2 * Math.PI * i) / n;
+            return [cx + r * Math.cos(angulo), cy + r * Math.sin(angulo)];
+        });
+        const contorno = pontos.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+        const ap = r * Math.cos(Math.PI / n);
+        const [vx, vy] = pontos[n - 1];
+        return Desenhos.moldura(
+            `<polygon points="${contorno}"/>` +
+            Desenhos.tracejado(cx, cy, cx, cy + ap) +
+            `<line x1="${cx}" y1="${cy}" x2="${vx.toFixed(1)}" y2="${vy.toFixed(1)}" stroke="var(--tinta)" stroke-width="2"/>` +
+            `<circle cx="${cx}" cy="${cy}" r="3" fill="var(--tinta)" stroke="none"/>` +
+            // Contorno da cor do papel: o texto fica legível mesmo em cima das linhas.
+            Desenhos.texto(cx - 6, cy + ap / 2 + 4, 'a = ' + apotema, 'end').replace('stroke="none"', 'stroke="var(--papel)" stroke-width="4" paint-order="stroke"') +
+            Desenhos.texto((cx + vx) / 2 + 8, (cy + vy) / 2 - 6, 'R = ' + raio, 'start').replace('stroke="none"', 'stroke="var(--papel)" stroke-width="4" paint-order="stroke"') +
+            Desenhos.texto(cx, cy + ap + 18, 'l = ' + lado)
+        );
     }
 
     /** Polígono regular com as diagonais que saem de um vértice (divide em triângulos). */

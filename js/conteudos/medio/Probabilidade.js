@@ -1,5 +1,5 @@
 /**
- * Probabilidade: evento simples, "A e B" (independentes) e "A ou B".
+ * Probabilidade: evento simples, "A e B" (independentes), "A ou B" e condicional P(A | B).
  * Trabalha com frações exatas sempre que possível.
  */
 class Probabilidade extends Conteudo {
@@ -7,6 +7,7 @@ class Probabilidade extends Conteudo {
         simples: ['1', '6', ''],
         e: ['1/2', '1/6', ''],
         ou: ['1/2', '1/3', '1/6'],
+        condicional: ['3', '10', ''],
     };
 
     constructor() {
@@ -14,12 +15,13 @@ class Probabilidade extends Conteudo {
             id: 'probabilidade',
             nivel: 3,
             nome: 'Probabilidade',
-            descricao: 'Chance de um evento, de dois eventos acontecerem juntos (e) ou de um ou outro (ou).',
+            descricao: 'Chance de um evento, de dois eventos acontecerem juntos (e), de um ou outro (ou) e probabilidade condicional (A sabendo que B).',
             campos: [
                 Campo.selecao('tipo', 'Tipo de problema', [
                     ['simples', 'um evento só'],
                     ['e', 'A e B (independentes)'],
                     ['ou', 'A ou B'],
+                    ['condicional', 'condicional: A sabendo que B aconteceu, P(A | B)'],
                 ], 'simples'),
                 Campo.texto('a', 'Casos favoráveis', '1'),
                 Campo.texto('b', 'Casos possíveis', '6'),
@@ -34,6 +36,8 @@ class Probabilidade extends Conteudo {
                 return { a: 'Casos favoráveis', b: 'Casos possíveis (espaço amostral)', c: null };
             case 'e':
                 return { a: 'P(A) (ex.: 1/2 ou 0,5)', b: 'P(B)', c: null };
+            case 'condicional':
+                return { a: 'Casos de A e B juntos (ou P(A e B))', b: 'Casos de B (ou P(B))', c: null };
             default:
                 return { a: 'P(A)', b: 'P(B)', c: 'P(A e B) (0 se não podem ocorrer juntos)' };
         }
@@ -41,7 +45,7 @@ class Probabilidade extends Conteudo {
 
     ajustarValores(valores, campoAlterado) {
         if (campoAlterado === 'tipo') {
-            [valores.a, valores.b, valores.c] = Probabilidade.EXEMPLOS[valores.tipo];
+            [valores.a, valores.b, valores.c] = ['', '', ''];
         }
         return valores;
     }
@@ -50,6 +54,7 @@ class Probabilidade extends Conteudo {
         switch (valores.tipo) {
             case 'simples': return this.simples(valores);
             case 'e': return this.intersecao(valores);
+            case 'condicional': return this.condicional(valores);
             default: return this.uniao(valores);
         }
     }
@@ -101,6 +106,31 @@ class Probabilidade extends Conteudo {
             .passo(`P(A e B) = P(A) × P(B) = ${Formatador.fracao(an, ad)} × ${Formatador.fracao(bn, bd)} = ${Formatador.fracaoBruta(n, d)}`)
             .passo(`Resultado: ${this.descrever(n, d)}`)
             .passo('Exemplo: cara na moeda (1/2) e 6 no dado (1/6): 1/2 × 1/6 = 1/12.');
+    }
+
+    /** P(A | B) = P(A e B) ÷ P(B): o espaço amostral passa a ser só o evento B. */
+    condicional(valores) {
+        const [an, ad] = Leitor.fracao(valores.a, 'A e B');
+        const [bn, bd] = Leitor.fracao(valores.b, 'B');
+        if (bn <= 0) throw new ErroEntrada('B precisa ter chance maior que zero (B aconteceu).');
+        if (an < 0 || an / ad > bn / bd + 1e-12) throw new ErroEntrada('“A e B” não pode ser maior que “B”: A e B juntos é uma parte de B.');
+        const n = an * bd;
+        const d = ad * bn;
+        const [sn, sd] = Matematica.simplificar(n, d);
+        const contagem = ad === 1 && bd === 1;
+
+        const resultado = new Resultado(`P(A | B) = <mark>${Formatador.fracao(sn, sd)}</mark> = <mark>${Formatador.porcento(sn / sd)}</mark>`)
+            .passo('Probabilidade condicional: a chance de A sabendo que B já aconteceu. O espaço amostral fica só com os casos de B.')
+            .passo('P(A | B) = P(A e B) ÷ P(B)');
+        if (contagem) {
+            resultado.passo(`Contando casos: P(A | B) = casos de A e B ÷ casos de B = ${Formatador.fracaoBruta(an, bn)}`);
+        } else {
+            resultado.passo(`P(A | B) = ${Formatador.fracao(an, ad)} ÷ ${Formatador.fracao(bn, bd)} = ${Formatador.fracao(an, ad)} × ${Formatador.fracao(bd, bn)} = ${Formatador.fracaoBruta(n, d)}`);
+        }
+        return resultado
+            .passo(`Resultado: ${this.descrever(n, d)}`)
+            .passo('Se P(A | B) = P(A), os eventos são independentes (saber de B não muda a chance de A).')
+            .passo('Exemplo: numa turma, 10 alunos usam óculos (B) e 3 deles são meninas de óculos (A e B): P(menina | óculos) = 3/10.');
     }
 
     uniao(valores) {

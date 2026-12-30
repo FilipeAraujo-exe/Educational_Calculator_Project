@@ -7,7 +7,7 @@ Este guia cria, do zero, uma calculadora de **Velocidade média** (v = d ÷ t) p
 1. Criar a classe em `js/conteudos/<módulo>/`
 2. Escrever as fórmulas em `BibliotecaFormulas`
 3. Registrar no `CatalogoPadrao`
-4. Colocar o `<script>` no `index.html` **e** no `foto.html`
+4. Colocar o `<script>` no `matematica.html`, no `foto.html` **e** no `index.html` (a página inicial)
 5. Gerar a página própria dela: `node ferramentas/gerar-paginas.js`
 5. Testar
 
@@ -24,7 +24,7 @@ Crie o arquivo `js/conteudos/fundamental2/VelocidadeMedia.js`:
 class VelocidadeMedia extends Conteudo {
     constructor() {
         super({
-            id: 'velocidade-media',          // endereço: index.html#velocidade-media
+            id: 'velocidade-media',          // endereço: calculadora/velocidade-media
             nivel: 2,                        // 1 = Fund. I, 2 = Fund. II, 3 = Médio
             nome: 'Velocidade média',
             descricao: 'Calcule a velocidade média a partir da distância percorrida e do tempo gasto.',
@@ -60,7 +60,7 @@ class VelocidadeMedia extends Conteudo {
 | `campos` | Os campos do formulário. `Campo.numero(id, rótulo, valor inicial, extras)`. `positivo: true` abre o teclado numérico no celular (use só quando o número nunca for negativo). |
 | `dica` | Frase pequena abaixo dos campos (opcional). |
 | `Leitor.numero(valor, rótulo)` | Lê o que foi digitado (aceita `2,5`, `1.500`, `3/4`). Se estiver vazio ou errado, mostra "Preencha “Distância (km)” com um número." |
-| `ErroEntrada` | Para mensagens de erro próprias. Aparece como dica vermelha. |
+| `ErroEntrada` | Para mensagens de erro próprias. Aparece como dica vermelha. A mensagem é texto puro: a tela escapa tudo (pode citar o que o aluno digitou sem perigo). |
 | `Resultado(resposta)` | A resposta em destaque. Use `<mark>` no valor final. |
 | `.passo(texto)` | Cada passo da resolução. No modo **Só a conta**, o site tira as palavras e deixa só o que tem `=`, `≅` ou `→`. |
 | `Formatador.numero(n)` | Número com vírgula e até 4 casas. |
@@ -130,7 +130,7 @@ Em `js/CatalogoPadrao.js`, acrescente a classe **na posição em que ela deve ap
 
 ## Passo 4 · Carregar o arquivo nas duas páginas
 
-No `index.html` **e** no `foto.html`, junto dos outros conteúdos do Fundamental II e **antes** do `CatalogoPadrao.js`:
+No `matematica.html`, no `foto.html` **e** no `index.html`, junto dos outros conteúdos do Fundamental II e **antes** do `CatalogoPadrao.js`:
 
 ```html
 <script src="js/conteudos/fundamental2/VelocidadeMedia.js"></script>
@@ -148,11 +148,11 @@ Na pasta do projeto, rode:
 node ferramentas/gerar-paginas.js
 ```
 
-Ele cria `calculadora/<id>.html`, com título e descrição próprios para o Google, e atualiza o `sitemap.xml`. O título é `Calculadora de <nome> com passo a passo | QuantixLab` e a descrição sai da `descricao` da classe: escreva-a com as palavras que as pessoas pesquisam. Rode de novo sempre que mudar o `index.html` ou o nome ou a descrição de uma calculadora. Não edite a pasta `calculadora/` à mão.
+Ele cria `calculadora/<id>.html`, com título e descrição próprios para o Google, e atualiza o `sitemap.xml`. O título é `Calculadora de <nome> com passo a passo | QuantixLab` e a descrição sai da `descricao` da classe: escreva-a com as palavras que as pessoas pesquisam. Rode de novo sempre que mudar o `matematica.html` ou o nome ou a descrição de uma calculadora. Não edite a pasta `calculadora/` à mão.
 
 ## Passo 6 · Testar
 
-1. Abra `index.html#velocidade-media`.
+1. Rode o gerador e abra `calculadora/velocidade-media.html`.
 2. Confira a resposta com os valores iniciais (150 km em 2 h = 75 km/h).
 3. Teste um campo vazio, texto no lugar de número, zero e número negativo: deve aparecer uma dica, nunca uma tela quebrada.
 4. Troque entre **Só a conta** e **Explicação detalhada**.

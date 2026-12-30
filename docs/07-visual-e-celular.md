@@ -104,6 +104,12 @@ Com a página sem zoom, o iPhone também deixa de ampliar ao tocar num campo, en
 
 Algumas extensões de bloqueio de anúncio (por exemplo, o "Ads Blocker" do Firefox) colocam na página milhares de regras genéricas. Uma delas esconde os elementos que **não são** `div`, `p`, `section`… e que ficam dentro de um filho de `<main>`. Antes da correção, ela escondia o campo de busca e a lista do menu, e a barra mostrava só os filtros.
 
-Por isso, no `index.html`, a busca, os filtros e a lista ficam dentro de `<div class="menu-corpo">`. **Não tire esse `div`.** Ao criar coisas novas, prefira colocá-las dentro de um `<div>` ou `<section>`, e não direto num `<aside>` ou `<nav>` filho de `<main>`.
+Por isso, no `matematica.html`, a busca, os filtros e a lista ficam dentro de `<div class="menu-corpo">`. **Não tire esse `div`.** Ao criar coisas novas, prefira colocá-las dentro de um `<div>` ou `<section>`, e não direto num `<aside>` ou `<nav>` filho de `<main>`.
 
 **Diagnóstico:** abrindo o site com `?diag` no fim do endereço (`quantixlab.com.br/?diag`), aparece no topo uma caixa com as medidas da barra, os erros de JavaScript e as regras de extensões que escondem algum elemento. É o arquivo `js/Diagnostico.js`, que não faz nada no endereço normal.
+
+## Fonte do logo
+
+As letras de **Quantix** e **Lab** usam a fonte **Space Grotesk**, no peso Bold (700), do Google Fonts (licença SIL Open Font License 1.1). Elas não são texto: estão desenhadas como caminhos SVG dentro do HTML (`<svg class="logo-texto">`). Por isso o site não carrega nenhum arquivo de fonte, e o logo abre na hora e fica igual em qualquer aparelho, até sem internet. O resto do site continua em Arial.
+
+Para mudar o texto do logo, é preciso gerar os caminhos de novo a partir do arquivo da Space Grotesk (por exemplo, com a biblioteca `fontkit` do Node) e trocar o `<svg>` no `matematica.html`, no `foto.html` e no `index.html`. Depois, rode `node ferramentas/gerar-paginas.js`.

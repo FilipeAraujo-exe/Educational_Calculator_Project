@@ -46,6 +46,18 @@ class PainelResultado {
         this.renderizarPassos();
     }
 
+    /** Calculadora aberta sem nenhum dado digitado ainda. */
+    mostrarVazio() {
+        this.resultado = null;
+        this.el.resposta.className = 'vazio';
+        this.el.resposta.querySelector('.rotulo').textContent = 'Resposta';
+        this.el.resposta.querySelector('.valor').innerHTML = 'Digite os dados da questão nos campos acima.';
+        this.el.figura.innerHTML = '';
+        this.grafico.esconder();
+        this.renderizarPassos();
+    }
+
+    /** A mensagem é HTML: quem chama escapa o que veio do aluno (Formatador.escapar). */
     mostrarErro(mensagem) {
         this.resultado = null;
         this.el.resposta.className = 'erro';

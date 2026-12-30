@@ -222,7 +222,7 @@ class PaginaFoto {
     resolver() {
         const texto = this.el.texto.value;
         this.el.saida.hidden = false;
-        this.achado = InterpretadorQuestao.interpretar(texto);
+        this.achado = Interpretador.interpretar(texto, this.catalogo);
 
         if (!this.achado) {
             this.el.entendido.innerHTML = texto.trim()
@@ -231,7 +231,10 @@ class PaginaFoto {
             this.exibicao.mostrarErro(
                 'Confira o texto lido e corrija o que estiver errado. Eu entendo, por exemplo: ' +
                 '<b>x² − 5x + 6 = 0</b>, <b>2x + 3 = 11</b>, <b>3/4 + 5/6</b>, <b>20% de 150</b>, ' +
-                '<b>MMC de 12 e 18</b>, <b>raiz quadrada de 144</b>, <b>log de 32 na base 2</b> e contas como <b>{2 + [3 × (4 − 1)²]} ÷ 11</b>.'
+                '<b>MMC de 12 e 18</b>, <b>raiz quadrada de 144</b>, <b>log de 32 na base 2</b>, <b>x + y = 10 e x − y = 2</b>, contas como <b>{2 + [3 × (4 − 1)²]} ÷ 11</b> ' +
+                'e enunciados de média, PA e PG, juros, Pitágoras, polígonos e probabilidade com dado. ' +
+                'Em Física e Química, questões diretas com os números e as unidades, como <b>um carro a 72 km/h freia até parar em 5 s; qual a aceleração?</b> ' +
+                'ou <b>qual a concentração em mol/L de 2 mol de soluto em 500 mL de solução?</b>, além de massa molar, mols, Nox e balanceamento.'
             );
             this.el.abrir.hidden = true;
             return;
@@ -251,9 +254,9 @@ class PaginaFoto {
         this.achado.valores = valores;
 
         try {
-            this.exibicao.mostrar(conteudo.calcular(valores));
+            this.exibicao.mostrar(InterpretadorCiencias.completar(conteudo.calcular(valores), this.achado));
         } catch (erro) {
-            this.exibicao.mostrarErro(PainelResultado.mensagemDe(erro, 'Não foi possível calcular. Confira o texto lido.'));
+            this.exibicao.mostrarErro(Formatador.escapar(PainelResultado.mensagemDe(erro, 'Não foi possível calcular. Confira o texto lido.')));
         }
     }
 
@@ -268,6 +271,6 @@ class PaginaFoto {
         dados.valores[this.achado.id] = { ...(dados.valores[this.achado.id] || {}), ...this.achado.valores };
         dados.modoPasso = this.exibicao.modo;
         this.armazenamento.salvar(dados);
-        location.href = `index.html#${this.achado.id}`;
+        location.href = `${Conteudo.PASTA}/${this.achado.id}${location.protocol === 'file:' ? '.html' : ''}`;
     }
 }

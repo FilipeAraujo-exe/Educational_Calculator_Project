@@ -20,7 +20,26 @@ class InterpretadorQuestao {
         'expressao',
     ];
 
+    /**
+     * Detectores de enunciado (questão escrita em palavras), tentados antes, no texto todo:
+     * sistema, polígono, Pitágoras, média, PA e PG, juros e probabilidade.
+     */
+    static DETECTORES_DE_ENUNCIADO = [
+        'sistema',
+        'poligono',
+        'pitagoras',
+        'media',
+        'progressao',
+        'juros',
+        'probabilidade',
+    ];
+
     static interpretar(texto) {
+        const inteiro = String(texto || '').replace(/[−–—]/g, '-').replace(/\s+/g, ' ').trim();
+        for (const nome of InterpretadorQuestao.DETECTORES_DE_ENUNCIADO) {
+            const achado = InterpretadorQuestao[nome](inteiro, texto);
+            if (achado) return achado;
+        }
         const linhas = InterpretadorQuestao.linhas(texto);
         for (const linha of linhas) {
             for (const nome of InterpretadorQuestao.DETECTORES) {
@@ -51,6 +70,8 @@ class InterpretadorQuestao {
             .replace(/[“”"'|]/g, '')
             .replace(/\s+[À-ÖØ-öø-ÿ]\s*$/, '') // letra solta no fim: dedo ou borda da foto ("= 3x − 1 À")
             .replace(/^\s*(\(?[a-hA-H]\)|\d{1,2}[).-](?=\s))\s*/, '') // marcadores "a)", "1." e "2)"
+            .replace(/^\s*(resolva|calcule|efetue|simplifique|determine|encontre|ache)\s+(a\s+equa[cç][aã]o|a\s+express[aã]o|o\s+valor\s+de|a\s+conta)?\s*:?\s*(?=[\d(\[{x-])/i, '') // "Resolva 2x + 3 = 11"
+            .replace(/^\s*(quanto\s+(é|e|vale|d[aá])|qual\s+(é\s+)?o\s+(resultado|valor)\s+de)\s*:?\s*(?=[\d(\[{-])/i, '') // "Quanto é 7 x 8?"
             .replace(/[=?]\s*$/, '')                                  // "2 + 3 =" ou "quanto é 2 + 3?"
             .replace(/\s+/g, ' ')
             .trim();
@@ -108,7 +129,8 @@ class InterpretadorQuestao {
 
     /** "20% de 150" → Porcentagem. */
     static porcentagem(linha) {
-        const m = linha.match(/(\d+(?:[.,]\d+)?)\s*%\s*(?:de|do|da)\s*(?:R\$\s*)?(\d+(?:[.,]\d+)?)/i);
+        // A foto às vezes lê o "de" como "60" ou "6o" ("20%60150").
+        const m = linha.match(/(\d+(?:[.,]\d+)?)\s*%\s*(?:de|do|da|60|6o|d0)\s*(?:R\$\s*)?(\d+(?:[.,]\d+)?)/i);
         if (!m) return null;
         return {
             id: 'porcentagem',
@@ -370,5 +392,160 @@ class InterpretadorQuestao {
             .replace(/\s+/g, ' ')
             .trim();
         return { id: 'expressao', tipo: 'Expressão numérica', lido: bonita, valores: { e: bonita } };
+    }
+
+    /* ---------- Detectores de enunciado ---------- */
+
+    /** Número escrito do jeito brasileiro ("1.000,50", "2,5") → Number. */
+    static valor(texto) {
+        const limpo = String(texto).replace(/\s/g, '');
+        return /^\d{1,3}(\.\d{3})+(,\d+)?$/.test(limpo)
+            ? Number(limpo.replace(/\./g, '').replace(',', '.'))
+            : Number(limpo.replace(',', '.'));
+    }
+
+    static NUMERO = '-?\\d{1,3}(?:\\.\\d{3})+(?:,\\d+)?|-?\\d+(?:[.,]\\d+)?';
+
+    /** Coeficientes { x, y, c } de um lado "2x - y + 3" (c = número solto), ou null. */
+    static linear(lado) {
+        const s = lado.replace(/\s+/g, '').replace(/(\d),(\d)/g, '$1.$2');
+        if (!s || /[^\dxy.+\-]/.test(s)) return null;
+        const termos = s.match(/[+-]?[^+-]+/g) || [];
+        const r = { x: 0, y: 0, c: 0 };
+        for (const termo of termos) {
+            const m = termo.match(/^([+-]?)(\d*\.?\d*)([xy]?)$/);
+            if (!m || (!m[2] && !m[3])) return null;
+            const n = (m[1] === '-' ? -1 : 1) * (m[2] ? Number(m[2]) : 1);
+            if (m[3]) r[m[3]] += n;
+            else r.c += n;
+        }
+        return r;
+    }
+
+    /** "x + y = 10 e x − y = 2" (em linhas ou na mesma linha) → Sistema 2x2. */
+    static sistema(inteiro, original) {
+        const texto = String(original || inteiro).replace(/[−–—]/g, '-').replace(/(?<![A-Za-zÀ-ÿ])X(?![A-Za-zÀ-ÿ])/g, 'x').replace(/(?<![A-Za-zÀ-ÿ])Y(?![A-Za-zÀ-ÿ])/g, 'y');
+        const equacoes = [...texto.matchAll(/(?<![A-Za-zÀ-ÿ])([-+]?[\d.,\s]*[xy](?:\s*[-+]\s*[\d.,\s]*[xy])?(?:\s*[-+]\s*\d+(?:[.,]\d+)?)?)\s*=\s*([-+]?\s*\d+(?:[.,]\d+)?)(?![\d.,]*[ \t]*[xy])/g)];
+        if (equacoes.length !== 2) return null;
+        const [e1, e2] = equacoes.map((m) => {
+            const esquerda = InterpretadorQuestao.linear(m[1]);
+            const direita = InterpretadorQuestao.linear(m[2]);
+            return esquerda && direita ? { x: esquerda.x, y: esquerda.y, c: direita.c - esquerda.c } : null;
+        });
+        if (!e1 || !e2 || (!e1.y && !e2.y) || (!e1.x && !e2.x)) return null;
+        const t = InterpretadorQuestao.texto;
+        const ler = (e) => `${Formatador.polinomio([[e.x, 'x'], [e.y, 'y']])} = ${t(e.c)}`;
+        return {
+            id: 'sistema',
+            tipo: 'Sistema de equações do 1º grau',
+            lido: `${ler(e1)} e ${ler(e2)}`,
+            valores: { a1: t(e1.x), b1: t(e1.y), c1: t(e1.c), a2: t(e2.x), b2: t(e2.y), c2: t(e2.c) },
+        };
+    }
+
+    static LADOS = { triangulo: 3, quadrilatero: 4, quadrado: 4, pentagono: 5, hexagono: 6, heptagono: 7, octogono: 8, octagono: 8, eneagono: 9, decagono: 10, undecagono: 11, dodecagono: 12, icosagono: 20 };
+
+    /** "Soma dos ângulos internos de um hexágono", "diagonais de um polígono de 8 lados". */
+    static poligono(inteiro) {
+        const t = inteiro.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+        if (!/angulos? (interno|externo)|diagona/.test(t)) return null;
+        const lados = t.match(/(\d+)\s*lados/);
+        const nome = Object.keys(InterpretadorQuestao.LADOS).find((n) => new RegExp(`\\b${n}\\b`).test(t));
+        const n = lados ? Number(lados[1]) : nome ? InterpretadorQuestao.LADOS[nome] : null;
+        if (!n || n < 3) return null;
+        return { id: 'angulos', tipo: 'Ângulos e diagonais de polígonos', lido: `polígono de ${n} lados`, valores: { tipo: 'poligono', a: String(n), b: '' } };
+    }
+
+    /** "Os catetos medem 3 cm e 4 cm. Qual a hipotenusa?" → Pitágoras. */
+    static pitagoras(inteiro) {
+        if (!/hipotenusa|catetos?/i.test(inteiro) || !/tri[aâ]ngulo|hipotenusa|pit[aá]goras/i.test(inteiro)) return null;
+        const numeros = [...inteiro.matchAll(new RegExp(InterpretadorQuestao.NUMERO, 'g'))].map((m) => ({ n: m[0], i: m.index }));
+        if (numeros.length !== 2) return null;
+        const hip = inteiro.search(/hipotenusa/i);
+        const perto = (x) => x.i > hip && x.i - hip < 60 && !/cateto/i.test(inteiro.slice(hip, x.i));
+        const hipDada = hip >= 0 && numeros.some(perto) && !/qual|calcule|determine|quanto/i.test(inteiro.slice(Math.max(0, hip - 25), hip));
+        const [p, q] = numeros.map((x) => x.n);
+        if (hipDada) {
+            const ordem = numeros.find(perto);
+            const outro = numeros.find((x) => x !== ordem);
+            return { id: 'pitagoras', tipo: 'Teorema de Pitágoras', lido: `hipotenusa ${ordem.n} e cateto ${outro.n}`, valores: { a: ordem.n, b: outro.n, c: '' } };
+        }
+        if (!/catetos/i.test(inteiro)) return null;
+        return { id: 'pitagoras', tipo: 'Teorema de Pitágoras', lido: `catetos ${p} e ${q}`, valores: { a: '', b: p, c: q } };
+    }
+
+    /** "Calcule a média de 4, 8, 6 e 10" → Média, mediana e moda. */
+    static media(inteiro) {
+        const m = inteiro.match(/\b(m[eé]dia|mediana|moda)\b(?:\s+aritm[eé]tica)?[^\d-]{0,40}((?:-?\d+(?:,\d+)?(?:\s*(?:,|;|e)\s*|\s+))+-?\d+(?:,\d+)?)/i);
+        if (!m) return null;
+        // Lista separada por ", ": uma vírgula sem espaço também separa (a foto engole espaços: "8,6" era "8, 6").
+        const porVirgula = /,\s/.test(m[2]) && !/;/.test(m[2]);
+        const numeros = porVirgula ? m[2].match(/-?\d+/g) : m[2].match(/-?\d+(?:,\d+)?/g);
+        if (!numeros || numeros.length < 2) return null;
+        return { id: 'estatistica', tipo: 'Média, mediana e moda', lido: numeros.join('; '), valores: { lista: numeros.join('; ') } };
+    }
+
+    /** "Numa PA, a1 = 2 e r = 3. Qual o 10º termo?" → PA (ou PG com q). */
+    static progressao(original) {
+        const inteiro = original.replace(/(\d)\s*e\s*([rq])\s*=/gi, '$1 e $2 ='); // "a1=2er=3" (a foto engoliu os espaços)
+        const pa = /\bP\.?\s?A\b|progress[aã]o aritm/i.test(inteiro);
+        const pg = /\bP\.?\s?G\b|progress[aã]o geom/i.test(inteiro);
+        if (pa === pg) return null;
+        const N = InterpretadorQuestao.NUMERO;
+        const a1 = inteiro.match(new RegExp(`\\ba\\s*_?\\s*1\\s*=\\s*(${N})|primeiro termo\\s*(?:é|e|vale|igual a|=)?\\s*(${N})`, 'i'));
+        const razao = inteiro.match(new RegExp(`\\b${pa ? 'r' : 'q'}\\s*=\\s*(${N})|raz[aã]o\\s*(?:é|e|vale|igual a|=)?\\s*(${N})`, 'i'));
+        const n = inteiro.match(/(\d+)\s*[º°o]\s*termo|\ba\s*_?\s*(\d+)\b(?!\s*=)|(\d+)\s*primeiros termos|termo de ordem (\d+)/i);
+        if (!a1 || !razao || !n) return null;
+        const valores = { a1: a1[1] || a1[2], n: n[1] || n[2] || n[3] || n[4] };
+        valores[pa ? 'r' : 'q'] = razao[1] || razao[2];
+        if (valores.n === '1') return null;
+        return { id: pa ? 'pa' : 'pg', tipo: pa ? 'Progressão aritmética' : 'Progressão geométrica', lido: `a₁ = ${valores.a1}, ${pa ? 'r' : 'q'} = ${valores[pa ? 'r' : 'q']}, n = ${valores.n}`, valores };
+    }
+
+    /** "R$ 1000 a juros compostos de 10% ao mês durante 2 meses" → Juros. */
+    static juros(inteiro) {
+        const tipo = inteiro.match(/juros\s+(simples|compostos)/i);
+        if (!tipo) return null;
+        const N = InterpretadorQuestao.NUMERO;
+        const capital = inteiro.match(new RegExp(`(?:R\\$\\s*(${N})|capital\\s*(?:de|inicial de)?\\s*(?:R\\$)?\\s*(${N}))`, 'i'));
+        const taxa = inteiro.match(new RegExp(`(${N})\\s*%\\s*(?:a\\.?\\s*|ao\\s+)(m[eê]s|ano|dia|m\\b|a\\b)`, 'i'));
+        const tempo = inteiro.match(new RegExp(`(${N})\\s*(meses|m[eê]s|anos?|dias?)\\b`, 'i'));
+        if (!capital || !taxa || !tempo) return null;
+        const periodo = (p) => (/^m/i.test(p) ? 'mes' : /^a/i.test(p) ? 'ano' : 'dia');
+        let n = InterpretadorQuestao.valor(tempo[1]);
+        const pt = periodo(taxa[2]);
+        const pn = periodo(tempo[2]);
+        if (pt !== pn) {
+            if (pt === 'mes' && pn === 'ano') n *= 12;
+            else if (pt === 'ano' && pn === 'mes') n /= 12;
+            else return null;
+        }
+        const valores = { tipo: tipo[1].toLowerCase(), capital: capital[1] || capital[2], taxa: taxa[1], tempo: InterpretadorQuestao.texto(n) };
+        return { id: 'juros', tipo: `Juros ${valores.tipo}`, lido: `capital R$ ${valores.capital}, taxa ${valores.taxa}% ao ${pt === 'mes' ? 'mês' : pt}, tempo ${valores.tempo}`, valores };
+    }
+
+    /** Dado e moeda: "probabilidade de sair 6 num dado", "sair um número par", "sair cara". */
+    static probabilidade(inteiro) {
+        const t = inteiro.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+        if (!/probabilidade|chance/.test(t)) return null;
+        let a = null;
+        let b = null;
+        if (/\bdado\b/.test(t) && !/dois dados|2 dados/.test(t)) {
+            b = 6;
+            const maior = t.match(/maior (?:que|do que) (\d)/);
+            const menor = t.match(/menor (?:que|do que) (\d)/);
+            const numero = t.match(/(?:sair|obter|tirar|face)\s+(?:o\s+)?(?:numero\s+)?(\d)\b/);
+            if (/numero par|\bpar\b/.test(t)) a = 3;
+            else if (/impar/.test(t)) a = 3;
+            else if (/primo/.test(t)) a = 3;
+            else if (maior) a = Math.max(0, 6 - Number(maior[1]));
+            else if (menor) a = Math.max(0, Math.min(6, Number(menor[1]) - 1));
+            else if (numero && Number(numero[1]) >= 1 && Number(numero[1]) <= 6) a = 1;
+        } else if (/\bmoeda\b/.test(t) && /\bcara\b|\bcoroa\b/.test(t) && !/duas moedas|2 moedas/.test(t)) {
+            a = 1;
+            b = 2;
+        }
+        if (a === null) return null;
+        return { id: 'probabilidade', tipo: 'Probabilidade', lido: `${a} caso(s) favorável(is) em ${b}`, valores: { tipo: 'simples', a: String(a), b: String(b), c: '' } };
     }
 }

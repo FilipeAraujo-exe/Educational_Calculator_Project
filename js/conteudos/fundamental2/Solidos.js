@@ -8,6 +8,10 @@ class Solidos extends Conteudo {
         cilindro: ['Raio da base (r)', 'Altura (h)'],
         cone: ['Raio da base (r)', 'Altura (h)'],
         piramide: ['Lado da base quadrada (l)', 'Altura (h)'],
+        'prisma-triangular': ['Aresta da base (l)', 'Altura do prisma (h)'],
+        'prisma-hexagonal': ['Aresta da base (l)', 'Altura do prisma (h)'],
+        'piramide-triangular': ['Aresta da base (l)', 'Altura da pirâmide (h)'],
+        'piramide-hexagonal': ['Aresta da base (l)', 'Altura da pirâmide (h)'],
         esfera: ['Raio (r)'],
     };
 
@@ -22,6 +26,13 @@ class Solidos extends Conteudo {
         m: '1 m³ = 1.000 L',
     };
 
+    /** Bases regulares dos prismas e pirâmides: número de lados e como achar a área. */
+    static BASES = {
+        triangular: { lados: 3, nome: 'triângulo equilátero', formula: 'l²·√3 ÷ 4', area: (l) => (l * l * Math.sqrt(3)) / 4 },
+        quadrada: { lados: 4, nome: 'quadrado', formula: 'l²', area: (l) => l * l },
+        hexagonal: { lados: 6, nome: 'hexágono regular (6 triângulos equiláteros)', formula: '6 · l²·√3 ÷ 4', area: (l) => (6 * l * l * Math.sqrt(3)) / 4 },
+    };
+
     static CAVALIERI = 'Princípio de Cavalieri: sólidos com a mesma altura e seções de mesma área têm o mesmo volume. ' +
         'Por isso V = área da base × altura vale para prismas e cilindros.';
 
@@ -30,14 +41,18 @@ class Solidos extends Conteudo {
             id: 'solidos',
             nivel: 2,
             nome: 'Volume de sólidos',
-            descricao: 'Volume e área da superfície de cubo, paralelepípedo, cilindro, cone, pirâmide e esfera.',
+            descricao: 'Volume e área da superfície de cubo, paralelepípedo, prismas, cilindro, cone, pirâmides e esfera.',
             campos: [
                 Campo.selecao('figura', 'Sólido', [
                     ['cubo', 'Cubo'],
                     ['paralelepipedo', 'Paralelepípedo (bloco retangular)'],
+                    ['prisma-triangular', 'Prisma de base triangular'],
+                    ['prisma-hexagonal', 'Prisma de base hexagonal'],
                     ['cilindro', 'Cilindro'],
                     ['cone', 'Cone'],
+                    ['piramide-triangular', 'Pirâmide de base triangular'],
                     ['piramide', 'Pirâmide de base quadrada'],
+                    ['piramide-hexagonal', 'Pirâmide de base hexagonal'],
                     ['esfera', 'Esfera'],
                 ], 'cilindro'),
                 Campo.selecao('unidade', 'Unidade das medidas', [
@@ -82,6 +97,26 @@ class Solidos extends Conteudo {
         return resultado.comFigura(Desenhos.solido(figura, medidas.map(f)));
     }
 
+    /** Pirâmide regular de base triangular ou hexagonal. */
+    static piramide(tipo, l, h, resultado) {
+        const f = Formatador.numero;
+        const base = tipo.area(l);
+        // Apótema da base: distância do centro da base até o meio de uma aresta
+        const apotemaBase = l / (2 * Math.tan(Math.PI / tipo.lados));
+        const formulaApotema = tipo.lados === 3 ? 'l·√3 ÷ 6' : 'l·√3 ÷ 2';
+        const apotema = Math.hypot(h, apotemaBase);
+        const lateral = (tipo.lados * l * apotema) / 2;
+        resultado
+            .passo(`A base é um ${tipo.nome} de aresta l = ${f(l)}.`)
+            .passo(`Área da base = ${tipo.formula} ≅ ${f(base)}`)
+            .passo(`Volume = (área da base × altura) ÷ 3 = (${f(base)} × ${f(h)}) ÷ 3 ≅ <b>${f((base * h) / 3)}</b>`)
+            .passo('A pirâmide cabe 3 vezes dentro do prisma de mesma base e altura.')
+            .passo(`Apótema da base = ${formulaApotema} ≅ ${f(apotemaBase)}`)
+            .passo(`Apótema da face (Pitágoras): √(h² + apótema da base²) = √(${f(h * h)} + ${f(apotemaBase ** 2)}) ≅ ${f(apotema)}`)
+            .passo(`Área lateral = ${tipo.lados} triângulos = ${tipo.lados} × (${f(l)} × ${f(apotema)} ÷ 2) ≅ ${f(lateral)}; área total ≅ <b>${f(base + lateral)}</b>`);
+        return { volume: (base * h) / 3, area: base + lateral };
+    }
+
     calcularSolido(figura, [a, b, c], resultado) {
         const f = Formatador.numero;
 
@@ -124,6 +159,23 @@ class Solidos extends Conteudo {
                     .passo(`Área lateral = π·r·g ≅ ${f(lateral)}; área total = base + lateral ≅ <b>${f(base + lateral)}</b>`);
                 return { volume: (base * b) / 3, area: base + lateral };
             }
+            case 'prisma-triangular':
+            case 'prisma-hexagonal': {
+                const tipo = Solidos.BASES[figura.split('-')[1]];
+                const base = tipo.area(a);
+                const lateral = tipo.lados * a * b;
+                resultado
+                    .passo(`A base é um ${tipo.nome} de aresta l = ${f(a)}.`)
+                    .passo(`Área da base = ${tipo.formula} = ${f(base)}`)
+                    .passo(`Volume = área da base × altura = ${f(base)} × ${f(b)} ≅ <b>${f(base * b)}</b>`)
+                    .passo(`Área lateral = ${tipo.lados} retângulos de ${f(a)} × ${f(b)} = ${f(lateral)}`)
+                    .passo(`Área total = 2 bases + lateral = 2 × ${f(base)} + ${f(lateral)} ≅ <b>${f(2 * base + lateral)}</b>`)
+                    .passo(Solidos.CAVALIERI);
+                return { volume: base * b, area: 2 * base + lateral };
+            }
+            case 'piramide-triangular':
+            case 'piramide-hexagonal':
+                return Solidos.piramide(Solidos.BASES[figura.split('-')[1]], a, b, resultado);
             case 'piramide': {
                 const base = a * a;
                 const apotema = Math.hypot(b, a / 2);

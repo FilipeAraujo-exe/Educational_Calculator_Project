@@ -3,24 +3,24 @@
  * gráfico e passo a passo (detalhado ou só a conta).
  */
 class Aplicacao {
-    static CONTEUDO_INICIAL = 'bhaskara';
     /** Aviso (no sessionStorage) para a próxima página rolar até a calculadora, no celular. */
     static ROLAR_PARA_PAINEL = 'quantixlab-rolar-para-painel';
-    static FILTROS = [
-        [0, 'Todos'],
-        [1, 'Fund. I'],
-        [2, 'Fund. II'],
-        [3, 'Médio'],
-    ];
     constructor(catalogo, armazenamento) {
         this.catalogo = catalogo;
         this.armazenamento = armazenamento;
+        // A matéria da página: <body data-area="fisica">; sem o atributo, é Matemática.
+        this.area = Area.buscar(document.body.dataset.area);
 
         const salvo = armazenamento.carregar();
+        // Cada matéria lembra o seu último conteúdo aberto.
+        this.ultimos = salvo.ultimos || {};
+        if (salvo.conteudoId && !this.ultimos[Area.PADRAO]) this.ultimos[Area.PADRAO] = salvo.conteudoId;
         this.estado = {
-            conteudoId: catalogo.buscar(salvo.conteudoId)?.id || Aplicacao.CONTEUDO_INICIAL,
+            // Nenhuma calculadora abre sozinha: só a que o aluno escolher na lista (ou a da página dela).
+            conteudoId: null,
             valores: salvo.valores || {},
-            nivel: 0,
+            // A página inicial pode abrir a matéria já filtrada: matematica.html?nivel=2
+            nivel: Aplicacao.nivelDoEndereco(this.area),
             busca: '',
         };
 
@@ -48,6 +48,12 @@ class Aplicacao {
             salvo.modoPasso,
             () => this.salvar()
         );
+    }
+
+    /** Filtro pedido no endereço (?nivel=2), se for um dos botões da matéria. */
+    static nivelDoEndereco(area) {
+        const nivel = Number(new URLSearchParams(location.search).get('nivel'));
+        return area.filtros.some(([valor]) => valor === nivel) ? nivel : 0;
     }
 
     /* ---------- Inicialização ---------- */
@@ -127,8 +133,14 @@ class Aplicacao {
 
     /* ---------- Estado ---------- */
 
+    /** O conteúdo, se ele existir e for desta matéria. */
+    daArea(id) {
+        const conteudo = id ? this.catalogo.buscar(id) : null;
+        return conteudo && conteudo.area === this.area.id ? conteudo : null;
+    }
+
     get conteudoAtual() {
-        return this.catalogo.buscar(this.estado.conteudoId);
+        return this.estado.conteudoId ? this.catalogo.buscar(this.estado.conteudoId) : null;
     }
 
     /** Valores atuais dos campos do conteúdo (digitados ou padrão). */
@@ -143,8 +155,10 @@ class Aplicacao {
     }
 
     salvar() {
+        if (this.estado.conteudoId) this.ultimos[this.area.id] = this.estado.conteudoId;
         this.armazenamento.salvar({
             conteudoId: this.estado.conteudoId,
+            ultimos: this.ultimos,
             valores: this.estado.valores,
             modoPasso: this.exibicao.modo,
         });
@@ -153,10 +167,8 @@ class Aplicacao {
     abrirPeloEndereco() {
         // #bhaskara (endereço antigo), calculadora/bhaskara (página própria) ou o conteúdo da página.
         const candidatos = [location.hash.slice(1), this.idDoCaminho(), document.body.dataset.conteudo];
-        const id = candidatos.find((candidato) => candidato && this.catalogo.buscar(candidato));
-        if (id) {
-            this.estado.conteudoId = this.catalogo.buscar(id).id;
-        }
+        const id = candidatos.find((candidato) => this.daArea(candidato));
+        this.estado.conteudoId = id ? this.daArea(id).id : null;
         this.renderizarLista();
         this.renderizarFormulario();
         this.salvar();
@@ -213,14 +225,15 @@ class Aplicacao {
     /* ---------- Renderização ---------- */
 
     renderizarLista() {
-        this.el.filtros.innerHTML = Aplicacao.FILTROS
+        this.el.filtros.hidden = !this.area.filtros.length;
+        this.el.filtros.innerHTML = this.area.filtros
             .map(([nivel, texto]) => `<button type="button" data-nivel="${nivel}" aria-pressed="${this.estado.nivel === nivel}">${texto}</button>`)
             .join('');
 
-        const encontrados = this.catalogo.filtrar(this.estado.nivel, this.estado.busca);
+        const encontrados = this.catalogo.filtrar(this.area.id, this.estado.nivel, this.estado.busca);
         let html = '';
 
-        for (const nivel of [1, 2, 3]) {
+        for (const nivel of Object.keys(this.area.niveis).map(Number)) {
             const doNivel = encontrados.filter((conteudo) => conteudo.nivel === nivel);
             if (!doNivel.length) continue;
 
@@ -230,7 +243,7 @@ class Aplicacao {
                     return `<a href="${this.enderecoDe(conteudo)}" data-id="${conteudo.id}"${atual}>${conteudo.nome}</a>`;
                 })
                 .join('');
-            html += `<h3>${Conteudo.NIVEIS[nivel]}</h3><div class="lista">${links}</div>`;
+            html += `<h3>${this.area.nomeDoNivel(nivel)}</h3><div class="lista">${links}</div>`;
         }
 
         this.el.lista.innerHTML = html || '<p>Nenhum conteúdo encontrado.</p>';
@@ -238,6 +251,9 @@ class Aplicacao {
 
     renderizarFormulario() {
         const conteudo = this.conteudoAtual;
+        // Sem calculadora escolhida: o painel mostra só o título e o convite para escolher na lista.
+        this.el.painel.classList.toggle('sem-conteudo', !conteudo);
+        if (!conteudo) return;
         const valores = this.valoresDe(conteudo);
         const rotulos = conteudo.rotulos(valores);
         const opcoes = conteudo.opcoes(valores);
@@ -290,11 +306,24 @@ class Aplicacao {
     calcular() {
         const conteudo = this.conteudoAtual;
         this.renderizarFormulas();
-        try {
-            this.exibicao.mostrar(conteudo.calcular(this.valoresDe(conteudo)));
-        } catch (erro) {
-            this.exibicao.mostrarErro(PainelResultado.mensagemDe(erro, 'Não foi possível calcular. Confira os valores.'));
+        const valores = this.valoresDe(conteudo);
+        if (Aplicacao.semDados(conteudo, valores)) {
+            this.exibicao.mostrarVazio();
+            return;
         }
+        try {
+            this.exibicao.mostrar(conteudo.calcular(valores));
+        } catch (erro) {
+            this.exibicao.mostrarErro(Formatador.escapar(PainelResultado.mensagemDe(erro, 'Não foi possível calcular. Confira os valores.')));
+        }
+    }
+
+    /** Nenhum campo de número ou texto visível foi preenchido (constantes não contam). */
+    static semDados(conteudo, valores) {
+        const rotulos = conteudo.rotulos(valores);
+        return conteudo.campos
+            .filter((campo) => campo.tipo !== 'selecao' && !campo.constante && rotulos[campo.id] !== null)
+            .every((campo) => String(valores[campo.id] ?? '').trim() === '');
     }
 
     /* ---------- Copiar ---------- */
